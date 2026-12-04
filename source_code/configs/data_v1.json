@@ -1,0 +1,38 @@
+{
+  "version": "beijing-100-v1",
+  "seed": 42,
+  "city": "北京",
+  "source_repo": "LAMDA-NeSy/ChinaTravel-Sandbox",
+  "source_revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+  "source_release": "2026.08.2",
+  "raw_zip": "data/raw/chinatravel/ChinaTravel_sandbox_zh.zip",
+  "raw_sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+  "member": "database/attractions/beijing/attractions.csv",
+  "bbox": {"south": 39.75, "north": 40.10, "west": 116.10, "east": 116.65},
+  "category_mapping": {
+    "历史古迹": "culture",
+    "博物馆/纪念馆": "culture",
+    "人文景观": "culture",
+    "文化旅游区": "culture",
+    "红色景点": "culture",
+    "大学校园": "culture",
+    "公园": "nature",
+    "自然风光": "nature",
+    "园林": "nature",
+    "美术馆/艺术馆": "art"
+  },
+  "category_quotas": {"culture": 55, "nature": 32, "art": 13},
+  "selection": "round_robin_by_price_bucket_and_source_type_then_source_id",
+  "stay_policy": "ceil(source_recommendmintime_hours*60)",
+  "coordinate_crs": "unspecified_by_source",
+  "transport": {
+    "version": "taxi_estimate_v1",
+    "earth_radius_m": 6371008.8,
+    "metres_per_minute": 500,
+    "buffer_minutes": 5,
+    "base_fare_cents": 1200,
+    "cents_per_km": 200,
+    "is_estimated": true,
+    "note": "Project scenario estimate, not a real taxi fare or road-navigation service. Only inter-attraction legs are included."
+  }
+}

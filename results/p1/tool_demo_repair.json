@@ -1,0 +1,344 @@
+{
+  "producer": "offline_deterministic_expert_not_language_model",
+  "task": {
+    "task_id": "task-07246d056dfcd316",
+    "task_key": "07246d056dfcd316211fcea9770a15cfab066555b5e414911c942c6531156c3b",
+    "group_id": "group-1e1f4764c0489e69",
+    "split": "train",
+    "kind": "repair",
+    "spec": {
+      "city": "北京",
+      "budget_cents": 25200,
+      "start_time": "09:00",
+      "end_time": "20:00",
+      "min_stops": 4,
+      "max_stops": 4,
+      "preferences": [
+        "art"
+      ],
+      "required_ids": [
+        "BJ0096"
+      ],
+      "excluded_ids": []
+    },
+    "utterance": "请选4处北京景点并排好顺序，必访红砖美术馆。可用时间09:00到20:00、费用最多252.00元，偏好艺术展馆。",
+    "template_id": "train-3"
+  },
+  "sample": {
+    "conversations": [
+      {
+        "role": "system",
+        "content": "你是离线北京一日游助手。金额均为人民币分，时间HH:MM。价格是静态快照，交通为估算；仅计门票和景点间交通，从首景点开始、末景点结束。先检索、查详情，再提交所选ID顺序校验；预算和时间必须与用户一致。最多5次调用；出错后修正参数。最终只输出JSON：成功含status=ok、attraction_ids、total_cost、finish；无解须有工具返回的全局证明，输出status=infeasible、reason和suggestion。",
+        "tools": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"description\":\"按城市/名称query检索；max_price为分，最多5条。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"maxLength\":20,\"minLength\":1,\"type\":\"string\"},\"query\":{\"default\":\"\",\"maxLength\":80,\"type\":\"string\"},\"categories\":{\"items\":{\"enum\":[\"culture\",\"nature\",\"art\"],\"type\":\"string\"},\"maxItems\":3,\"type\":\"array\"},\"max_price\":{\"anyOf\":[{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null},\"limit\":{\"default\":5,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"city\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"description\":\"按ID获取费用、时段、停留和坐标。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\"}},\"required\":[\"ids\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"description\":\"校验所选ID及顺序；budget为分；不替换路线。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"attraction_ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":4,\"minItems\":2,\"type\":\"array\"},\"start_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"end_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"budget\":{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"attraction_ids\",\"start_time\",\"end_time\",\"budget\"],\"type\":\"object\"}}}]"
+      },
+      {
+        "role": "user",
+        "content": "请选4处北京景点并排好顺序，必访红砖美术馆。可用时间09:00到20:00、费用最多252.00元，偏好艺术展馆。"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"query\":\"红砖美术馆\",\"limit\":1}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0096\",\"name\":\"红砖美术馆\",\"category\":\"art\",\"price\":15000}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"categories\":[\"art\"],\"max_price\":25200,\"limit\":4}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0049\",\"name\":\"798艺术区\",\"category\":\"art\",\"price\":0},{\"id\":\"BJ0050\",\"name\":\"清华大学艺术博物馆\",\"category\":\"art\",\"price\":0},{\"id\":\"BJ0082\",\"name\":\"中国美术馆\",\"category\":\"art\",\"price\":0},{\"id\":\"BJ0091\",\"name\":\"悬空玻璃艺术馆\",\"category\":\"art\",\"price\":3990}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"arguments\":{\"ids\":[\"BJ0096\",\"BJ0049\",\"BJ0050\",\"BJ0082\",\"BJ0091\"]}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0096\",\"name\":\"红砖美术馆\",\"price\":15000,\"open\":\"10:00\",\"close\":\"18:00\",\"stay\":30,\"lat\":40.048543,\"lon\":116.506291},{\"id\":\"BJ0049\",\"name\":\"798艺术区\",\"price\":0,\"open\":\"00:00\",\"close\":\"24:00\",\"stay\":150,\"lat\":39.991061,\"lon\":116.501104},{\"id\":\"BJ0050\",\"name\":\"清华大学艺术博物馆\",\"price\":0,\"open\":\"09:00\",\"close\":\"17:00\",\"stay\":30,\"lat\":40.007638,\"lon\":116.342234},{\"id\":\"BJ0082\",\"name\":\"中国美术馆\",\"price\":0,\"open\":\"09:00\",\"close\":\"17:00\",\"stay\":120,\"lat\":39.931462,\"lon\":116.415454},{\"id\":\"BJ0091\",\"name\":\"悬空玻璃艺术馆\",\"price\":3990,\"open\":\"10:00\",\"close\":\"20:00\",\"stay\":180,\"lat\":39.922161,\"lon\":116.418481}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"arguments\":{\"attraction_ids\":[\"BJ0050\",\"BJ0082\",\"BJ0049\",\"BJ0096\"],\"start_time\":\"09:00\",\"end_time\":\"20:00\",\"budget\":25300}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":false,\"error\":{\"code\":\"CONSTRAINT_MISMATCH\",\"expected\":{\"budget\":25200,\"start_time\":\"09:00\",\"end_time\":\"20:00\"}}}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"arguments\":{\"attraction_ids\":[\"BJ0050\",\"BJ0082\",\"BJ0049\",\"BJ0096\"],\"start_time\":\"09:00\",\"end_time\":\"20:00\",\"budget\":25200}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"itinerary\":{\"city\":\"北京\",\"ids\":[\"BJ0050\",\"BJ0082\",\"BJ0049\",\"BJ0096\"],\"visits\":[{\"id\":\"BJ0050\",\"start\":\"09:00\",\"end\":\"09:30\",\"ticket\":0},{\"id\":\"BJ0082\",\"start\":\"09:57\",\"end\":\"11:57\",\"ticket\":0},{\"id\":\"BJ0049\",\"start\":\"12:22\",\"end\":\"14:52\",\"ticket\":0},{\"id\":\"BJ0096\",\"start\":\"15:10\",\"end\":\"15:40\",\"ticket\":15000}],\"legs\":[{\"from\":\"BJ0050\",\"to\":\"BJ0082\",\"minutes\":27,\"cost\":3305},{\"from\":\"BJ0082\",\"to\":\"BJ0049\",\"minutes\":25,\"cost\":3172},{\"from\":\"BJ0049\",\"to\":\"BJ0096\",\"minutes\":18,\"cost\":2482}],\"cost\":{\"tickets\":15000,\"transport\":8959,\"total\":23959},\"finish\":\"15:40\",\"transport_estimated\":true,\"snapshot\":\"2026.08.2\"},\"preferences_covered\":[\"art\"]}"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"status\":\"ok\",\"attraction_ids\":[\"BJ0050\",\"BJ0082\",\"BJ0049\",\"BJ0096\"],\"total_cost\":23959,\"finish\":\"15:40\"}"
+      }
+    ]
+  },
+  "actual_tool_events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "红砖美术馆",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0096",
+            "name": "红砖美术馆",
+            "category": "art",
+            "price": 15000
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "art"
+        ],
+        "max_price": 25200,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "category": "art",
+            "price": 3990
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0096",
+          "BJ0049",
+          "BJ0050",
+          "BJ0082",
+          "BJ0091"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0096",
+            "name": "红砖美术馆",
+            "price": 15000,
+            "open": "10:00",
+            "close": "18:00",
+            "stay": 30,
+            "lat": 40.048543,
+            "lon": 116.506291
+          },
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "price": 0,
+            "open": "00:00",
+            "close": "24:00",
+            "stay": 150,
+            "lat": 39.991061,
+            "lon": 116.501104
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 40.007638,
+            "lon": 116.342234
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 120,
+            "lat": 39.931462,
+            "lon": 116.415454
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "price": 3990,
+            "open": "10:00",
+            "close": "20:00",
+            "stay": 180,
+            "lat": 39.922161,
+            "lon": 116.418481
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0050",
+          "BJ0082",
+          "BJ0049",
+          "BJ0096"
+        ],
+        "start_time": "09:00",
+        "end_time": "20:00",
+        "budget": 25300
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_MISMATCH",
+          "expected": {
+            "budget": 25200,
+            "start_time": "09:00",
+            "end_time": "20:00"
+          }
+        }
+      }
+    },
+    {
+      "step": 5,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0050",
+          "BJ0082",
+          "BJ0049",
+          "BJ0096"
+        ],
+        "start_time": "09:00",
+        "end_time": "20:00",
+        "budget": 25200
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0050",
+            "BJ0082",
+            "BJ0049",
+            "BJ0096"
+          ],
+          "visits": [
+            {
+              "id": "BJ0050",
+              "start": "09:00",
+              "end": "09:30",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0082",
+              "start": "09:57",
+              "end": "11:57",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0049",
+              "start": "12:22",
+              "end": "14:52",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0096",
+              "start": "15:10",
+              "end": "15:40",
+              "ticket": 15000
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0050",
+              "to": "BJ0082",
+              "minutes": 27,
+              "cost": 3305
+            },
+            {
+              "from": "BJ0082",
+              "to": "BJ0049",
+              "minutes": 25,
+              "cost": 3172
+            },
+            {
+              "from": "BJ0049",
+              "to": "BJ0096",
+              "minutes": 18,
+              "cost": 2482
+            }
+          ],
+          "cost": {
+            "tickets": 15000,
+            "transport": 8959,
+            "total": 23959
+          },
+          "finish": "15:40",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "art"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0050",
+      "BJ0082",
+      "BJ0049",
+      "BJ0096"
+    ],
+    "total_cost": 23959,
+    "finish": "15:40"
+  }
+}

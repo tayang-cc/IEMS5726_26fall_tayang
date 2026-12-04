@@ -1,0 +1,90 @@
+{
+  "observed_at_utc": "2026-12-04T11:31:32.087726+00:00",
+  "api_url": "https://huggingface.co/api/datasets/xxwu/Agent-STAR-TravelDataset?blobs=true",
+  "metadata": {
+    "_id": "69c0a4629e9ee14d336f8383",
+    "id": "xxwu/Agent-STAR-TravelDataset",
+    "author": "xxwu",
+    "sha": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "lastModified": "2026-03-25T09:34:16.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:text-generation",
+      "language:en",
+      "license:mit",
+      "arxiv:2603.21972",
+      "region:us",
+      "reinforcement-learning",
+      "agents",
+      "tool-use"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tAgent-STAR-TravelDataset\n\t\n\nThis repository contains the synthetic datasets for the paper Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe.\nOfficial GitHub Repository: WxxShirley/Agent-STAR\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Description\n\t\n\nThe Agent-STAR TravelDataset provides over 17K synthetic queries designed for the TravelPlanner testbed. TravelPlanner is a long-horizon tool-use environment where agents must iteratively call tools to satisfy… See the full description on the dataset page: https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset.",
+    "downloads": 163,
+    "likes": 0,
+    "cardData": {
+      "license": "mit",
+      "task_categories": [
+        "text-generation"
+      ],
+      "language": [
+        "en"
+      ],
+      "tags": [
+        "reinforcement-learning",
+        "agents",
+        "tool-use"
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "5a55221ea7c36f99732f90b625602d1fad5bf82b",
+        "size": 2562
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "5b7efde9ef5bcd85084041a8dca9d27118f15590",
+        "size": 2110
+      },
+      {
+        "rfilename": "TravelPlanner_Val180.jsonl",
+        "blobId": "4eb2877ca1bac1af3f147ff18054f496a5513b30",
+        "size": 113526
+      },
+      {
+        "rfilename": "TravelTotal_17K.jsonl",
+        "blobId": "ff895612d84b757f8164391fda63ac9781ca5c94",
+        "size": 11437103,
+        "lfs": {
+          "sha256": "91abb62a589340117747feed3cf3c9ca612ec0d39224930934795b7fca268606",
+          "size": 11437103,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "Travel_Easy_1K.jsonl",
+        "blobId": "f35c203ade9085dcaf4241347e93eab8cb15bf98",
+        "size": 562892
+      },
+      {
+        "rfilename": "Travel_Hard_1K.jsonl",
+        "blobId": "674618707100488498fa18bd32e0c99fe23014b9",
+        "size": 755719
+      },
+      {
+        "rfilename": "Travel_Medium_1K.jsonl",
+        "blobId": "a0874cc6073a1aa4b19664da414909194af77c62",
+        "size": 621166
+      },
+      {
+        "rfilename": "Travel_Mixed_1K_RL.jsonl",
+        "blobId": "258eb2eb089db21b6fea8d9170ab2cdc8915c4e8",
+        "size": 635390
+      }
+    ],
+    "createdAt": "2026-03-23T02:24:34.000Z",
+    "usedStorage": 11437103
+  }
+}

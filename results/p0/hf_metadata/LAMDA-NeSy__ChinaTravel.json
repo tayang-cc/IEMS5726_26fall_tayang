@@ -1,0 +1,221 @@
+{
+  "observed_at_utc": "2026-12-04T11:31:32.145121+00:00",
+  "api_url": "https://huggingface.co/api/datasets/LAMDA-NeSy/ChinaTravel?blobs=true",
+  "metadata": {
+    "_id": "67c516748d0fa24124998805",
+    "id": "LAMDA-NeSy/ChinaTravel",
+    "author": "LAMDA-NeSy",
+    "sha": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "lastModified": "2026-09-15T13:07:02.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:text-generation",
+      "language:zh",
+      "language:en",
+      "license:cc-by-4.0",
+      "size_categories:1K<n<10K",
+      "format:csv",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:dask",
+      "library:polars",
+      "library:mlcroissant",
+      "arxiv:2412.13682",
+      "region:us"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tChinaTravel Query Dataset\n\t\n\nThis dataset is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).\nChinaTravel is an open-ended travel-planning benchmark with compositional\nconstraint validation for language agents. See the\npaper,\nHugging Face paper page,\ncode, and\nbilingual sandbox database\n(ModelScope mirror)\nfor the complete benchmark resources.\n\n\t\n\t\t\n\t\n\t\n\t\tIntroduction\n\t\n\nFor a given query, a language agent uses the sandbox tools to collect\ninformation and… See the full description on the dataset page: https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel.",
+    "downloads": 1447,
+    "likes": 14,
+    "cardData": {
+      "license": "cc-by-4.0",
+      "configs": [
+        {
+          "config_name": "default",
+          "data_files": [
+            {
+              "split": "easy",
+              "path": "easy.csv"
+            },
+            {
+              "split": "medium",
+              "path": "medium.csv"
+            },
+            {
+              "split": "human",
+              "path": "human.csv"
+            },
+            {
+              "split": "preference_base50",
+              "path": "preference_base50.csv"
+            }
+          ]
+        },
+        {
+          "config_name": "test",
+          "data_files": [
+            {
+              "split": "human1000",
+              "path": "human1000.csv"
+            }
+          ]
+        },
+        {
+          "config_name": "preference",
+          "data_files": [
+            {
+              "split": "preference0_base50",
+              "path": "preference0_base50.csv"
+            },
+            {
+              "split": "preference1_base50",
+              "path": "preference1_base50.csv"
+            },
+            {
+              "split": "preference2_base50",
+              "path": "preference2_base50.csv"
+            },
+            {
+              "split": "preference3_base50",
+              "path": "preference3_base50.csv"
+            },
+            {
+              "split": "preference4_base50",
+              "path": "preference4_base50.csv"
+            },
+            {
+              "split": "preference5_base50",
+              "path": "preference5_base50.csv"
+            }
+          ]
+        },
+        {
+          "config_name": "TPC2026_phase2",
+          "data_files": [
+            {
+              "split": "full",
+              "path": "phase2/part-*.csv"
+            },
+            {
+              "split": "competition_test",
+              "path": "phase2/competition_test.csv"
+            }
+          ]
+        }
+      ],
+      "task_categories": [
+        "text-generation"
+      ],
+      "language": [
+        "zh",
+        "en"
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+        "size": 2461
+      },
+      {
+        "rfilename": "DATA_QUALITY_FIXES_2026_08.md",
+        "blobId": "e7d449087136eb7a5aa21e0fa0e7f54a739224b0",
+        "size": 2607
+      },
+      {
+        "rfilename": "DATA_QUALITY_REPAIRS_2026_08.json",
+        "blobId": "fc117c275f4c7b3286b6578b60a87e8f20cc7ee3",
+        "size": 11379
+      },
+      {
+        "rfilename": "PHASE2_RELEASE_NOTES.md",
+        "blobId": "f49599feff3b9dc1d530ea6c35b8d10caad85265",
+        "size": 3261
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "9d25575645ee700b88dfae8becf817d9d5f351ac",
+        "size": 8486
+      },
+      {
+        "rfilename": "easy.csv",
+        "blobId": "17e392a25f4673d528f67f3393e84975d8fe5a5d",
+        "size": 353344
+      },
+      {
+        "rfilename": "human.csv",
+        "blobId": "4c1348d00f09b12fd6316edba410dda42956cc41",
+        "size": 171906
+      },
+      {
+        "rfilename": "human1000.csv",
+        "blobId": "1c81efac3b52b919784861ed618c49e0fec258b6",
+        "size": 205683
+      },
+      {
+        "rfilename": "medium.csv",
+        "blobId": "afb534d6093add75992e280fc9bca9b1b493c017",
+        "size": 275424
+      },
+      {
+        "rfilename": "phase2/competition_test.csv",
+        "blobId": "871f12254ffc629903b2f3428add5926a995b6e0",
+        "size": 665811
+      },
+      {
+        "rfilename": "phase2/part-00000.csv",
+        "blobId": "43a0ac7533e9d6315b1ac6c70d51db511142732d",
+        "size": 6591925
+      },
+      {
+        "rfilename": "phase2/part-00001.csv",
+        "blobId": "53ad42acc8297b4746abbf3aeb2558245b76b160",
+        "size": 6517770
+      },
+      {
+        "rfilename": "phase2_audit_report.json",
+        "blobId": "faae890b639e43d9dd33d42a4ff792b882e5581b",
+        "size": 62554
+      },
+      {
+        "rfilename": "preference0_base50.csv",
+        "blobId": "de3bbb32691ca1228da467cb49c321a4a8d887f9",
+        "size": 78584
+      },
+      {
+        "rfilename": "preference1_base50.csv",
+        "blobId": "c0ec7cffd26dc4316647e9c608db352b1e699159",
+        "size": 87705
+      },
+      {
+        "rfilename": "preference2_base50.csv",
+        "blobId": "d65f89c8667a1078f218e00880c926409eb0a792",
+        "size": 90548
+      },
+      {
+        "rfilename": "preference3_base50.csv",
+        "blobId": "ac5a2e6b33d5e5265398662c1caf5e5d282cdce7",
+        "size": 89198
+      },
+      {
+        "rfilename": "preference4_base50.csv",
+        "blobId": "50dcd3ecf76d8f34aecbb833dd8570b72fa4b55d",
+        "size": 79062
+      },
+      {
+        "rfilename": "preference5_base50.csv",
+        "blobId": "3c254ad78672c6dd47f72a4f09dd76381c4ba40e",
+        "size": 97576
+      },
+      {
+        "rfilename": "preference_base50.csv",
+        "blobId": "39e262b556f5390c14b37155a4b256fa4c0bf653",
+        "size": 60065
+      }
+    ],
+    "createdAt": "2025-03-03T02:39:48.000Z",
+    "usedStorage": 3221385
+  }
+}

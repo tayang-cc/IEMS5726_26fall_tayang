@@ -1,0 +1,438 @@
+{
+  "repository": "jingyaogong/minimind",
+  "revision": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+  "tree": {
+    "sha": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+    "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+    "tree": [
+      {
+        "path": ".gitignore",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7956e1d57f13e8cc897bac86d878c87cc1ba117c",
+        "size": 56,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/7956e1d57f13e8cc897bac86d878c87cc1ba117c"
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "18c91471812cb6f4c4e8d0fc407f70c4612e1648",
+        "size": 5202,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/18c91471812cb6f4c4e8d0fc407f70c4612e1648"
+      },
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "size": 11357,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4855c40573426b85162b32f0652c427f8f237440",
+        "size": 139169,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/4855c40573426b85162b32f0652c427f8f237440"
+      },
+      {
+        "path": "README_en.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a693ab9da7b5b700e92b7a504d60bb601f45745f",
+        "size": 153913,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/a693ab9da7b5b700e92b7a504d60bb601f45745f"
+      },
+      {
+        "path": "dataset",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "a32603cf27dcc38e8214299be1808727ee18babf",
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/a32603cf27dcc38e8214299be1808727ee18babf"
+      },
+      {
+        "path": "dataset/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "dataset/dataset.md",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "fad9e2549eebb020952745019d5f0fe9071f4225",
+        "size": 141,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/fad9e2549eebb020952745019d5f0fe9071f4225"
+      },
+      {
+        "path": "dataset/lm_dataset.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6aa220b7cc5ab31c8254fc84c099707b41e9a00d",
+        "size": 11438,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/6aa220b7cc5ab31c8254fc84c099707b41e9a00d"
+      },
+      {
+        "path": "eval_llm.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "020e95526bb3277839e5b7245fb4377ea7565e72",
+        "size": 5830,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/020e95526bb3277839e5b7245fb4377ea7565e72"
+      },
+      {
+        "path": "images",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "ddac6778da2639821b02627262bc73978022d32a",
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/ddac6778da2639821b02627262bc73978022d32a"
+      },
+      {
+        "path": "images/LLM-structure-moe.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "006172f3272fbc3d96ca0f0cdd93ef267e71f005",
+        "size": 320712,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/006172f3272fbc3d96ca0f0cdd93ef267e71f005"
+      },
+      {
+        "path": "images/LLM-structure.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fe5a6b2e1c34c6717080715cccc8813a41ec381",
+        "size": 268092,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/2fe5a6b2e1c34c6717080715cccc8813a41ec381"
+      },
+      {
+        "path": "images/agent_rl_loss.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2299c40325d4e60894b2580eb369d2e85b74bea2",
+        "size": 718986,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/2299c40325d4e60894b2580eb369d2e85b74bea2"
+      },
+      {
+        "path": "images/agent_webui.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7c955a5064c11caf1ac4a8f919d71c7ae029cff5",
+        "size": 127241,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/7c955a5064c11caf1ac4a8f919d71c7ae029cff5"
+      },
+      {
+        "path": "images/benchmark_radar.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e4ebbfad256c5f88ee5f5295bbf6430767e4811a",
+        "size": 98021,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e4ebbfad256c5f88ee5f5295bbf6430767e4811a"
+      },
+      {
+        "path": "images/dataset.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8329bcced44ca5da7bffb9ac3b033035a24ff10f",
+        "size": 126029,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/8329bcced44ca5da7bffb9ac3b033035a24ff10f"
+      },
+      {
+        "path": "images/gpt3_config.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "121bc2940ea23be5e8d044fbf9f32bd2d1bcaf4c",
+        "size": 67201,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/121bc2940ea23be5e8d044fbf9f32bd2d1bcaf4c"
+      },
+      {
+        "path": "images/grpo_loss.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "618351d477fe43292ad7025c1f753d733fd2ff9b",
+        "size": 604438,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/618351d477fe43292ad7025c1f753d733fd2ff9b"
+      },
+      {
+        "path": "images/logo.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14d8301763930e449d4ed4339a9ecd635796c81b",
+        "size": 507055,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/14d8301763930e449d4ed4339a9ecd635796c81b"
+      },
+      {
+        "path": "images/logo2.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9a0b3e2c8abee043c416c6964f49a9867794e1f2",
+        "size": 629688,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/9a0b3e2c8abee043c416c6964f49a9867794e1f2"
+      },
+      {
+        "path": "images/minimind-3.gif",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "131d762b4951aa6cb8804c7e7133a2a35c4f3c33",
+        "size": 5994147,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/131d762b4951aa6cb8804c7e7133a2a35c4f3c33"
+      },
+      {
+        "path": "images/ppo_loss.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8fe5a644d4317e9d13656c453219a4a4b8352bf",
+        "size": 615395,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/f8fe5a644d4317e9d13656c453219a4a4b8352bf"
+      },
+      {
+        "path": "images/pretrain_loss.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "00a3f96a084b3686cfa6dd577014ba6d0523aeb7",
+        "size": 299537,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/00a3f96a084b3686cfa6dd577014ba6d0523aeb7"
+      },
+      {
+        "path": "images/rl-structure.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cdda7fab0be5598721131537fbddc8af9c895b76",
+        "size": 236210,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/cdda7fab0be5598721131537fbddc8af9c895b76"
+      },
+      {
+        "path": "images/rope_ppl.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea0726014a4549706e74040e0afd050efb0b63c9",
+        "size": 81321,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/ea0726014a4549706e74040e0afd050efb0b63c9"
+      },
+      {
+        "path": "images/sft_loss.jpg",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "173b7cb673193ed2f98bda1901cee7c27a1c8011",
+        "size": 476758,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/173b7cb673193ed2f98bda1901cee7c27a1c8011"
+      },
+      {
+        "path": "images/with_huggingface.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c234f8ae61058f2c53a17f19229ae662abd7f761",
+        "size": 182102,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/c234f8ae61058f2c53a17f19229ae662abd7f761"
+      },
+      {
+        "path": "images/with_modelscope.png",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1e46da484e8a5536396aca6d9c97c412a42b0b69",
+        "size": 153731,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/1e46da484e8a5536396aca6d9c97c412a42b0b69"
+      },
+      {
+        "path": "model",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "c6df7865c48f056a78f88adaff128aa6eb2b873d",
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/c6df7865c48f056a78f88adaff128aa6eb2b873d"
+      },
+      {
+        "path": "model/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "model/model_lora.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37c160049dfa577c791598d3c1e9b5d2f9013ee4",
+        "size": 3142,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/37c160049dfa577c791598d3c1e9b5d2f9013ee4"
+      },
+      {
+        "path": "model/model_minimind.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ba6cd26c7811ec3a43edda8a0bd6d7f05b11dac8",
+        "size": 19146,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/ba6cd26c7811ec3a43edda8a0bd6d7f05b11dac8"
+      },
+      {
+        "path": "model/tokenizer.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6ca86c9335a4bbbc1ffda03f479c076d4cdf4ba",
+        "size": 451182,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e6ca86c9335a4bbbc1ffda03f479c076d4cdf4ba"
+      },
+      {
+        "path": "model/tokenizer_config.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e46c14a8b5a898eb4c6ba9bcdc148302ceb1fbbe",
+        "size": 13308,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e46c14a8b5a898eb4c6ba9bcdc148302ceb1fbbe"
+      },
+      {
+        "path": "requirements.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a8a6162cb2bfc7158df72b3bed2760c3e924501f",
+        "size": 612,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/a8a6162cb2bfc7158df72b3bed2760c3e924501f"
+      },
+      {
+        "path": "scripts",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "e52f96b2b82bc3794f90e010e0c052baede50d53",
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/e52f96b2b82bc3794f90e010e0c052baede50d53"
+      },
+      {
+        "path": "scripts/chat_api.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6859ec5dc2581f89d90694a643f7b59fbb2d668e",
+        "size": 1685,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/6859ec5dc2581f89d90694a643f7b59fbb2d668e"
+      },
+      {
+        "path": "scripts/convert_model.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9771ca65cc7d17e90fa3c047a7dca2b5ee25a585",
+        "size": 8152,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/9771ca65cc7d17e90fa3c047a7dca2b5ee25a585"
+      },
+      {
+        "path": "scripts/eval_toolcall.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b32670122e55690621b874e57be7258981b2c46c",
+        "size": 15303,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/b32670122e55690621b874e57be7258981b2c46c"
+      },
+      {
+        "path": "scripts/serve_openai_api.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e347943226ec25ede711a44158796cff7c964fb8",
+        "size": 12083,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/e347943226ec25ede711a44158796cff7c964fb8"
+      },
+      {
+        "path": "scripts/web_demo.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "719a07cb3bb05f3a0a73eb0563a2e70c56bcf36a",
+        "size": 22314,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/719a07cb3bb05f3a0a73eb0563a2e70c56bcf36a"
+      },
+      {
+        "path": "trainer",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "1a4921f754651deb7a91209db03747ff21a28272",
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/1a4921f754651deb7a91209db03747ff21a28272"
+      },
+      {
+        "path": "trainer/rollout_engine.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "272522c9ef5a2c27c788af4d686599d6a84c19a1",
+        "size": 10419,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/272522c9ef5a2c27c788af4d686599d6a84c19a1"
+      },
+      {
+        "path": "trainer/train_agent.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9d3b8ed451717ff05c601d4d15f8ce2f93cadb75",
+        "size": 32241,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/9d3b8ed451717ff05c601d4d15f8ce2f93cadb75"
+      },
+      {
+        "path": "trainer/train_distillation.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b013fdddaba80b584f60400b4f2070752bd74c59",
+        "size": 13735,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/b013fdddaba80b584f60400b4f2070752bd74c59"
+      },
+      {
+        "path": "trainer/train_dpo.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "08633e9589f26ba495ca358783e3d7eab133caa6",
+        "size": 12199,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/08633e9589f26ba495ca358783e3d7eab133caa6"
+      },
+      {
+        "path": "trainer/train_full_sft.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d451f7f017ff6ec3644a4662c938edf703caecbe",
+        "size": 9687,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/d451f7f017ff6ec3644a4662c938edf703caecbe"
+      },
+      {
+        "path": "trainer/train_grpo.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "7395caec963cea1b545403988655f0e334d87d77",
+        "size": 19270,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/7395caec963cea1b545403988655f0e334d87d77"
+      },
+      {
+        "path": "trainer/train_lora.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a526b6ccfe2adee9d08fae3307f42441bcd05abf",
+        "size": 10459,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/a526b6ccfe2adee9d08fae3307f42441bcd05abf"
+      },
+      {
+        "path": "trainer/train_ppo.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "98c7b01fa218c34bc6b44145a7ca5c7b3c37fd48",
+        "size": 26540,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/98c7b01fa218c34bc6b44145a7ca5c7b3c37fd48"
+      },
+      {
+        "path": "trainer/train_pretrain.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "679ed5b295ec0f710d8eabbd3228d3a9b2443394",
+        "size": 9663,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/679ed5b295ec0f710d8eabbd3228d3a9b2443394"
+      },
+      {
+        "path": "trainer/train_tokenizer.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "682fd77576db776f3b589626cc4d7a5561c73024",
+        "size": 15200,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/682fd77576db776f3b589626cc4d7a5561c73024"
+      },
+      {
+        "path": "trainer/trainer_utils.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ee1e692a4b3eab97c0b3b0395b8d2eea12ce9570",
+        "size": 10908,
+        "url": "https://api.github.com/repos/jingyaogong/minimind/git/blobs/ee1e692a4b3eab97c0b3b0395b8d2eea12ce9570"
+      }
+    ],
+    "truncated": false
+  }
+}

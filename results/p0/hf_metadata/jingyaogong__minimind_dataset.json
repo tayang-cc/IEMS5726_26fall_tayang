@@ -1,0 +1,200 @@
+{
+  "observed_at_utc": "2026-12-04T11:31:32.066805+00:00",
+  "api_url": "https://huggingface.co/api/datasets/jingyaogong/minimind_dataset?blobs=true",
+  "metadata": {
+    "_id": "66dee2af27a9f456b972384d",
+    "id": "jingyaogong/minimind_dataset",
+    "author": "jingyaogong",
+    "sha": "312afb4f76391145c6902f765bb51691c09a12f5",
+    "lastModified": "2026-04-09T08:27:39.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:text-generation",
+      "language:multilingual",
+      "license:apache-2.0",
+      "license:cc-by-nc-2.0",
+      "region:us",
+      "chat",
+      "sft",
+      "instruction-tuning",
+      "reasoning",
+      "code",
+      "agent"
+    ],
+    "description": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\t\n\t\t\n\t\n\t\n\t\t📌 数据介绍\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tⅠ Tokenizer\n\t\n\n分词器可以粗略理解成 LLM 使用的一本“词典”，负责把自然语言映射成 token id，再把 token id 解码回文本；项目中也提供了train_tokenizer.py作为词表训练示例。不建议重新训练 tokenizer，因为词表和切分规则一旦变化，模型权重、数据格式、推理接口与社区生态的兼容性都会下降，也会削弱模型的传播性。同时，tokenizer 还会影响 PPL 这类按 token 统计的指标，因此跨 tokenizer 比较时，BPB（Bits Per Byte）往往更有参考价值，可参考这篇。\n对 MiniMind 这类小模型来说，词表大小还会直接影响 embedding 层和输出层的参数占比，因此保持词表精简通常是更合适的取舍。\n\nTokenizer介绍\n\n第三方强大的开源模型例如 Yi、Qwen2、ChatGLM、Mistral、Llama 3 的 tokenizer 词表长度如下：… See the full description on the dataset page: https://huggingface.co/datasets/jingyaogong/minimind_dataset.",
+    "downloads": 7851,
+    "likes": 133,
+    "cardData": {
+      "license": [
+        "apache-2.0",
+        "cc-by-nc-2.0"
+      ],
+      "pretty_name": "MiniMind-Dataset",
+      "language": [
+        "multilingual"
+      ],
+      "task_categories": [
+        "text-generation"
+      ],
+      "tags": [
+        "chat",
+        "sft",
+        "instruction-tuning",
+        "reasoning",
+        "code",
+        "agent"
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "873dba5fd63f2b9d6d6179c505c1fa97915c6ed1",
+        "size": 898
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "702fedfdfff802d02e3d4d905ebde90778053d2f",
+        "size": 11220
+      },
+      {
+        "rfilename": "agent_rl.jsonl",
+        "blobId": "63fda4cf0ae4bee91f0e614e7f2467fed4cd6b9d",
+        "size": 82036930,
+        "lfs": {
+          "sha256": "cb96bcc8096aecc5eccaab858f75d5ace1dc22da2302c2230457e29744a761ab",
+          "size": 82036930,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "agent_rl_math.jsonl",
+        "blobId": "ea2126311808c52b0752b798781200efde9ff5a2",
+        "size": 18372683,
+        "lfs": {
+          "sha256": "5f2f6f8e90d8d5c698561b7540ec8b4bc8cb0a568e329cd4e7fc4d378ccd60cb",
+          "size": 18372683,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "dpo.jsonl",
+        "blobId": "ceb69abce767bae78a5f055edaafc58a86adf6f4",
+        "size": 53653322,
+        "lfs": {
+          "sha256": "ee934a8a455ccc99d1334d63e1254dd1d64f497fd067cfcbb71e3043f5b46768",
+          "size": 53653322,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "images/dataset.jpg",
+        "blobId": "25adff2d85cb22f5b30c9292c831f29ba235c8f0",
+        "size": 126029,
+        "lfs": {
+          "sha256": "399df65d8a2084dc99c6e13bbcb56dcf878101b872e9c93f95f9676b8e61082b",
+          "size": 126029,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "images/logo.png",
+        "blobId": "8fefa3f5e25b17d0f78582988fca486e96f35be6",
+        "size": 507055,
+        "lfs": {
+          "sha256": "f7f2a414ac9d3e79a239c832fbd731fe0ab2e1e285dc9ce3516f2b77315a9316",
+          "size": 507055,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "images/logo2.png",
+        "blobId": "1e6822ccf538d5fd3b9e1b22fe62c63ac6647abb",
+        "size": 629688,
+        "lfs": {
+          "sha256": "768882e94fd7c9f75edc288f08f4fafceadcb9640dc8df44bd532bc6877a6a60",
+          "size": 629688,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "lora_exam.jsonl",
+        "blobId": "c6434406b2f5b74bbcbbea54aaad4d1a0ece9d28",
+        "size": 24650716,
+        "lfs": {
+          "sha256": "0e8debd0b1b822a91201a5e8f5a6f6faa45161a39612bf975572053eee26eeef",
+          "size": 24650716,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "lora_identity.jsonl",
+        "blobId": "b5ec8915896a79ee8cb678693a4c263101c68fef",
+        "size": 22789
+      },
+      {
+        "rfilename": "lora_medical.jsonl",
+        "blobId": "ac87976d444b6d45634910c083724a12774702f5",
+        "size": 34002385,
+        "lfs": {
+          "sha256": "abf66d2bf14bf5704f6c9f1a166061f55d95e4dfd03c29a3c33d085ccaca593f",
+          "size": 34002385,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "pretrain_t2t.jsonl",
+        "blobId": "7c3aa71c22b1ef4ac5e2c28a63f812c1c5dddb2f",
+        "size": 8275074893,
+        "lfs": {
+          "sha256": "31efc9a6fa7430769c0e78cde1c8ec0273ac7bbad20614c0ee58bccef327cc9d",
+          "size": 8275074893,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "pretrain_t2t_mini.jsonl",
+        "blobId": "5db75dee60959914b5d2ce8bb1299381daa10809",
+        "size": 1241043656,
+        "lfs": {
+          "sha256": "6dd6716c84ab36897bdbfc7f88e04f4441c48c1ab7ecee88ce0b0e7d4685560c",
+          "size": 1241043656,
+          "pointerSize": 135
+        }
+      },
+      {
+        "rfilename": "rlaif.jsonl",
+        "blobId": "8eec442a7ac4ebc60047e486f15d2a065995bb6f",
+        "size": 23754740,
+        "lfs": {
+          "sha256": "8c6634db971fa34b0217f7db4f7c30684f57d20bbb771eb717f1b5aeacb089ba",
+          "size": 23754740,
+          "pointerSize": 133
+        }
+      },
+      {
+        "rfilename": "sft_t2t.jsonl",
+        "blobId": "0bb18af84755e00fb9df932f3bdad8a3743a180b",
+        "size": 14096018369,
+        "lfs": {
+          "sha256": "b5dab3d590b3b4ae3bfeec891ba0c76b0de5acbec4f4b078dcd3912eb1735c79",
+          "size": 14096018369,
+          "pointerSize": 136
+        }
+      },
+      {
+        "rfilename": "sft_t2t_mini.jsonl",
+        "blobId": "544ebd9f79664e0afd68bd35650c5dc12a0d0b53",
+        "size": 1739201170,
+        "lfs": {
+          "sha256": "abb1e76b2056e14728beb78db96b7b3c491a0bef1ed3e34a9b381b28f29fa518",
+          "size": 1739201170,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "createdAt": "2024-09-09T11:57:35.000Z",
+    "usedStorage": 72105632998
+  }
+}

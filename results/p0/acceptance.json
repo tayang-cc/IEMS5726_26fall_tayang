@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-12-04T13:24:11.252253+00:00",
+  "stage": "P0",
+  "status": "PASS",
+  "checks": {
+    "locked_hf_revisions": 10,
+    "downloaded_assets_sha256": 32,
+    "vendored_upstream_blobs_unchanged": 12,
+    "cpu_fp32_strict_load_and_short_generation": true,
+    "actual_model_tool_call_parsed": true,
+    "inference_mps_fp32": true,
+    "inference_mps_fp16": true,
+    "native_template_labels_shift_and_parser_guards": true,
+    "sandbox_members_verified": 132,
+    "poi_cities_profiled": 10,
+    "project_git_isolated": true
+  },
+  "default_inference": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4
+  },
+  "scope": "Compatibility, source audit, and implementation planning only; not P1 acceptance or model-quality evaluation.",
+  "open_items_for_next_stage": [
+    "Deterministic thinking-tag preprocessing",
+    "100-POI city subset and independent environment",
+    "Leakage-safe task splits and full-trajectory token-length audit",
+    "Versioned training/recovery checkpoints before P2"
+  ],
+  "unverified_external_items": [
+    "Blackboard exact cutoff time/group ID and course AI policy",
+    "Current AutoDL GPU price and availability"
+  ],
+  "gpu_rented": false,
+  "training_started": false,
+  "remote_pushed": false,
+  "input_documents": [
+    {
+      "path": "PROJECT_SPEC.md",
+      "sha256": "647cdc9994f9e33d3d6eb76cfa656fb390582fae486575e8e17bec524e4f7fd8"
+    },
+    {
+      "path": "IERG4320-IEMS5726A_2026-27_ProjectInstructions.pdf",
+      "sha256": "cc2e05e17c8165093d620b8c61d8e1b510961bb1f62377c39f58689b3b07bf38"
+    }
+  ]
+}

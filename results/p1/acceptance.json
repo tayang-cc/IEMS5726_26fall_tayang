@@ -1,0 +1,39 @@
+{
+  "stage": "P1",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-04T13:24:22.505767+00:00",
+  "python": "3.12.16",
+  "sqlite_version": "3.53.1",
+  "checks": {
+    "snapshot_pois": 100,
+    "estimated_transport_legs": 9900,
+    "snapshot_rebuilt_identically": true,
+    "dataset_rebuilt_identically": true,
+    "tools_replayed_against_real_executor": true,
+    "no_cross_split_leakage": true,
+    "native_masks_checked": 120,
+    "key_turn_truncations": 0,
+    "actual_forward_causal_shift_passed": true,
+    "unit_tests_passed": 39
+  },
+  "split_counts": {
+    "train": 100,
+    "val": 20,
+    "test": 20
+  },
+  "selected_max_seq_len": 3072,
+  "database_content_sha256": "41ac71ff377f8d94ad5dfe286ece09ea555992f0c113e6728c1d705f0712387c",
+  "dataset_manifest_sha256": "fe10a20b1314decf970504e3a6a6dee9f2fbeabf75cdefefe037ab2e4c821088",
+  "source_snapshot_sha256": "1e0ced81067503ebf481ccb414e50dbc1df1a524627769292366b8781ead785b",
+  "limits": [
+    "Smoke data only: final large SFT/val/test datasets not generated",
+    "All current tasks have a named mandatory POI; broaden task types in the formal dataset",
+    "Snapshot zero prices/coordinates/hours are not real-time verified",
+    "No LLM test success rates or training costs measured"
+  ],
+  "next_stage": "P2 preparation; GPU rental and any training require authorization and a cost cap",
+  "gpu_rented": false,
+  "training_started": false,
+  "remote_pushed": false,
+  "llm_test_inference_executed": false
+}

@@ -1,0 +1,25 @@
+# Local environments, downloaded upstream repositories, models and source data
+.venv/
+.cache/
+third_party/
+models/
+data/raw/
+data/processed/
+data/splits/
+tmp/
+results/local/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.mp4
+*.m4a
+node_modules/
+dist/
+output/autodl/

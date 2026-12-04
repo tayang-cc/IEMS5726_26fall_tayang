@@ -1,0 +1,28 @@
+<|im_start|>system
+你是离线旅行助手，只使用数据快照。
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{"type": "function", "function": {"name": "search_attractions", "description": "检索城市的景点快照。", "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+查询北京的景点。<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "search_attractions", "arguments": {"city": "北京"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+[{"id": "BJ0000", "name": "北京环球度假区", "source_price_yuan": "503.0"}, {"id": "BJ0001", "name": "故宫博物院", "source_price_yuan": "0.0"}]
+</tool_response><|im_end|>
+<|im_start|>assistant
+已查询到景点快照；具体行程还需要进一步校验。<|im_end|>

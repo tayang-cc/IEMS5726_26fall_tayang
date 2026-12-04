@@ -1,0 +1,53 @@
+{
+  "conversations": [
+    {
+      "role": "system",
+      "content": "你是离线北京一日游助手。金额均为人民币分，时间HH:MM。价格是静态快照，交通为估算；仅计门票和景点间交通，从首景点开始、末景点结束。先检索、查详情，再提交所选ID顺序校验；预算和时间必须与用户一致。最多5次调用；出错后修正参数。最终只输出JSON：成功含status=ok、attraction_ids、total_cost、finish；无解须有工具返回的全局证明，输出status=infeasible、reason和suggestion。",
+      "tools": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"description\":\"按城市/名称query检索；max_price为分，最多5条。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"maxLength\":20,\"minLength\":1,\"type\":\"string\"},\"query\":{\"default\":\"\",\"maxLength\":80,\"type\":\"string\"},\"categories\":{\"items\":{\"enum\":[\"culture\",\"nature\",\"art\"],\"type\":\"string\"},\"maxItems\":3,\"type\":\"array\"},\"max_price\":{\"anyOf\":[{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null},\"limit\":{\"default\":5,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"city\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"description\":\"按ID获取费用、时段、停留和坐标。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\"}},\"required\":[\"ids\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"description\":\"校验所选ID及顺序；budget为分；不替换路线。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"attraction_ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":4,\"minItems\":2,\"type\":\"array\"},\"start_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"end_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"budget\":{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"attraction_ids\",\"start_time\",\"end_time\",\"budget\"],\"type\":\"object\"}}}]"
+    },
+    {
+      "role": "user",
+      "content": "请选4处北京景点并排好顺序，必访故宫珍宝馆。可用时间09:30到18:00、费用最多200.00元，偏好历史文化。"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"query\":\"故宫珍宝馆\",\"limit\":1}}}]"
+    },
+    {
+      "role": "tool",
+      "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0044\",\"name\":\"故宫珍宝馆\",\"category\":\"culture\",\"price\":0}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"categories\":[\"culture\"],\"max_price\":20000,\"limit\":4}}}]"
+    },
+    {
+      "role": "tool",
+      "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0001\",\"name\":\"故宫博物院\",\"category\":\"culture\",\"price\":0},{\"id\":\"BJ0003\",\"name\":\"中国国家博物馆\",\"category\":\"culture\",\"price\":0},{\"id\":\"BJ0004\",\"name\":\"颐和园\",\"category\":\"culture\",\"price\":3000},{\"id\":\"BJ0005\",\"name\":\"恭王府\",\"category\":\"culture\",\"price\":4000}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"arguments\":{\"ids\":[\"BJ0044\",\"BJ0001\",\"BJ0003\",\"BJ0004\",\"BJ0005\"]}}}]"
+    },
+    {
+      "role": "tool",
+      "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0044\",\"name\":\"故宫珍宝馆\",\"price\":0,\"open\":\"08:30\",\"close\":\"17:00\",\"stay\":120,\"lat\":39.925979,\"lon\":116.406346},{\"id\":\"BJ0001\",\"name\":\"故宫博物院\",\"price\":0,\"open\":\"08:30\",\"close\":\"17:00\",\"stay\":30,\"lat\":39.924091,\"lon\":116.403414},{\"id\":\"BJ0003\",\"name\":\"中国国家博物馆\",\"price\":0,\"open\":\"09:00\",\"close\":\"17:00\",\"stay\":180,\"lat\":39.911449,\"lon\":116.408018},{\"id\":\"BJ0004\",\"name\":\"颐和园\",\"price\":3000,\"open\":\"06:00\",\"close\":\"20:00\",\"stay\":30,\"lat\":40.008817,\"lon\":116.280234},{\"id\":\"BJ0005\",\"name\":\"恭王府\",\"price\":4000,\"open\":\"08:30\",\"close\":\"17:00\",\"stay\":60,\"lat\":39.943381,\"lon\":116.392599}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"arguments\":{\"attraction_ids\":[\"BJ0003\",\"BJ0001\",\"BJ0044\",\"BJ0005\"],\"start_time\":\"09:30\",\"end_time\":\"18:00\",\"budget\":20000}}}]"
+    },
+    {
+      "role": "tool",
+      "content": "{\"ok\":true,\"itinerary\":{\"city\":\"北京\",\"ids\":[\"BJ0003\",\"BJ0001\",\"BJ0044\",\"BJ0005\"],\"visits\":[{\"id\":\"BJ0003\",\"start\":\"09:30\",\"end\":\"12:30\",\"ticket\":0},{\"id\":\"BJ0001\",\"start\":\"12:38\",\"end\":\"13:08\",\"ticket\":0},{\"id\":\"BJ0044\",\"start\":\"13:14\",\"end\":\"15:14\",\"ticket\":0},{\"id\":\"BJ0005\",\"start\":\"15:24\",\"end\":\"16:24\",\"ticket\":4000}],\"legs\":[{\"from\":\"BJ0003\",\"to\":\"BJ0001\",\"minutes\":8,\"cost\":1492},{\"from\":\"BJ0001\",\"to\":\"BJ0044\",\"minutes\":6,\"cost\":1266},{\"from\":\"BJ0044\",\"to\":\"BJ0005\",\"minutes\":10,\"cost\":1653}],\"cost\":{\"tickets\":4000,\"transport\":4411,\"total\":8411},\"finish\":\"16:24\",\"transport_estimated\":true,\"snapshot\":\"2026.08.2\"},\"preferences_covered\":[\"culture\"]}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"status\":\"ok\",\"attraction_ids\":[\"BJ0003\",\"BJ0001\",\"BJ0044\",\"BJ0005\"],\"total_cost\":8411,\"finish\":\"16:24\"}"
+    }
+  ]
+}

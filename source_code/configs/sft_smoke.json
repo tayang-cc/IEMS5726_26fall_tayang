@@ -1,0 +1,22 @@
+{
+  "stage": "smoke",
+  "method": "full_parameter_sft",
+  "from_weight": "full_sft",
+  "base_checkpoint": "models/official/minimind3/full_sft_768.pth",
+  "model_config": "source_code/configs/minimind3.json",
+  "dataset_directory": "data/splits/smoke-v1",
+  "dataset_manifest_sha256": "fe10a20b1314decf970504e3a6a6dee9f2fbeabf75cdefefe037ab2e4c821088",
+  "max_seq_len": 3072,
+  "epochs": 1,
+  "batch_size": 4,
+  "accumulation_steps": 1,
+  "validation_batch_size": 1,
+  "learning_rate": 0.00001,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.05,
+  "grad_clip": 1.0,
+  "save_every_updates": 5,
+  "seed": 42,
+  "precision": "auto",
+  "deterministic": true
+}

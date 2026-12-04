@@ -1,0 +1,322 @@
+[
+  {
+    "repo": "jingyaogong/minimind-3-pytorch",
+    "revision": "edba70ec15e06bc4280fbb96ac3383d73a7eab91",
+    "source_file": "full_sft_768.pth",
+    "local_path": "models/official/minimind3/full_sft_768.pth",
+    "bytes": 137683346,
+    "sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+    "upstream_lfs_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+    "url": "https://huggingface.co/jingyaogong/minimind-3-pytorch/resolve/edba70ec15e06bc4280fbb96ac3383d73a7eab91/full_sft_768.pth"
+  },
+  {
+    "repo": "jingyaogong/minimind-3",
+    "revision": "f92512d4cd6142fa9acc0d6022375049a8974bf6",
+    "source_file": "tokenizer.json",
+    "local_path": "source_code/vendor/minimind/model/tokenizer.json",
+    "bytes": 451182,
+    "sha256": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/jingyaogong/minimind-3/resolve/f92512d4cd6142fa9acc0d6022375049a8974bf6/tokenizer.json"
+  },
+  {
+    "repo": "jingyaogong/minimind-3",
+    "revision": "f92512d4cd6142fa9acc0d6022375049a8974bf6",
+    "source_file": "config.json",
+    "local_path": "models/official/hf_reference/config.json",
+    "bytes": 863,
+    "sha256": "efcfa39ede9bbb5b64ded2bb90969e4b840f0f9e1e36725d386acb7eca1c6d05",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/jingyaogong/minimind-3/resolve/f92512d4cd6142fa9acc0d6022375049a8974bf6/config.json"
+  },
+  {
+    "repo": "jingyaogong/minimind-3",
+    "revision": "f92512d4cd6142fa9acc0d6022375049a8974bf6",
+    "source_file": "tokenizer_config.json",
+    "local_path": "models/official/hf_reference/tokenizer_config.json",
+    "bytes": 7545,
+    "sha256": "04ae7620b9cf93fd2d6fbf94936b0c3c4be65f30cd6ef6fa8741baac986525d1",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/jingyaogong/minimind-3/resolve/f92512d4cd6142fa9acc0d6022375049a8974bf6/tokenizer_config.json"
+  },
+  {
+    "repo": "jingyaogong/minimind-3",
+    "revision": "f92512d4cd6142fa9acc0d6022375049a8974bf6",
+    "source_file": "chat_template.jinja",
+    "local_path": "models/official/hf_reference/chat_template.jinja",
+    "bytes": 3895,
+    "sha256": "97c6a9ef3f8d35044f435bb7773f1af160a7328ab6e8d2e9d67702941320a711",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/jingyaogong/minimind-3/resolve/f92512d4cd6142fa9acc0d6022375049a8974bf6/chat_template.jinja"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel-Sandbox",
+    "revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+    "source_file": "raw/ChinaTravel_sandbox_zh.zip",
+    "local_path": "data/raw/chinatravel/ChinaTravel_sandbox_zh.zip",
+    "bytes": 1027737,
+    "sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+    "upstream_lfs_sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/resolve/885c7dad143bf040238ddca263f4788d582ee0f4/raw/ChinaTravel_sandbox_zh.zip"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel-Sandbox",
+    "revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+    "source_file": "release_manifest.json",
+    "local_path": "data/raw/chinatravel/release_manifest.json",
+    "bytes": 4330,
+    "sha256": "0f683d97f340d37fd416458f72d17662d9d0246d571e629948bca2c93d00696a",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/resolve/885c7dad143bf040238ddca263f4788d582ee0f4/release_manifest.json"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel-Sandbox",
+    "revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+    "source_file": "manifests/SHA256SUMS.zh",
+    "local_path": "data/raw/chinatravel/SHA256SUMS.zh",
+    "bytes": 14995,
+    "sha256": "43fe164ea607708e1d3bf1663a73b321ef00eff429a04d5a2edb03bea1d949e3",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/resolve/885c7dad143bf040238ddca263f4788d582ee0f4/manifests/SHA256SUMS.zh"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "easy.csv",
+    "local_path": "data/raw/chinatravel/queries/easy.csv",
+    "bytes": 353344,
+    "sha256": "cb0b7940defa8a9b260bac12bee3fb3254678883b40371c3ca8f33c5f37153e3",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/easy.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "human.csv",
+    "local_path": "data/raw/chinatravel/queries/human.csv",
+    "bytes": 171906,
+    "sha256": "2f0d61e37665a345bd428732ace6e1ce9d6de2af8d292047bcf5cc1c4f9cfc78",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/human.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "human1000.csv",
+    "local_path": "data/raw/chinatravel/queries/human1000.csv",
+    "bytes": 205683,
+    "sha256": "9fca5b9044fb351619f47e1573320cc512259fd3539d08937c62c560a54a7f05",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/human1000.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "medium.csv",
+    "local_path": "data/raw/chinatravel/queries/medium.csv",
+    "bytes": 275424,
+    "sha256": "9cd49188a8f2a01b900abecc3f10263c257bcb761cf2635e5f0d4fb53d93f77b",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/medium.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "phase2/competition_test.csv",
+    "local_path": "data/raw/chinatravel/queries/phase2/competition_test.csv",
+    "bytes": 665811,
+    "sha256": "fbc3379e930c6fc22071bbd2fedaf7c4d34d47cc3a157e8db22cffeb99715447",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/phase2/competition_test.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "phase2/part-00000.csv",
+    "local_path": "data/raw/chinatravel/queries/phase2/part-00000.csv",
+    "bytes": 6591925,
+    "sha256": "b29f83271a374a4131ed30254e36ccc700beae953350c34baeed2fd271f1f42c",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/phase2/part-00000.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "phase2/part-00001.csv",
+    "local_path": "data/raw/chinatravel/queries/phase2/part-00001.csv",
+    "bytes": 6517770,
+    "sha256": "5dd3ed1f5a07a1d216f1a70d4b5d560fdf4e61d128de7d2f7eec56476348b5ef",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/phase2/part-00001.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference0_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference0_base50.csv",
+    "bytes": 78584,
+    "sha256": "a9b6d327e39f280735a181f2d169b8c7c0feeab9c8a67dedcc7a7f1d00c0d356",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference0_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference1_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference1_base50.csv",
+    "bytes": 87705,
+    "sha256": "d190734cb22e19359c9a116bc2f4d2e7a86ed29f3dcbb9cec986203ee3389fdb",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference1_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference2_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference2_base50.csv",
+    "bytes": 90548,
+    "sha256": "7ea3c22a899b28ec3e29b5947f22cd6e5ee57009e1ca3a435dcc82ca153bbced",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference2_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference3_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference3_base50.csv",
+    "bytes": 89198,
+    "sha256": "b44a2d0c39db6f881173f7ea09fe2b4cc6b5b1b47015b3cc252c7fbfaa99ee20",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference3_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference4_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference4_base50.csv",
+    "bytes": 79062,
+    "sha256": "feb8fc2c0b8ff308e29e17a6c004bf870d4ac5fbb8cd8fce5e82f52fe866e075",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference4_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference5_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference5_base50.csv",
+    "bytes": 97576,
+    "sha256": "9f8e2b7d2a8aa5fa4f97e62aead559f08a0ec955d09a4c5ddcadb0a82f34a076",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference5_base50.csv"
+  },
+  {
+    "repo": "LAMDA-NeSy/ChinaTravel",
+    "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+    "source_file": "preference_base50.csv",
+    "local_path": "data/raw/chinatravel/queries/preference_base50.csv",
+    "bytes": 60065,
+    "sha256": "3c83ea677c3d312e1d5d792b3e379c7d0d0ec90fc91ea1d161877f2f6bae7331",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel/resolve/a7d893afb628af6ca181625b6c7cca2d60a6bccb/preference_base50.csv"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "TravelPlanner_Val180.jsonl",
+    "local_path": "data/raw/agentstar/queries/TravelPlanner_Val180.jsonl",
+    "bytes": 113526,
+    "sha256": "1ca09e5795080c2183ddaf8aa73ee452fbcb6337b9d2d695a9e178a1c2886926",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/TravelPlanner_Val180.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "TravelTotal_17K.jsonl",
+    "local_path": "data/raw/agentstar/queries/TravelTotal_17K.jsonl",
+    "bytes": 11437103,
+    "sha256": "91abb62a589340117747feed3cf3c9ca612ec0d39224930934795b7fca268606",
+    "upstream_lfs_sha256": "91abb62a589340117747feed3cf3c9ca612ec0d39224930934795b7fca268606",
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/TravelTotal_17K.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "Travel_Easy_1K.jsonl",
+    "local_path": "data/raw/agentstar/queries/Travel_Easy_1K.jsonl",
+    "bytes": 562892,
+    "sha256": "968381c75d196dce4de7d3b1cd9edefce008a9ea8fce96bad0549124e37dba1b",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/Travel_Easy_1K.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "Travel_Hard_1K.jsonl",
+    "local_path": "data/raw/agentstar/queries/Travel_Hard_1K.jsonl",
+    "bytes": 755719,
+    "sha256": "99411a889da59f77366b697c7628cf6a3905be7cd02a437b0dafd0570624213f",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/Travel_Hard_1K.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "Travel_Medium_1K.jsonl",
+    "local_path": "data/raw/agentstar/queries/Travel_Medium_1K.jsonl",
+    "bytes": 621166,
+    "sha256": "d6c4a442f15912c641621c2d9247490715bd70644b1b4ec909f5745fdf980ce5",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/Travel_Medium_1K.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDataset",
+    "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+    "source_file": "Travel_Mixed_1K_RL.jsonl",
+    "local_path": "data/raw/agentstar/queries/Travel_Mixed_1K_RL.jsonl",
+    "bytes": 635390,
+    "sha256": "721616fca5835a20c28feb650ba26c012b7a26cd069e460e10aae6fca37d12f2",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDataset/resolve/d644daaffe2c6a1ec63d86c70fe4c639215f28ee/Travel_Mixed_1K_RL.jsonl"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDatabase",
+    "revision": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+    "source_file": "attractions.csv",
+    "local_path": "data/raw/agentstar/database/attractions.csv",
+    "bytes": 817982,
+    "sha256": "8007fa851ba5b3adb205fbd298169c95116b297cef7ccd21dbea26ecce2605d8",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDatabase/resolve/985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e/attractions.csv"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDatabase",
+    "revision": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+    "source_file": "clean_accommodations_2022.csv",
+    "local_path": "data/raw/agentstar/database/clean_accommodations_2022.csv",
+    "bytes": 520458,
+    "sha256": "7e70cc8cb573e824267be47153a3cf7934c839f01c955fb523d18be405921d86",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDatabase/resolve/985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e/clean_accommodations_2022.csv"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDatabase",
+    "revision": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+    "source_file": "clean_restaurant_2022.csv",
+    "local_path": "data/raw/agentstar/database/clean_restaurant_2022.csv",
+    "bytes": 683023,
+    "sha256": "a38ef00a3398b1ef78306a9b1851c491723d27899c6a1d4a3d6fe042929c0f26",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDatabase/resolve/985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e/clean_restaurant_2022.csv"
+  },
+  {
+    "repo": "xxwu/Agent-STAR-TravelDatabase",
+    "revision": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+    "source_file": "distance.csv",
+    "local_path": "data/raw/agentstar/database/distance.csv",
+    "bytes": 795427,
+    "sha256": "7dc1a26dc7877ae96ce63e74be0d9660bbdef96ffccaffce441128e3a4864a27",
+    "upstream_lfs_sha256": null,
+    "url": "https://huggingface.co/datasets/xxwu/Agent-STAR-TravelDatabase/resolve/985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e/distance.csv"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "fixture_purpose": "P0 serialization audit only; no training/splits/task-success claim",
+  "tokenizer_vocab_size": 6400,
+  "bos_eos_pad_ids": [
+    1,
+    2,
+    0
+  ],
+  "rendered_tokens_with_empty_think": 402,
+  "tokens_after_fixed_empty_think_removal": 390,
+  "max_length": 768,
+  "truncated": false,
+  "supervised_token_count": 53,
+  "role_token_counts_excluding_headers": {
+    "system": 222,
+    "user": 8,
+    "tool_response": 85,
+    "assistant": 53,
+    "padding": 378
+  },
+  "supervised_tool_call": true,
+  "supervised_final_answer": true,
+  "system_user_tool_padding_masked": true,
+  "shift_verified_by_actual_forward": true,
+  "model_loss": 1.327589750289917,
+  "manual_shifted_loss": 1.327589750289917,
+  "loss_note": "One fixture compatibility check, not validation loss or model quality evidence.",
+  "first_shifted_targets": [
+    {
+      "logit_position": 242,
+      "target_position": 243,
+      "target_token": "<tool_call>"
+    },
+    {
+      "logit_position": 243,
+      "target_position": 244,
+      "target_token": "\n"
+    },
+    {
+      "logit_position": 244,
+      "target_position": 245,
+      "target_token": "{"
+    },
+    {
+      "logit_position": 245,
+      "target_position": 246,
+      "target_token": "\""
+    },
+    {
+      "logit_position": 246,
+      "target_position": 247,
+      "target_token": "name"
+    },
+    {
+      "logit_position": 247,
+      "target_position": 248,
+      "target_token": "\":"
+    },
+    {
+      "logit_position": 248,
+      "target_position": 249,
+      "target_token": " \""
+    },
+    {
+      "logit_position": 249,
+      "target_position": 250,
+      "target_token": "se"
+    }
+  ],
+  "negative_parser_checks_passed": 6,
+  "training_started": false,
+  "preprocessing_issue": "Pinned SFTDataset randomly removes empty think tags (80%). P1 must make this deterministic and match inference without changing the tokenizer/template."
+}

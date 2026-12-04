@@ -1,0 +1,240 @@
+{
+  "producer": "offline_deterministic_expert_not_language_model",
+  "task": {
+    "task_id": "task-0203a7675a7005be",
+    "task_key": "0203a7675a7005be05d53ea35a09d1aa71b165d076edb1f7bfd506193dd21d8f",
+    "group_id": "group-994e60386e05c79d",
+    "split": "train",
+    "kind": "infeasible",
+    "spec": {
+      "city": "北京",
+      "budget_cents": 0,
+      "start_time": "09:00",
+      "end_time": "19:00",
+      "min_stops": 3,
+      "max_stops": 3,
+      "preferences": [
+        "nature"
+      ],
+      "required_ids": [
+        "BJ0031"
+      ],
+      "excluded_ids": []
+    },
+    "utterance": "预算0.00元，时间从09:00到19:00，请给北京3景点方案。我喜欢自然公园，并且需要包含朝阳公园。",
+    "template_id": "train-6"
+  },
+  "sample": {
+    "conversations": [
+      {
+        "role": "system",
+        "content": "你是离线北京一日游助手。金额均为人民币分，时间HH:MM。价格是静态快照，交通为估算；仅计门票和景点间交通，从首景点开始、末景点结束。先检索、查详情，再提交所选ID顺序校验；预算和时间必须与用户一致。最多5次调用；出错后修正参数。最终只输出JSON：成功含status=ok、attraction_ids、total_cost、finish；无解须有工具返回的全局证明，输出status=infeasible、reason和suggestion。",
+        "tools": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"description\":\"按城市/名称query检索；max_price为分，最多5条。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"maxLength\":20,\"minLength\":1,\"type\":\"string\"},\"query\":{\"default\":\"\",\"maxLength\":80,\"type\":\"string\"},\"categories\":{\"items\":{\"enum\":[\"culture\",\"nature\",\"art\"],\"type\":\"string\"},\"maxItems\":3,\"type\":\"array\"},\"max_price\":{\"anyOf\":[{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null},\"limit\":{\"default\":5,\"maximum\":5,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"city\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"description\":\"按ID获取费用、时段、停留和坐标。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":5,\"minItems\":1,\"type\":\"array\"}},\"required\":[\"ids\"],\"type\":\"object\"}}},{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"description\":\"校验所选ID及顺序；budget为分；不替换路线。\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"attraction_ids\":{\"items\":{\"pattern\":\"^BJ\\\\d{4}$\",\"type\":\"string\"},\"maxItems\":4,\"minItems\":2,\"type\":\"array\"},\"start_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"end_time\":{\"pattern\":\"^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$|^24:00$\",\"type\":\"string\"},\"budget\":{\"maximum\":1000000,\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"attraction_ids\",\"start_time\",\"end_time\",\"budget\"],\"type\":\"object\"}}}]"
+      },
+      {
+        "role": "user",
+        "content": "预算0.00元，时间从09:00到19:00，请给北京3景点方案。我喜欢自然公园，并且需要包含朝阳公园。"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"query\":\"朝阳公园\",\"limit\":1}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0031\",\"name\":\"朝阳公园\",\"category\":\"nature\",\"price\":0}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"categories\":[\"nature\"],\"max_price\":0,\"limit\":4}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0019\",\"name\":\"景山公园\",\"category\":\"nature\",\"price\":0},{\"id\":\"BJ0028\",\"name\":\"北海公园\",\"category\":\"nature\",\"price\":0},{\"id\":\"BJ0031\",\"name\":\"朝阳公园\",\"category\":\"nature\",\"price\":0},{\"id\":\"BJ0078\",\"name\":\"后海\",\"category\":\"nature\",\"price\":0}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"get_attraction\",\"arguments\":{\"ids\":[\"BJ0031\",\"BJ0019\",\"BJ0028\",\"BJ0078\"]}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0031\",\"name\":\"朝阳公园\",\"price\":0,\"open\":\"06:00\",\"close\":\"22:00\",\"stay\":150,\"lat\":39.950002,\"lon\":116.489114},{\"id\":\"BJ0019\",\"name\":\"景山公园\",\"price\":0,\"open\":\"06:00\",\"close\":\"21:00\",\"stay\":120,\"lat\":39.932136,\"lon\":116.402966},{\"id\":\"BJ0028\",\"name\":\"北海公园\",\"price\":0,\"open\":\"06:00\",\"close\":\"21:00\",\"stay\":150,\"lat\":39.934167,\"lon\":116.395006},{\"id\":\"BJ0078\",\"name\":\"后海\",\"price\":0,\"open\":\"00:00\",\"close\":\"24:00\",\"stay\":150,\"lat\":39.948183,\"lon\":116.394776}]}"
+      },
+      {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"create_itinerary\",\"arguments\":{\"attraction_ids\":[\"BJ0031\",\"BJ0019\",\"BJ0028\"],\"start_time\":\"09:00\",\"end_time\":\"19:00\",\"budget\":0}}}]"
+      },
+      {
+        "role": "tool",
+        "content": "{\"ok\":false,\"error\":{\"code\":\"CONSTRAINT_VIOLATION\",\"violations\":[{\"code\":\"BUDGET_EXCEEDED\",\"detail\":\"\"}],\"global_infeasibility\":{\"reason\":\"budget\",\"minimum_cents_lower_bound\":2402,\"budget_cents\":0,\"basis\":\"cheapest minimum-count tickets plus globally minimum inter-attraction fares\"}}}"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"status\":\"infeasible\",\"reason\":\"budget\",\"suggestion\":\"请提高门票与景点间交通预算。\"}"
+      }
+    ]
+  },
+  "actual_tool_events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "朝阳公园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0031",
+            "name": "朝阳公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "nature"
+        ],
+        "max_price": 0,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0031",
+            "name": "朝阳公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0078",
+            "name": "后海",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0031",
+          "BJ0019",
+          "BJ0028",
+          "BJ0078"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0031",
+            "name": "朝阳公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "22:00",
+            "stay": 150,
+            "lat": 39.950002,
+            "lon": 116.489114
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.932136,
+            "lon": 116.402966
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 150,
+            "lat": 39.934167,
+            "lon": 116.395006
+          },
+          {
+            "id": "BJ0078",
+            "name": "后海",
+            "price": 0,
+            "open": "00:00",
+            "close": "24:00",
+            "stay": 150,
+            "lat": 39.948183,
+            "lon": 116.394776
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0031",
+          "BJ0019",
+          "BJ0028"
+        ],
+        "start_time": "09:00",
+        "end_time": "19:00",
+        "budget": 0
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_VIOLATION",
+          "violations": [
+            {
+              "code": "BUDGET_EXCEEDED",
+              "detail": ""
+            }
+          ],
+          "global_infeasibility": {
+            "reason": "budget",
+            "minimum_cents_lower_bound": 2402,
+            "budget_cents": 0,
+            "basis": "cheapest minimum-count tickets plus globally minimum inter-attraction fares"
+          }
+        }
+      }
+    }
+  ],
+  "final": {
+    "status": "infeasible",
+    "reason": "budget",
+    "suggestion": "请提高门票与景点间交通预算。"
+  }
+}

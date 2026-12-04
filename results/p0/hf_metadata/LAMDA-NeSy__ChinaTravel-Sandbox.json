@@ -1,0 +1,349 @@
+{
+  "observed_at_utc": "2026-12-04T11:31:32.131685+00:00",
+  "api_url": "https://huggingface.co/api/datasets/LAMDA-NeSy/ChinaTravel-Sandbox?blobs=true",
+  "metadata": {
+    "_id": "6a82b9279a10ec9cac9b3bd3",
+    "id": "LAMDA-NeSy/ChinaTravel-Sandbox",
+    "author": "LAMDA-NeSy",
+    "sha": "885c7dad143bf040238ddca263f4788d582ee0f4",
+    "lastModified": "2026-09-15T13:07:03.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "language:zh",
+      "language:en",
+      "license:cc-by-4.0",
+      "size_categories:10K<n<100K",
+      "format:parquet",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "arxiv:2412.13682",
+      "region:us",
+      "travel-planning",
+      "language-agents",
+      "benchmark"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tChinaTravel Sandbox Environment Database\n\t\n\nThis dataset is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).\nEnglish | 简体中文\nRelease version: 2026.08.2\n\n\t\n\t\t\n\t\n\t\n\t\tEnglish\n\t\n\nThis dataset contains the bilingual static sandbox used by\nChinaTravel. It is a companion to\nthe ChinaTravel query dataset\nand an artifact of the\nChinaTravel paper.\nThe raw ZIP snapshots preserve the exact directory layout expected by the\nChinaTravel evaluator. Viewer-friendly Parquet… See the full description on the dataset page: https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox.",
+    "downloads": 686,
+    "likes": 0,
+    "cardData": {
+      "license": "cc-by-4.0",
+      "language": [
+        "zh",
+        "en"
+      ],
+      "tags": [
+        "travel-planning",
+        "language-agents",
+        "benchmark"
+      ],
+      "configs": [
+        {
+          "config_name": "attractions",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/attractions.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/attractions.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "restaurants",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/restaurants.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/restaurants.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "accommodations",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/accommodations.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/accommodations.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "trains",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/trains.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/trains.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "flights",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/flights.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/flights.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "poi",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/poi.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/poi.parquet"
+            }
+          ]
+        },
+        {
+          "config_name": "subway_stations",
+          "data_files": [
+            {
+              "split": "zh",
+              "path": "data/zh/subway_stations.parquet"
+            },
+            {
+              "split": "en",
+              "path": "data/en/subway_stations.parquet"
+            }
+          ]
+        }
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+        "size": 2504
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "bc18dae813140cafee871db9f8d286c3e14b7c0f",
+        "size": 5556
+      },
+      {
+        "rfilename": "data/en/accommodations.parquet",
+        "blobId": "2c63b95507aeee17aa0bcf812b39c1df9620de89",
+        "size": 210185,
+        "lfs": {
+          "sha256": "8e1b61f647e9a0ec8b7ef9695fb8eecbda8ffa421a890bbc8cf3331b6bb1a113",
+          "size": 210185,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/en/attractions.parquet",
+        "blobId": "0a071d8544a408828b30b504c97c978b7dba32a9",
+        "size": 125736,
+        "lfs": {
+          "sha256": "413ddc7a9d9c6e4b41f16faf506e61b86d295fd602ded350a2d4388bdcd71079",
+          "size": 125736,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/en/flights.parquet",
+        "blobId": "c18c30e3257ab9f54de6228d254f46fe00ddf0ff",
+        "size": 15461,
+        "lfs": {
+          "sha256": "34118a14d5b4615002f61ed46b0a49700fd79fa689f1e9f21bb95f8debec508b",
+          "size": 15461,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "data/en/poi.parquet",
+        "blobId": "f9c4d6e664d448a95bce3f9de39ee62258f5b621",
+        "size": 426301,
+        "lfs": {
+          "sha256": "c22de285f79c636369f5cc1d3c7df4ca1595c34d2674cfe3e87fc63af7420663",
+          "size": 426301,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/en/restaurants.parquet",
+        "blobId": "a9fbf9611cb536f33a660912903e45f1f769f00b",
+        "size": 331613,
+        "lfs": {
+          "sha256": "538c51244abb35054c905742de0efb974390062bd1f51c8ec1107f046cc11c24",
+          "size": 331613,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/en/subway_stations.parquet",
+        "blobId": "45bfa07f71922f85e832c9fecbf2a7f05adea060",
+        "size": 83186,
+        "lfs": {
+          "sha256": "fe37a47e771806bb4f7f13f5da73f018590fa6af4dc4665d1670a836822e6b02",
+          "size": 83186,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "data/en/trains.parquet",
+        "blobId": "5817ab73c2a2f2a96b43639e4047b8e0b0c05e61",
+        "size": 58373,
+        "lfs": {
+          "sha256": "e144dbf4f0119f759891dc688f2627f89b42a4efb5a87c16083236d31ba22b93",
+          "size": 58373,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "data/zh/accommodations.parquet",
+        "blobId": "d5a0f9b7b4f91aef2723f99e764ac5ace0f40eab",
+        "size": 208340,
+        "lfs": {
+          "sha256": "e316a06aa94107d6e535cb02f120fcdbef6120c5ee00c21862c25460c4d742d7",
+          "size": 208340,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/zh/attractions.parquet",
+        "blobId": "7b9f64eadeadd7ab19a0465d3d6c3d323de71f9d",
+        "size": 121679,
+        "lfs": {
+          "sha256": "aa6ebb96f4f31b47fc90f1cb8b95d2d164202f99c1f0dac3398058cbb0e9ee7b",
+          "size": 121679,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/zh/flights.parquet",
+        "blobId": "cc949f70bb8fec888665bc46c364ca3b0a770300",
+        "size": 15301,
+        "lfs": {
+          "sha256": "e965e5db07cc0070460fc5fbbe400d7fa25bc028911d906faae329346743a987",
+          "size": 15301,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "data/zh/poi.parquet",
+        "blobId": "27c1c3982280457a304373d8bd3ffbc04785beff",
+        "size": 426387,
+        "lfs": {
+          "sha256": "2c0cde306e15add7462fc0991ced1b133ca87277f842937a561538e1d101ecfd",
+          "size": 426387,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/zh/restaurants.parquet",
+        "blobId": "dc14d39a308d3d1e52b07a3c029b414ed3cf6d4c",
+        "size": 306558,
+        "lfs": {
+          "sha256": "781893f1f8ae74af3dae2176b60665d12be41990163b25c579eff2ad84f3aaa9",
+          "size": 306558,
+          "pointerSize": 131
+        }
+      },
+      {
+        "rfilename": "data/zh/subway_stations.parquet",
+        "blobId": "4094cf85285ade8d136e208cf5828c5be3857e34",
+        "size": 82081,
+        "lfs": {
+          "sha256": "5259215b88ed360a050262cda6ffaf1a1e84912abd36942108525d734e16f42e",
+          "size": 82081,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "data/zh/trains.parquet",
+        "blobId": "aa5bc26887728d1665e20c509ae9b466abcb1a7e",
+        "size": 58119,
+        "lfs": {
+          "sha256": "e3be634fd1751b7bcc0df2d33345d0ffccd212871cf3f86c07c56d1a57af396f",
+          "size": 58119,
+          "pointerSize": 130
+        }
+      },
+      {
+        "rfilename": "manifests/DATA_QUALITY_FIXES_2026_08.md",
+        "blobId": "d7fe7b24ab6d0b7168cf140578356be68abbe51d",
+        "size": 1442
+      },
+      {
+        "rfilename": "manifests/ENGLISH_FIXES.md",
+        "blobId": "52abda9b2bc750da5adae0399c4a6e7ac1dbe5d1",
+        "size": 3339
+      },
+      {
+        "rfilename": "manifests/SHA256SUMS.en",
+        "blobId": "839535fbd435b0995ee22e0a1298696f4a661081",
+        "size": 14995
+      },
+      {
+        "rfilename": "manifests/SHA256SUMS.zh",
+        "blobId": "a97d22913ae8e84ec5bce196dc0275113d033bf6",
+        "size": 14995
+      },
+      {
+        "rfilename": "manifests/data_quality_repairs_2026_08.json",
+        "blobId": "ba273979f0d089e560784bc4712bb199f2baa79e",
+        "size": 1328
+      },
+      {
+        "rfilename": "manifests/english_manifest.json",
+        "blobId": "25f0f6cd0d1a5a04d8517b6a7fa6b2a4f071f24b",
+        "size": 6860
+      },
+      {
+        "rfilename": "raw/ChinaTravel_sandbox_en.zip",
+        "blobId": "28272166239c719fc9f23953f25e169430ef3d91",
+        "size": 1034319,
+        "lfs": {
+          "sha256": "311e8beb69efeed032d5651b3e597e97c8b2120f6858b788bfa37658cc966c77",
+          "size": 1034319,
+          "pointerSize": 132
+        }
+      },
+      {
+        "rfilename": "raw/ChinaTravel_sandbox_zh.zip",
+        "blobId": "890dbd58fa361e144fb841d99edbb2078dfcf7ec",
+        "size": 1027737,
+        "lfs": {
+          "sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+          "size": 1027737,
+          "pointerSize": 132
+        }
+      },
+      {
+        "rfilename": "release_manifest.json",
+        "blobId": "d90f1ecad625a692ea44a320a0c906d49882ca4a",
+        "size": 4330
+      }
+    ],
+    "createdAt": "2026-08-17T07:32:55.000Z",
+    "usedStorage": 8175159
+  }
+}

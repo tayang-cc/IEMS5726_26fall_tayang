@@ -1,0 +1,67 @@
+{
+  "observed_at_utc": "2026-12-04T11:31:32.070739+00:00",
+  "api_url": "https://huggingface.co/api/datasets/xxwu/Agent-STAR-TravelDatabase?blobs=true",
+  "metadata": {
+    "_id": "69c0b7f205a4f1fa9455f3d6",
+    "id": "xxwu/Agent-STAR-TravelDatabase",
+    "author": "xxwu",
+    "sha": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+    "lastModified": "2026-03-23T03:50:51.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "license:mit",
+      "region:us"
+    ],
+    "downloads": 212,
+    "likes": 0,
+    "cardData": {
+      "license": "mit"
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes",
+        "blobId": "3e3abe98e9d9bc0800e949610f702e729ff95bdc",
+        "size": 2563
+      },
+      {
+        "rfilename": "README.md",
+        "blobId": "7be5fc7f47d5db027d120b8024982df93db95b74",
+        "size": 24
+      },
+      {
+        "rfilename": "attractions.csv",
+        "blobId": "3a194729fc2f24253b9ce4806265706609cc5c17",
+        "size": 817982
+      },
+      {
+        "rfilename": "clean_Flights_2022.csv",
+        "blobId": "56dd4b07463a85b52b9fac99f52bbfa48e52645c",
+        "size": 304807007,
+        "lfs": {
+          "sha256": "8dafdb0e3f8b79ce599a1e612a772865295bc226b46e5fb278368f7255b11cee",
+          "size": 304807007,
+          "pointerSize": 134
+        }
+      },
+      {
+        "rfilename": "clean_accommodations_2022.csv",
+        "blobId": "1a3144dc7ec77e247f4eefd089f5104fc65caebe",
+        "size": 520458
+      },
+      {
+        "rfilename": "clean_restaurant_2022.csv",
+        "blobId": "0fae68836f282b47bb57334d8efbc9ec9885dbcb",
+        "size": 683023
+      },
+      {
+        "rfilename": "distance.csv",
+        "blobId": "1cd21162c0fe7da42fae113dea2b4c9b0d994b95",
+        "size": 795427
+      }
+    ],
+    "createdAt": "2026-03-23T03:48:02.000Z",
+    "usedStorage": 304807007
+  }
+}

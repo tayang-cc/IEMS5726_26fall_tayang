@@ -1,0 +1,74 @@
+[
+  {
+    "path": "LICENSE",
+    "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  },
+  {
+    "path": "requirements.txt",
+    "git_blob_sha1": "a8a6162cb2bfc7158df72b3bed2760c3e924501f",
+    "sha256": "8ccb82feaf9fd3d0da023e563c16cdcd71f8a3dd717c86329a1a9229f7f067e3",
+    "bytes": 612
+  },
+  {
+    "path": "model/model_minimind.py",
+    "git_blob_sha1": "ba6cd26c7811ec3a43edda8a0bd6d7f05b11dac8",
+    "sha256": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+    "bytes": 19146
+  },
+  {
+    "path": "model/tokenizer_config.json",
+    "git_blob_sha1": "e46c14a8b5a898eb4c6ba9bcdc148302ceb1fbbe",
+    "sha256": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110",
+    "bytes": 13308
+  },
+  {
+    "path": "dataset/lm_dataset.py",
+    "git_blob_sha1": "6aa220b7cc5ab31c8254fc84c099707b41e9a00d",
+    "sha256": "7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab",
+    "bytes": 11438
+  },
+  {
+    "path": "trainer/train_full_sft.py",
+    "git_blob_sha1": "d451f7f017ff6ec3644a4662c938edf703caecbe",
+    "sha256": "ac90511c6477a85f61515bfb9fe2d25dbc08c629c1b5c5640ae0c657dabfc598",
+    "bytes": 9687
+  },
+  {
+    "path": "trainer/trainer_utils.py",
+    "git_blob_sha1": "ee1e692a4b3eab97c0b3b0395b8d2eea12ce9570",
+    "sha256": "098690fa8e1fd2925815962376cfb80b7f46aea887a7f466c478ea72884576e2",
+    "bytes": 10908
+  },
+  {
+    "path": "eval_llm.py",
+    "git_blob_sha1": "020e95526bb3277839e5b7245fb4377ea7565e72",
+    "sha256": "c1de8af140af9e155bfc015acbed0de669ea652baa3b70df2da9ede95ce8e9be",
+    "bytes": 5830
+  },
+  {
+    "path": "scripts/convert_model.py",
+    "git_blob_sha1": "9771ca65cc7d17e90fa3c047a7dca2b5ee25a585",
+    "sha256": "a141304a40f593b6fbbcbfa56caf55db8ab3a83fdfefdfe731584f27f185af82",
+    "bytes": 8152
+  },
+  {
+    "path": "scripts/eval_toolcall.py",
+    "git_blob_sha1": "b32670122e55690621b874e57be7258981b2c46c",
+    "sha256": "4fc9b1be2a18ca8166089f31aaef5bbd0c7a454ae335c3c4ea6f2f1ab669f1a0",
+    "bytes": 15303
+  },
+  {
+    "path": "model/model_lora.py",
+    "git_blob_sha1": "37c160049dfa577c791598d3c1e9b5d2f9013ee4",
+    "sha256": "1baf3976e3ed5f0012c10fa8e799078a8848fcb85a4aea1f56e5b81174e72f8a",
+    "bytes": 3142
+  },
+  {
+    "path": "model/tokenizer.json",
+    "git_blob_sha1": "e6ca86c9335a4bbbc1ffda03f479c076d4cdf4ba",
+    "sha256": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "bytes": 451182
+  }
+]

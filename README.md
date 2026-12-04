@@ -1,0 +1,69 @@
+# MiniMind-Travel
+
+CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
+
+**P0、P1均已验收通过。** 已有北京100 POI数据库、三工具、独立solver/validator、100条完整SFT训练轨迹、20条val及20条隔离测试任务，39项测试通过。没有自训权重、模型效果评估或Web应用；未租GPU、训练或远端发布。
+
+## 项目约束
+
+仅从官方full_sft_768.pth做全参数SFT；不预训练、不训练tokenizer、不做任何RL。Mac用于开发/CPU或MPS推理；后续训练仅在获授权的AutoDL。首版北京单人一日、2–4景点，约100个POI；门票与离线交通估算，不含餐饮/酒店；数据快照与示意路线不代表实时信息。
+
+## 文档与证据
+
+- [来源、许可证、实际数据和兼容性](docs/SOURCE_AUDIT.md)
+- [阶段进度与验收](docs/PROGRESS.md)
+- [实施计划、目录结构与阶段门槛](docs/IMPLEMENTATION_PLAN.md)
+- [第三方归属](THIRD_PARTY_NOTICES.md)
+- [P1数据卡、单位、切分、token长度和复现](docs/DATA_CARD.md)
+- `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
+- `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
+
+根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
+
+## Mac安装与复现
+
+本机已建立`.venv`，Python3.12.16、torch2.6.0、transformers4.57.6、datasets3.6.0、pydantic2.11.5（共47包）；完整依赖锁在requirements-mac.lock。P0原43包锁文件保留在results/p0。需要重新安装时，下面是命令示例（先确认当前目录是项目根目录；已存在环境无需重建）：
+
+```bash
+UV_CACHE_DIR="$PWD/.cache/uv" uv venv --python 3.12 .venv
+UV_CACHE_DIR="$PWD/.cache/uv" uv pip sync --python .venv/bin/python requirements-mac.lock
+make download
+make p0-verify
+make p1-data
+make p1-verify
+```
+
+download只下载固定HF revision的官方SFT权重和审计小数据；不会下载Agent-STAR权重或305MB航班表，也不会训练或访问付费服务。源数据/模型分别存data/raw和models，默认忽略Git。MiniMind核心代码和tokenizer已vendor，首次推理不需再克隆GitHub。
+
+当前已下载模型和数据，可直接离线执行：
+
+```bash
+make smoke-cpu RUN_ID=local-check-01
+make protocol-check RUN_ID=local-check-01
+```
+
+每次更换RUN_ID保留旧记录。CPU/MPS探针输出完整prompt、原始生成token、真实工具请求、时延和采样内存。可选依次运行make smoke-mps-fp32和make smoke-mps-fp16，避免同时运行影响测速；默认CPU FP32在当前短提示上更快。
+
+本地推理脚本强制离线，只读取模型文件；工具探针只解析请求，不实际执行旅行规划。protocol-check对一个真实字段的序列化fixture检查原生loader、标签和实际无梯度forward的shift，不反向传播或保存训练权重。make compile只检查Python语法。
+
+P0采集工具`collect_hf_metadata.py`是审计发现工具，默认拒绝覆盖已有元信息；需要重新审计应指定新的--output目录，不能悄悄移动已锁定revision。make p0-verify检查原P0资产/证据并更新验收时间，不重新生成模型效果。
+
+## P1工具和数据验收
+
+```bash
+make p1-data
+make p1-verify
+make demo-tools KIND=regular RUN_ID=my-demo
+make demo-tools KIND=repair RUN_ID=my-demo
+make demo-tools KIND=infeasible RUN_ID=my-demo
+```
+
+以上expert demo真实执行共享工具，并标注为离线专家，不能当作模型规划效果。金额均为人民币分；交通为情境估算，价格为固定快照，零价未实时核实。模型/专家决定ID，工具不替换路线；原始预算/时段不可由模型放宽。search增加可选名称query，仍是三工具。
+
+P1样本只在native_sft/train.jsonl和val.jsonl中存原生conversations；task_id/split等另存metadata，test没有SFT轨迹。固定预处理不改官方tokenizer/template。完整轨迹实际最大2761 tokens，选择max_seq_len3072，不能用768/1024静默截断。数据卡记录当前“都有必访名称”等smoke局限；正式数据尚未扩展。
+
+## 后续开发
+
+下一步是P2的CUDA SFT薄包装、版本化保存/恢复和上传包准备，再经用户授权计费后运行100条smoke。候选配置在source_code/configs/sft_smoke_candidate.json，尚未执行；不直接运行原生默认pretrain脚本。AutoDL报价、3072长度的显存/吞吐和总成本尚无实测。每次成功训练必须保存独立推理权重、恢复状态/RNG、配置/tokenizer、日志/SHA256并回传Mac。
+
+课程代码包保留source_code/与application/；训练模型和视频以外部链接/单独提交，不放ZIP。正式课程截止日期为2026-12-17，具体时刻和提交入口需在Blackboard核对。

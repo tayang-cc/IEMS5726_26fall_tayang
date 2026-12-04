@@ -1,0 +1,124 @@
+{
+  "generator_version": "smoke-tools-v1",
+  "seed": 42,
+  "database_content_sha256": "41ac71ff377f8d94ad5dfe286ece09ea555992f0c113e6728c1d705f0712387c",
+  "base_tasks_before_split": 397,
+  "base_group_assignment": {
+    "train": {
+      "groups": 70,
+      "base_candidates": 297
+    },
+    "val": {
+      "groups": 11,
+      "base_candidates": 44
+    },
+    "test": {
+      "groups": 11,
+      "base_candidates": 56
+    }
+  },
+  "discarded": [
+    {
+      "anchor": "BJ0052",
+      "variant": 0,
+      "reason": "bounded_candidate_search_exhausted_not_global_infeasibility"
+    },
+    {
+      "anchor": "BJ0052",
+      "variant": 1,
+      "reason": "bounded_candidate_search_exhausted_not_global_infeasibility"
+    },
+    {
+      "anchor": "BJ0052",
+      "variant": 2,
+      "reason": "bounded_candidate_search_exhausted_not_global_infeasibility"
+    }
+  ],
+  "splits": {
+    "train": {
+      "tasks": 100,
+      "native_sft_rows": 100,
+      "groups": 58,
+      "kind_counts": {
+        "infeasible": 15,
+        "regular": 70,
+        "repair": 15
+      },
+      "stop_counts": {
+        "3": 38,
+        "4": 31,
+        "2": 31
+      },
+      "template_ids": [
+        "train-0",
+        "train-1",
+        "train-2",
+        "train-3",
+        "train-4",
+        "train-5",
+        "train-6",
+        "train-7"
+      ]
+    },
+    "val": {
+      "tasks": 20,
+      "native_sft_rows": 20,
+      "groups": 9,
+      "kind_counts": {
+        "regular": 14,
+        "infeasible": 3,
+        "repair": 3
+      },
+      "stop_counts": {
+        "3": 6,
+        "2": 7,
+        "4": 7
+      },
+      "template_ids": [
+        "val-0",
+        "val-1"
+      ]
+    },
+    "test": {
+      "tasks": 20,
+      "native_sft_rows": 0,
+      "groups": 10,
+      "kind_counts": {
+        "regular": 14,
+        "infeasible": 3,
+        "repair": 3
+      },
+      "stop_counts": {
+        "2": 5,
+        "4": 7,
+        "3": 8
+      },
+      "template_ids": [
+        "test-0",
+        "test-1"
+      ]
+    }
+  },
+  "files": {
+    "examples.json": "f0e66232605b52fb5f01581747d64d4ede689c3c8ad696c6da6e75e6f85cddc5",
+    "metadata/train.jsonl": "9b872d4d2bea982344d0e091bcf132bb89d9d9f5f4b1e2a4a55d724db349ef62",
+    "metadata/val.jsonl": "27e025d149a5c958fc599cc59153253ab09fdca29393b1aaee871ddf6ed4125d",
+    "native_sft/train.jsonl": "7f17e86b71ef0dece45f69b6afe14c96662492b47f07dbf7f17ed95ab19d61dc",
+    "native_sft/val.jsonl": "221cf2cac9d0931e1283e1d81dc147e3fb6449089de8a3d7bcf46dcc0dde7270",
+    "oracles/test.jsonl": "c591ae3f7039dca814708f23456ea39397076bd2a20a66a2756d6ccd1947060d",
+    "tasks/test.jsonl": "cf231771f2e1ed95713cd86c966adea51bcfae4701c510501c19bb011b500bc8",
+    "tasks/train.jsonl": "3dba518a651f2fc42c39492c0669276409f45de24414773d931465c92fe9d84d",
+    "tasks/val.jsonl": "11afe2a55925beca474090718a0b420af8987efe5a6d9e5d3326f6bd6ad311a7"
+  },
+  "tool_schema_sha256": "750c528720a663e67a24692202bf7245073679c46d6f8b40803b25d61013f811",
+  "system_prompt_sha256": "b66a8e25ac5dc102f3ab0eb75c4c9d15c265db2ae64993f53163d291fb4d7b64",
+  "grouping": [
+    "normalized effective constraints",
+    "all variants of the same mandatory-POI anchor",
+    "identical unordered expert target sets"
+  ],
+  "order": "base feasibility -> connected-component group split -> language/repair augmentation -> real tools -> native JSONL",
+  "test_policy": "Test tasks/oracles only. No test SFT or full test tool trajectories. No test model inference has run.",
+  "scope": "P1 smoke: 100 train, 20 val, 20 initial test tasks; not the final 2000+/150+/200+ dataset.",
+  "training_started": false
+}

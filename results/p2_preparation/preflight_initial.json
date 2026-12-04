@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "purpose": "local preflight; CUDA execution untested",
+  "data": {
+    "train": {
+      "rows": 100,
+      "text_tokens": 245890,
+      "supervised_tokens": 36738,
+      "padded_compute_tokens_per_epoch": 307200
+    },
+    "val": {
+      "rows": 20,
+      "text_tokens": 49582,
+      "supervised_tokens": 7388,
+      "padded_compute_tokens_per_epoch": 61440
+    }
+  },
+  "unique_parameters": 63912192,
+  "all_parameters_trainable": true,
+  "strict_official_load": true,
+  "training_started": false,
+  "cuda_path_checked": false,
+  "identity": {
+    "config": {
+      "stage": "smoke",
+      "method": "full_parameter_sft",
+      "from_weight": "full_sft",
+      "base_checkpoint": "models/official/minimind3/full_sft_768.pth",
+      "model_config": "source_code/configs/minimind3.json",
+      "dataset_directory": "data/splits/smoke-v1",
+      "dataset_manifest_sha256": "fe10a20b1314decf970504e3a6a6dee9f2fbeabf75cdefefe037ab2e4c821088",
+      "max_seq_len": 3072,
+      "epochs": 1,
+      "batch_size": 4,
+      "accumulation_steps": 1,
+      "validation_batch_size": 1,
+      "learning_rate": 1e-05,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.05,
+      "grad_clip": 1.0,
+      "save_every_updates": 5,
+      "seed": 42,
+      "precision": "auto",
+      "deterministic": true
+    },
+    "config_sha256": "ae9a91229585a7d33693ebc6ac795f3bb678c15b59173701911246ff7cb29f19",
+    "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+    "model_config_sha256": "ec2ce0dcd4f44ecb52c710a335a1fc5ed6a3150ad0d7cd83240526580ba301a1",
+    "data_manifest_sha256": "fe10a20b1314decf970504e3a6a6dee9f2fbeabf75cdefefe037ab2e4c821088",
+    "input_hashes": {
+      "native_sft/train.jsonl": "7f17e86b71ef0dece45f69b6afe14c96662492b47f07dbf7f17ed95ab19d61dc",
+      "metadata/train.jsonl": "9b872d4d2bea982344d0e091bcf132bb89d9d9f5f4b1e2a4a55d724db349ef62",
+      "tasks/train.jsonl": "3dba518a651f2fc42c39492c0669276409f45de24414773d931465c92fe9d84d",
+      "native_sft/val.jsonl": "221cf2cac9d0931e1283e1d81dc147e3fb6449089de8a3d7bcf46dcc0dde7270",
+      "metadata/val.jsonl": "27e025d149a5c958fc599cc59153253ab09fdca29393b1aaee871ddf6ed4125d",
+      "tasks/val.jsonl": "11afe2a55925beca474090718a0b420af8987efe5a6d9e5d3326f6bd6ad311a7"
+    },
+    "code_hashes": {
+      "requirements-linux.lock": "47f067aa82937c2bdccee87dd85aebc3f875d9863c3c8078e6a49cb22718be6a",
+      "source_code/common.py": "a0dca159a5a470fab95d902802bb42bed296601982ec9c6da1bd7d0b5006bb39",
+      "source_code/data_pipeline/check_sft.py": "c0cd7c29290d71bb21fbd87a07ee34ceb013e160dfcbd42c0c06a9b03cdf91a0",
+      "source_code/environment/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_code/environment/planning.py": "80f77ef01d4f7c3b7b46730bee2e38f435c1b07a3b82e5420b28c65d758d8a03",
+      "source_code/environment/schema.py": "4e548172068f76046bbce622c5c445f67bcba00424880edcdc17dbfad250c0ab",
+      "source_code/environment/solver.py": "33123180c49baa67ff627432211a0b52f632430dcaccc4358ffd8bdd27b6da33",
+      "source_code/environment/store.py": "1cc6764241bcce60bf57e3fe5ce3acef2eb9d609b5cb621175de781568a52f2a",
+      "source_code/environment/tools.py": "9925ac7dabc8b782132dfbae16cd1d65b62089a9352c41a42393f53a6aa9c2a9",
+      "source_code/environment/validator.py": "4038e2c8424d6e0a784df44807924577c316963edae1f421d7998ac71c0efc5b",
+      "source_code/inference/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_code/inference/tool_protocol.py": "e499e5c262b8982d0969a1a57b94c40c499879a782b2d9e3ac4d9340d6aed74b",
+      "source_code/training/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_code/training/backup.py": "b1a096c50c5f21f3eeaa7751dd8e47ab5aca6320bdb3a69462ceb08d1997f099",
+      "source_code/training/bundle.py": "585dac1405a963104aace3139715a5eb15faeb81677085ab02466ca0b1c211e0",
+      "source_code/training/checkpoints.py": "5286bd86425058836ae2771cbffdd3295ff4abd496195007b4daaf3776669cc6",
+      "source_code/training/config.py": "b02b1749b6eb13ca61c39af696af5b9c721b0205ccf1604626f5aea1dee9d3cb",
+      "source_code/training/control.py": "c30e438f6c7e7784b96e0f9b0d3309835c2e09cdfffaf54685eb96f06973e5cd",
+      "source_code/training/dataset.py": "a5073a477539f4faab3c94278133cbac1c951842ad8376f08baa591c3b1fe607",
+      "source_code/training/preflight.py": "691a85c8977a4a5ae212f6146250259013bb9e89d67c77d8f4965c23d004b385",
+      "source_code/training/train_sft.py": "c46f1ceb35d4406dc3a346408805b6b918ad420f14622ad8e93e55b17434d4ab",
+      "source_code/vendor/minimind/dataset/lm_dataset.py": "7e6eb82f760d2e7db3cfbc60a74bed9a179b7d8667fd8b49e4a3c010391707ab",
+      "source_code/vendor/minimind/model/model_minimind.py": "333fd29bf3b25009542fad58a304b00a214fbadc0a379b669e1130e68d1cae53",
+      "source_code/vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+      "source_code/vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+    },
+    "runtime": {
+      "python": "3.12.16",
+      "system": "Darwin",
+      "machine": "arm64",
+      "packages": {
+        "torch": "2.6.0",
+        "transformers": "4.57.6",
+        "datasets": "3.6.0",
+        "numpy": "1.26.4",
+        "pyarrow": "19.0.1",
+        "pydantic": "2.11.5"
+      },
+      "torch_cuda": null,
+      "cuda_available": false
+    },
+    "precision": "not_selected_without_cuda"
+  }
+}

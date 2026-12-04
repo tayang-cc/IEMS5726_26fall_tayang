@@ -1,0 +1,2379 @@
+{
+  "version": "beijing-100-v1",
+  "raw_sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+  "member": "database/attractions/beijing/attractions.csv",
+  "member_sha256": "e1f384acd54303041d386c8abf119ae16674841cda079cb248ce3aa3fdd7eddf",
+  "config_sha256": "e5a2565cb236c3231527f3465ed7427ed74d703fcf99979a3c4701095474f640",
+  "logical_content_sha256": "41ac71ff377f8d94ad5dfe286ece09ea555992f0c113e6728c1d705f0712387c",
+  "sqlite_sha256": "cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a",
+  "sqlite_version": "3.53.1",
+  "source_rows": 335,
+  "eligible_rows": 182,
+  "selected_rows": 100,
+  "legs": 9900,
+  "category_counts": {
+    "culture": 55,
+    "nature": 32,
+    "art": 13
+  },
+  "price_status_counts": {
+    "snapshot_zero_unverified": 68,
+    "snapshot_value_unverified": 32
+  },
+  "decisions": [
+    {
+      "source_row": 2,
+      "source_id": "0",
+      "id": "BJ0000",
+      "name": "北京环球度假区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 3,
+      "source_id": "1",
+      "id": "BJ0001",
+      "name": "故宫博物院",
+      "status": "selected"
+    },
+    {
+      "source_row": 4,
+      "source_id": "2",
+      "id": "BJ0002",
+      "name": "八达岭长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 5,
+      "source_id": "3",
+      "id": "BJ0003",
+      "name": "中国国家博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 6,
+      "source_id": "4",
+      "id": "BJ0004",
+      "name": "颐和园",
+      "status": "selected"
+    },
+    {
+      "source_row": 7,
+      "source_id": "5",
+      "id": "BJ0005",
+      "name": "恭王府",
+      "status": "selected"
+    },
+    {
+      "source_row": 8,
+      "source_id": "6",
+      "id": "BJ0006",
+      "name": "天坛",
+      "status": "selected"
+    },
+    {
+      "source_row": 9,
+      "source_id": "7",
+      "id": "BJ0007",
+      "name": "圆明园",
+      "status": "selected"
+    },
+    {
+      "source_row": 10,
+      "source_id": "8",
+      "id": "BJ0008",
+      "name": "慕田峪长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 11,
+      "source_id": "9",
+      "id": "BJ0009",
+      "name": "北京动物园",
+      "status": "selected"
+    },
+    {
+      "source_row": 12,
+      "source_id": "10",
+      "id": "BJ0010",
+      "name": "北京野生动物园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 13,
+      "source_id": "11",
+      "id": "BJ0011",
+      "name": "中国科学技术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 14,
+      "source_id": "12",
+      "id": "BJ0012",
+      "name": "奥林匹克公园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 15,
+      "source_id": "13",
+      "id": "BJ0013",
+      "name": "天安门广场",
+      "status": "selected"
+    },
+    {
+      "source_row": 16,
+      "source_id": "14",
+      "id": "BJ0014",
+      "name": "雍和宫",
+      "status": "selected"
+    },
+    {
+      "source_row": 17,
+      "source_id": "15",
+      "id": "BJ0015",
+      "name": "鸟巢(国家体育场)",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 18,
+      "source_id": "16",
+      "id": "BJ0016",
+      "name": "明十三陵",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 19,
+      "source_id": "17",
+      "id": "BJ0017",
+      "name": "什刹海",
+      "status": "selected"
+    },
+    {
+      "source_row": 20,
+      "source_id": "18",
+      "id": "BJ0018",
+      "name": "国家自然博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 21,
+      "source_id": "19",
+      "id": "BJ0019",
+      "name": "景山公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 22,
+      "source_id": "20",
+      "id": "BJ0020",
+      "name": "中国人民革命军事博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 23,
+      "source_id": "21",
+      "id": "BJ0021",
+      "name": "中国地质博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 24,
+      "source_id": "22",
+      "id": "BJ0022",
+      "name": "古北水镇",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 25,
+      "source_id": "23",
+      "id": "BJ0023",
+      "name": "北京欢乐谷",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 26,
+      "source_id": "24",
+      "id": "BJ0024",
+      "name": "北京海洋馆",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 27,
+      "source_id": "25",
+      "id": "BJ0025",
+      "name": "北京天文馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 28,
+      "source_id": "26",
+      "id": "BJ0026",
+      "name": "国家大剧院",
+      "status": "selected"
+    },
+    {
+      "source_row": 29,
+      "source_id": "27",
+      "id": "BJ0027",
+      "name": "香山公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 30,
+      "source_id": "28",
+      "id": "BJ0028",
+      "name": "北海公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 31,
+      "source_id": "29",
+      "id": "BJ0029",
+      "name": "南锣鼓巷",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 32,
+      "source_id": "30",
+      "id": "BJ0030",
+      "name": "居庸关长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 33,
+      "source_id": "31",
+      "id": "BJ0031",
+      "name": "朝阳公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 34,
+      "source_id": "32",
+      "id": "BJ0032",
+      "name": "泡泡玛特城市乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 35,
+      "source_id": "33",
+      "id": "BJ0033",
+      "name": "水立方(国家游泳中心)",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 36,
+      "source_id": "34",
+      "id": "BJ0034",
+      "name": "北京大观园",
+      "status": "selected"
+    },
+    {
+      "source_row": 37,
+      "source_id": "35",
+      "id": "BJ0035",
+      "name": "北京汽车博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 38,
+      "source_id": "36",
+      "id": "BJ0036",
+      "name": "世界公园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 39,
+      "source_id": "37",
+      "id": "BJ0037",
+      "name": "前门大街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 40,
+      "source_id": "38",
+      "id": "BJ0038",
+      "name": "王府井",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 41,
+      "source_id": "39",
+      "id": "BJ0039",
+      "name": "天安门城楼",
+      "status": "selected"
+    },
+    {
+      "source_row": 42,
+      "source_id": "40",
+      "id": "BJ0040",
+      "name": "老舍茶馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 43,
+      "source_id": "41",
+      "id": "BJ0041",
+      "name": "北京杜莎夫人蜡像馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 44,
+      "source_id": "42",
+      "id": "BJ0042",
+      "name": "孔庙和国子监博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 45,
+      "source_id": "43",
+      "id": "BJ0043",
+      "name": "八达岭野生动物世界",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 46,
+      "source_id": "44",
+      "id": "BJ0044",
+      "name": "故宫珍宝馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 47,
+      "source_id": "45",
+      "id": "BJ0045",
+      "name": "太和殿",
+      "status": "selected"
+    },
+    {
+      "source_row": 48,
+      "source_id": "46",
+      "id": "BJ0046",
+      "name": "毛主席纪念堂",
+      "status": "selected"
+    },
+    {
+      "source_row": 49,
+      "source_id": "47",
+      "id": "BJ0047",
+      "name": "午门",
+      "status": "selected"
+    },
+    {
+      "source_row": 50,
+      "source_id": "48",
+      "id": "BJ0048",
+      "name": "太平洋海底世界",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 51,
+      "source_id": "49",
+      "id": "BJ0049",
+      "name": "798艺术区",
+      "status": "selected"
+    },
+    {
+      "source_row": 52,
+      "source_id": "50",
+      "id": "BJ0050",
+      "name": "清华大学艺术博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 53,
+      "source_id": "51",
+      "id": "BJ0051",
+      "name": "中央广播电视塔",
+      "status": "selected"
+    },
+    {
+      "source_row": 54,
+      "source_id": "52",
+      "id": "BJ0052",
+      "name": "德云社剧场",
+      "status": "selected"
+    },
+    {
+      "source_row": 55,
+      "source_id": "53",
+      "id": "BJ0053",
+      "name": "慕田峪长城索道滑道",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 56,
+      "source_id": "54",
+      "id": "BJ0054",
+      "name": "雁栖湖",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 57,
+      "source_id": "55",
+      "id": "BJ0055",
+      "name": "北京宋庆龄故居",
+      "status": "selected"
+    },
+    {
+      "source_row": 58,
+      "source_id": "56",
+      "id": "BJ0056",
+      "name": "水立方嬉水乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 59,
+      "source_id": "57",
+      "id": "BJ0057",
+      "name": "潭柘寺",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 60,
+      "source_id": "58",
+      "id": "BJ0058",
+      "name": "黄花城水长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 61,
+      "source_id": "59",
+      "id": "BJ0059",
+      "name": "大栅栏",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 62,
+      "source_id": "60",
+      "id": "BJ0060",
+      "name": "钟鼓楼",
+      "status": "selected"
+    },
+    {
+      "source_row": 63,
+      "source_id": "61",
+      "id": "BJ0061",
+      "name": "鼓楼",
+      "status": "selected"
+    },
+    {
+      "source_row": 64,
+      "source_id": "62",
+      "id": "BJ0062",
+      "name": "北京奥林匹克塔",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 65,
+      "source_id": "63",
+      "id": "BJ0063",
+      "name": "红螺寺",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 66,
+      "source_id": "64",
+      "id": "BJ0064",
+      "name": "八大处公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 67,
+      "source_id": "65",
+      "id": "BJ0065",
+      "name": "国子监",
+      "status": "selected"
+    },
+    {
+      "source_row": 68,
+      "source_id": "66",
+      "id": "BJ0066",
+      "name": "中华民族博物院",
+      "status": "selected"
+    },
+    {
+      "source_row": 69,
+      "source_id": "67",
+      "id": "BJ0067",
+      "name": "三里屯",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 70,
+      "source_id": "68",
+      "id": "BJ0068",
+      "name": "大熊猫馆",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 71,
+      "source_id": "69",
+      "id": "BJ0069",
+      "name": "富国海底世界",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 72,
+      "source_id": "70",
+      "id": "BJ0070",
+      "name": "龙庆峡",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 73,
+      "source_id": "71",
+      "id": "BJ0071",
+      "name": "定陵",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 74,
+      "source_id": "72",
+      "id": "BJ0072",
+      "name": "北京乐高探索中心",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 75,
+      "source_id": "73",
+      "id": "BJ0073",
+      "name": "司马台长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 76,
+      "source_id": "74",
+      "id": "BJ0074",
+      "name": "石景山游乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 77,
+      "source_id": "75",
+      "id": "BJ0075",
+      "name": "首都博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 78,
+      "source_id": "76",
+      "id": "BJ0076",
+      "name": "北京刘老根大舞台",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 79,
+      "source_id": "77",
+      "id": "BJ0077",
+      "name": "祈年殿",
+      "status": "selected"
+    },
+    {
+      "source_row": 80,
+      "source_id": "78",
+      "id": "BJ0078",
+      "name": "后海",
+      "status": "selected"
+    },
+    {
+      "source_row": 81,
+      "source_id": "79",
+      "id": "BJ0079",
+      "name": "纪晓岚故居",
+      "status": "selected"
+    },
+    {
+      "source_row": 82,
+      "source_id": "80",
+      "id": "BJ0080",
+      "name": "观复博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 83,
+      "source_id": "81",
+      "id": "BJ0081",
+      "name": "国家图书馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 84,
+      "source_id": "82",
+      "id": "BJ0082",
+      "name": "中国美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 85,
+      "source_id": "83",
+      "id": "BJ0083",
+      "name": "地坛",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 86,
+      "source_id": "84",
+      "id": "BJ0084",
+      "name": "中国紫檀博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 87,
+      "source_id": "85",
+      "id": "BJ0085",
+      "name": "北京喇叭沟原始森林公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 88,
+      "source_id": "86",
+      "id": "BJ0086",
+      "name": "潘家园旧货市场",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 89,
+      "source_id": "87",
+      "id": "BJ0087",
+      "name": "人民大会堂",
+      "status": "selected"
+    },
+    {
+      "source_row": 90,
+      "source_id": "88",
+      "id": "BJ0088",
+      "name": "北京世园公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 91,
+      "source_id": "89",
+      "id": "BJ0089",
+      "name": "九谷口自然风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 92,
+      "source_id": "90",
+      "id": "BJ0090",
+      "name": "世界花卉大观园",
+      "status": "selected"
+    },
+    {
+      "source_row": 93,
+      "source_id": "91",
+      "id": "BJ0091",
+      "name": "悬空玻璃艺术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 94,
+      "source_id": "92",
+      "id": "BJ0092",
+      "name": "卢沟桥",
+      "status": "selected"
+    },
+    {
+      "source_row": 95,
+      "source_id": "93",
+      "id": "BJ0093",
+      "name": "八达岭古长城(残长城)",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 96,
+      "source_id": "94",
+      "id": "BJ0094",
+      "name": "中国工美馆 中国非遗馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 97,
+      "source_id": "95",
+      "id": "BJ0095",
+      "name": "teamLab无相艺术空间",
+      "status": "selected"
+    },
+    {
+      "source_row": 98,
+      "source_id": "96",
+      "id": "BJ0096",
+      "name": "红砖美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 99,
+      "source_id": "97",
+      "id": "BJ0097",
+      "name": "国家速滑馆",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 100,
+      "source_id": "98",
+      "id": "BJ0098",
+      "name": "回音壁",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 101,
+      "source_id": "99",
+      "id": "BJ0099",
+      "name": "北京玛雅海滩水公园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 102,
+      "source_id": "100",
+      "id": "BJ0100",
+      "name": "亮马河国际风情水岸",
+      "status": "selected"
+    },
+    {
+      "source_row": 103,
+      "source_id": "101",
+      "id": "BJ0101",
+      "name": "温都水城·水梦奇缘",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 104,
+      "source_id": "102",
+      "id": "BJ0102",
+      "name": "玉渊潭公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 105,
+      "source_id": "103",
+      "id": "BJ0103",
+      "name": "中国电影博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 106,
+      "source_id": "104",
+      "id": "BJ0104",
+      "name": "世贸天阶",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 107,
+      "source_id": "105",
+      "id": "BJ0105",
+      "name": "白云观",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 108,
+      "source_id": "106",
+      "id": "BJ0106",
+      "name": "故宫钟表馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 109,
+      "source_id": "107",
+      "id": "BJ0107",
+      "name": "人民英雄纪念碑",
+      "status": "selected"
+    },
+    {
+      "source_row": 110,
+      "source_id": "108",
+      "id": "BJ0108",
+      "name": "大运河博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 111,
+      "source_id": "109",
+      "id": "BJ0109",
+      "name": "北京市档案馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 112,
+      "source_id": "110",
+      "id": "BJ0110",
+      "name": "国家植物园(原北京植物园)",
+      "status": "selected"
+    },
+    {
+      "source_row": 113,
+      "source_id": "111",
+      "id": "BJ0111",
+      "name": "未来水世界",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 114,
+      "source_id": "112",
+      "id": "BJ0112",
+      "name": "长陵",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 115,
+      "source_id": "113",
+      "id": "BJ0113",
+      "name": "中国航空博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 116,
+      "source_id": "114",
+      "id": "BJ0114",
+      "name": "西单商业街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 117,
+      "source_id": "115",
+      "id": "BJ0115",
+      "name": "昆明湖",
+      "status": "selected"
+    },
+    {
+      "source_row": 118,
+      "source_id": "116",
+      "id": "BJ0116",
+      "name": "坡峰岭",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 119,
+      "source_id": "117",
+      "id": "BJ0117",
+      "name": "白塔寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 120,
+      "source_id": "118",
+      "id": "BJ0118",
+      "name": "龙潭中湖公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 121,
+      "source_id": "119",
+      "id": "BJ0119",
+      "name": "水关长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 122,
+      "source_id": "120",
+      "id": "BJ0120",
+      "name": "五道营胡同",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 123,
+      "source_id": "121",
+      "id": "BJ0121",
+      "name": "陶然亭公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 124,
+      "source_id": "122",
+      "id": "BJ0122",
+      "name": "北京曲水兰亭水疗",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 125,
+      "source_id": "123",
+      "id": "BJ0123",
+      "name": "国家动物博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 126,
+      "source_id": "124",
+      "id": "BJ0124",
+      "name": "东交民巷",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 127,
+      "source_id": "125",
+      "id": "BJ0125",
+      "name": "凤凰中心",
+      "status": "selected"
+    },
+    {
+      "source_row": 128,
+      "source_id": "126",
+      "id": "BJ0126",
+      "name": "北京市劳动人民文化宫",
+      "status": "selected"
+    },
+    {
+      "source_row": 129,
+      "source_id": "127",
+      "id": "BJ0127",
+      "name": "朝阳剧场杂技",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 130,
+      "source_id": "128",
+      "id": "BJ0128",
+      "name": "奥林匹克森林公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 131,
+      "source_id": "129",
+      "id": "BJ0129",
+      "name": "周口店北京人遗址博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 132,
+      "source_id": "130",
+      "id": "BJ0130",
+      "name": "北京平谷金海湖",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 133,
+      "source_id": "131",
+      "id": "BJ0131",
+      "name": "十七孔桥",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 134,
+      "source_id": "132",
+      "id": "BJ0132",
+      "name": "国家典籍博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 135,
+      "source_id": "133",
+      "id": "BJ0133",
+      "name": "城市大道",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 136,
+      "source_id": "134",
+      "id": "BJ0134",
+      "name": "玉渡山景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 137,
+      "source_id": "135",
+      "id": "BJ0135",
+      "name": "北京西山国家森林公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 138,
+      "source_id": "136",
+      "id": "BJ0136",
+      "name": "烟袋斜街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 139,
+      "source_id": "137",
+      "id": "BJ0137",
+      "name": "中山公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 140,
+      "source_id": "138",
+      "id": "BJ0138",
+      "name": "护国寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 141,
+      "source_id": "139",
+      "id": "BJ0139",
+      "name": "乐多港·卡乐星球",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 142,
+      "source_id": "140",
+      "id": "BJ0140",
+      "name": "北京金海湖碧波岛度假区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 143,
+      "source_id": "141",
+      "id": "BJ0141",
+      "name": "紫御湾码头",
+      "status": "selected"
+    },
+    {
+      "source_row": 144,
+      "source_id": "142",
+      "id": "BJ0142",
+      "name": "SOLANA蓝色港湾",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 145,
+      "source_id": "143",
+      "id": "BJ0143",
+      "name": "老北京胡同游",
+      "status": "selected"
+    },
+    {
+      "source_row": 146,
+      "source_id": "144",
+      "id": "BJ0144",
+      "name": "野鸭湖国家湿地公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 147,
+      "source_id": "145",
+      "id": "BJ0145",
+      "name": "箭扣长城",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 148,
+      "source_id": "146",
+      "id": "BJ0146",
+      "name": "银河SOHO",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 149,
+      "source_id": "147",
+      "id": "BJ0147",
+      "name": "梵高星空艺术馆（王府井旗舰店）",
+      "status": "selected"
+    },
+    {
+      "source_row": 150,
+      "source_id": "148",
+      "id": "BJ0148",
+      "name": "角楼",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 151,
+      "source_id": "149",
+      "id": "BJ0149",
+      "name": "和平菓局",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 152,
+      "source_id": "150",
+      "id": "BJ0150",
+      "name": "十渡风景名胜区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 153,
+      "source_id": "151",
+      "id": "BJ0151",
+      "name": "北京国际鲜花港",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 154,
+      "source_id": "152",
+      "id": "BJ0152",
+      "name": "黑龙潭风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 155,
+      "source_id": "153",
+      "id": "BJ0153",
+      "name": "北京艺术博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 156,
+      "source_id": "154",
+      "id": "BJ0154",
+      "name": "长安街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 157,
+      "source_id": "155",
+      "id": "BJ0155",
+      "name": "长城之漫观景台",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 158,
+      "source_id": "156",
+      "id": "BJ0156",
+      "name": "北京民俗博物馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 159,
+      "source_id": "157",
+      "id": "BJ0157",
+      "name": "北京鲁迅博物馆(北京新文化运动纪念馆)",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 160,
+      "source_id": "158",
+      "id": "BJ0158",
+      "name": "佛香阁",
+      "status": "selected"
+    },
+    {
+      "source_row": 161,
+      "source_id": "159",
+      "id": "BJ0159",
+      "name": "北京坊",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 162,
+      "source_id": "160",
+      "id": "BJ0160",
+      "name": "北京颐和园石舫",
+      "status": "selected"
+    },
+    {
+      "source_row": 163,
+      "source_id": "161",
+      "id": "BJ0161",
+      "name": "圜丘",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 164,
+      "source_id": "162",
+      "id": "BJ0162",
+      "name": "保和殿",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 165,
+      "source_id": "163",
+      "id": "BJ0163",
+      "name": "北京梨园剧场",
+      "status": "selected"
+    },
+    {
+      "source_row": 166,
+      "source_id": "164",
+      "id": "BJ0164",
+      "name": "北京古代建筑博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 167,
+      "source_id": "165",
+      "id": "BJ0165",
+      "name": "钟楼",
+      "status": "selected"
+    },
+    {
+      "source_row": 168,
+      "source_id": "166",
+      "id": "BJ0166",
+      "name": "紫竹院公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 169,
+      "source_id": "167",
+      "id": "BJ0167",
+      "name": "白瀑寺",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 170,
+      "source_id": "168",
+      "id": "BJ0168",
+      "name": "历代帝王庙",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 171,
+      "source_id": "169",
+      "id": "BJ0169",
+      "name": "银山塔林",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 172,
+      "source_id": "170",
+      "id": "BJ0170",
+      "name": "中粮祥云小镇",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 173,
+      "source_id": "171",
+      "id": "BJ0171",
+      "name": "太庙街门",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 174,
+      "source_id": "172",
+      "id": "BJ0172",
+      "name": "中和殿",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 175,
+      "source_id": "173",
+      "id": "BJ0173",
+      "name": "神路景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 176,
+      "source_id": "174",
+      "id": "BJ0174",
+      "name": "南宫旅游度假区",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 177,
+      "source_id": "175",
+      "id": "BJ0175",
+      "name": "戒台寺",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 178,
+      "source_id": "176",
+      "id": "BJ0176",
+      "name": "御花园",
+      "status": "selected"
+    },
+    {
+      "source_row": 179,
+      "source_id": "177",
+      "id": "BJ0177",
+      "name": "国家植物园南园",
+      "status": "selected"
+    },
+    {
+      "source_row": 180,
+      "source_id": "178",
+      "id": "BJ0178",
+      "name": "通州运河公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 181,
+      "source_id": "179",
+      "id": "BJ0179",
+      "name": "通州运河游船",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 182,
+      "source_id": "180",
+      "id": "BJ0180",
+      "name": "中国海关博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 183,
+      "source_id": "181",
+      "id": "BJ0181",
+      "name": "石林峡",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 184,
+      "source_id": "182",
+      "id": "BJ0182",
+      "name": "北京温榆河公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 185,
+      "source_id": "183",
+      "id": "BJ0183",
+      "name": "明城墙遗址公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 186,
+      "source_id": "184",
+      "id": "BJ0184",
+      "name": "北京(通州)大运河文化旅游景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 187,
+      "source_id": "185",
+      "id": "BJ0185",
+      "name": "清凉谷风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 188,
+      "source_id": "186",
+      "id": "BJ0186",
+      "name": "周口店北京人遗址公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 189,
+      "source_id": "187",
+      "id": "BJ0187",
+      "name": "北京展览馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 190,
+      "source_id": "188",
+      "id": "BJ0188",
+      "name": "呀路古热带植物园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 191,
+      "source_id": "189",
+      "id": "BJ0189",
+      "name": "北京城市图书馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 192,
+      "source_id": "190",
+      "id": "BJ0190",
+      "name": "南宫五洲植物乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 193,
+      "source_id": "191",
+      "id": "BJ0191",
+      "name": "三里屯酒吧一条街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 194,
+      "source_id": "192",
+      "id": "BJ0192",
+      "name": "龙潭公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 195,
+      "source_id": "193",
+      "id": "BJ0193",
+      "name": "霸天虎过山车",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 196,
+      "source_id": "194",
+      "id": "BJ0194",
+      "name": "751活的3D博物馆",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 197,
+      "source_id": "195",
+      "id": "BJ0195",
+      "name": "望京SOHO",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 198,
+      "source_id": "196",
+      "id": "BJ0196",
+      "name": "梨树沟休闲谷",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 199,
+      "source_id": "197",
+      "id": "BJ0197",
+      "name": "八大胡同",
+      "status": "selected"
+    },
+    {
+      "source_row": 200,
+      "source_id": "198",
+      "id": "BJ0198",
+      "name": "北京大学",
+      "status": "selected"
+    },
+    {
+      "source_row": 201,
+      "source_id": "199",
+      "id": "BJ0199",
+      "name": "北京孔庙",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 202,
+      "source_id": "200",
+      "id": "BJ0200",
+      "name": "国家会议中心",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 203,
+      "source_id": "201",
+      "id": "BJ0201",
+      "name": "北京蓝调庄园",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 204,
+      "source_id": "202",
+      "id": "BJ0202",
+      "name": "首钢工业遗址公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 205,
+      "source_id": "203",
+      "id": "BJ0203",
+      "name": "京东大溶洞",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 206,
+      "source_id": "204",
+      "id": "BJ0204",
+      "name": "什刹海游船",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 207,
+      "source_id": "205",
+      "id": "BJ0205",
+      "name": "北京王府井天主教堂",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 208,
+      "source_id": "206",
+      "id": "BJ0206",
+      "name": "乾清宫",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 209,
+      "source_id": "207",
+      "id": "BJ0207",
+      "name": "石刻艺术博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 210,
+      "source_id": "208",
+      "id": "BJ0208",
+      "name": "华熙Live·五棵松",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 211,
+      "source_id": "209",
+      "id": "BJ0209",
+      "name": "百里山水画廊",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 212,
+      "source_id": "210",
+      "id": "BJ0210",
+      "name": "中华世纪坛",
+      "status": "selected"
+    },
+    {
+      "source_row": 213,
+      "source_id": "211",
+      "id": "BJ0211",
+      "name": "张裕爱斐堡酒庄",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 214,
+      "source_id": "212",
+      "id": "BJ0212",
+      "name": "老舍纪念馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 215,
+      "source_id": "213",
+      "id": "BJ0213",
+      "name": "侏罗纪世界大冒险",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 216,
+      "source_id": "214",
+      "id": "BJ0214",
+      "name": "阿派朗创造力乐园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 217,
+      "source_id": "215",
+      "id": "BJ0215",
+      "name": "云居寺",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 218,
+      "source_id": "216",
+      "id": "BJ0216",
+      "name": "中国钱币博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 219,
+      "source_id": "217",
+      "id": "BJ0217",
+      "name": "南池子美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 220,
+      "source_id": "218",
+      "id": "BJ0218",
+      "name": "史家胡同",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 221,
+      "source_id": "219",
+      "id": "BJ0219",
+      "name": "幻境空间超级元宇宙(北京店)",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 222,
+      "source_id": "220",
+      "id": "BJ0220",
+      "name": "北京凤凰岭景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 223,
+      "source_id": "221",
+      "id": "BJ0221",
+      "name": "京东大峡谷",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 224,
+      "source_id": "222",
+      "id": "BJ0222",
+      "name": "延禧宫",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 225,
+      "source_id": "223",
+      "id": "BJ0223",
+      "name": "北京动物园游船码头",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 226,
+      "source_id": "224",
+      "id": "BJ0224",
+      "name": "中国铁道博物馆东郊馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 227,
+      "source_id": "225",
+      "id": "BJ0225",
+      "name": "中国铁道博物馆正阳门馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 228,
+      "source_id": "226",
+      "id": "BJ0226",
+      "name": "天主教北京教区西什库教堂",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 229,
+      "source_id": "227",
+      "id": "BJ0227",
+      "name": "北京警察博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 230,
+      "source_id": "228",
+      "id": "BJ0228",
+      "name": "北顶娘娘庙",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 231,
+      "source_id": "229",
+      "id": "BJ0229",
+      "name": "神武门",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 232,
+      "source_id": "230",
+      "id": "BJ0230",
+      "name": "青龙湖公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 233,
+      "source_id": "231",
+      "id": "BJ0231",
+      "name": "中国古动物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 234,
+      "source_id": "232",
+      "id": "BJ0232",
+      "name": "北京启迪乔波冰雪世界",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 235,
+      "source_id": "233",
+      "id": "BJ0233",
+      "name": "嘉德艺术中心",
+      "status": "selected"
+    },
+    {
+      "source_row": 236,
+      "source_id": "234",
+      "id": "BJ0234",
+      "name": "天宁寺城",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 237,
+      "source_id": "235",
+      "id": "BJ0235",
+      "name": "曼联梦剧场",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 238,
+      "source_id": "236",
+      "id": "BJ0236",
+      "name": "中国人民抗日战争纪念馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 239,
+      "source_id": "237",
+      "id": "BJ0237",
+      "name": "北京国际会议中心",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 240,
+      "source_id": "238",
+      "id": "BJ0238",
+      "name": "京杭大运河",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 241,
+      "source_id": "239",
+      "id": "BJ0239",
+      "name": "坤宁宫",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 242,
+      "source_id": "240",
+      "id": "BJ0240",
+      "name": "索道",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 243,
+      "source_id": "241",
+      "id": "BJ0241",
+      "name": "杨梅竹斜街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 244,
+      "source_id": "242",
+      "id": "BJ0242",
+      "name": "勅建弘慈广济寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 245,
+      "source_id": "243",
+      "id": "BJ0243",
+      "name": "北京工艺美术博物馆(北投新奥购物中心店)",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 246,
+      "source_id": "244",
+      "id": "BJ0244",
+      "name": "坦克博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 247,
+      "source_id": "245",
+      "id": "BJ0245",
+      "name": "冶仙塔旅游风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 248,
+      "source_id": "246",
+      "id": "BJ0246",
+      "name": "苏州街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 249,
+      "source_id": "247",
+      "id": "BJ0247",
+      "name": "颐和园冰雪嘉年华",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 250,
+      "source_id": "248",
+      "id": "BJ0248",
+      "name": "罗红摄影艺术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 251,
+      "source_id": "249",
+      "id": "BJ0249",
+      "name": "五塔寺塔",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 252,
+      "source_id": "250",
+      "id": "BJ0250",
+      "name": "北京延庆奥林匹克园区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 253,
+      "source_id": "251",
+      "id": "BJ0251",
+      "name": "万寿寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 254,
+      "source_id": "252",
+      "id": "BJ0252",
+      "name": "皇穹宇",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 255,
+      "source_id": "253",
+      "id": "BJ0253",
+      "name": "云蒙山风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 256,
+      "source_id": "254",
+      "id": "BJ0254",
+      "name": "颐和园博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 257,
+      "source_id": "255",
+      "id": "BJ0255",
+      "name": "中国儿童中心-儿童探索馆",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 258,
+      "source_id": "256",
+      "id": "BJ0256",
+      "name": "史家胡同博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 259,
+      "source_id": "257",
+      "id": "BJ0257",
+      "name": "古崖居风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 260,
+      "source_id": "258",
+      "id": "BJ0258",
+      "name": "北京雁栖湖西山步道",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 261,
+      "source_id": "259",
+      "id": "BJ0259",
+      "name": "百里山水画廊—滴水壶",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 262,
+      "source_id": "260",
+      "id": "BJ0260",
+      "name": "铛铛车游北京中轴线",
+      "status": "selected"
+    },
+    {
+      "source_row": 263,
+      "source_id": "261",
+      "id": "BJ0261",
+      "name": "三庆园",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 264,
+      "source_id": "262",
+      "id": "BJ0262",
+      "name": "西洋楼遗址景区",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 265,
+      "source_id": "263",
+      "id": "BJ0263",
+      "name": "月坛公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 266,
+      "source_id": "264",
+      "id": "BJ0264",
+      "name": "乐谷银滩景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 267,
+      "source_id": "265",
+      "id": "BJ0265",
+      "name": "北京市通州区博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 268,
+      "source_id": "266",
+      "id": "BJ0266",
+      "name": "大水法",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 269,
+      "source_id": "267",
+      "id": "BJ0267",
+      "name": "北京科学中心",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 270,
+      "source_id": "268",
+      "id": "BJ0268",
+      "name": "中国园林博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 271,
+      "source_id": "269",
+      "id": "BJ0269",
+      "name": "北京二锅头酒博物馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 272,
+      "source_id": "270",
+      "id": "BJ0270",
+      "name": "日坛公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 273,
+      "source_id": "271",
+      "id": "BJ0271",
+      "name": "今日美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 274,
+      "source_id": "272",
+      "id": "BJ0272",
+      "name": "北京后花园（白虎涧）风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 275,
+      "source_id": "273",
+      "id": "BJ0273",
+      "name": "疯狂的麦咭",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 276,
+      "source_id": "274",
+      "id": "BJ0274",
+      "name": "中国民航博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 277,
+      "source_id": "275",
+      "id": "BJ0275",
+      "name": "首钢一高炉·SoReal科幻乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 278,
+      "source_id": "276",
+      "id": "BJ0276",
+      "name": "中信证券大厦",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 279,
+      "source_id": "277",
+      "id": "BJ0277",
+      "name": "清华大学",
+      "status": "selected"
+    },
+    {
+      "source_row": 280,
+      "source_id": "278",
+      "id": "BJ0278",
+      "name": "神乐署",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 281,
+      "source_id": "279",
+      "id": "BJ0279",
+      "name": "中国共产党历史展览馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 282,
+      "source_id": "280",
+      "id": "BJ0280",
+      "name": "北京工人体育场",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 283,
+      "source_id": "281",
+      "id": "BJ0281",
+      "name": "南海子公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 284,
+      "source_id": "282",
+      "id": "BJ0282",
+      "name": "八达岭国家森林公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 285,
+      "source_id": "283",
+      "id": "BJ0283",
+      "name": "复兴之路展厅",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 286,
+      "source_id": "284",
+      "id": "BJ0284",
+      "name": "盛华屯夜市",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 287,
+      "source_id": "285",
+      "id": "BJ0285",
+      "name": "儿童科学乐园(中国科学技术馆店)",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 288,
+      "source_id": "286",
+      "id": "BJ0286",
+      "name": "太和门",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 289,
+      "source_id": "287",
+      "id": "BJ0287",
+      "name": "老北京风情街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 290,
+      "source_id": "288",
+      "id": "BJ0288",
+      "name": "北京火德真君庙",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 291,
+      "source_id": "289",
+      "id": "BJ0289",
+      "name": "元大都城垣遗址公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 292,
+      "source_id": "290",
+      "id": "BJ0290",
+      "name": "遇见博物馆·北京798馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 293,
+      "source_id": "291",
+      "id": "BJ0291",
+      "name": "仁寿殿",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 294,
+      "source_id": "292",
+      "id": "BJ0292",
+      "name": "中国宋庆龄青少年科技文化交流中心",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 295,
+      "source_id": "293",
+      "id": "BJ0293",
+      "name": "十渡拒马乐园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 296,
+      "source_id": "294",
+      "id": "BJ0294",
+      "name": "大觉寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 297,
+      "source_id": "295",
+      "id": "BJ0295",
+      "name": "中央美术学院美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 298,
+      "source_id": "296",
+      "id": "BJ0296",
+      "name": "龙门涧风景区",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 299,
+      "source_id": "297",
+      "id": "BJ0297",
+      "name": "中国木偶剧院",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 300,
+      "source_id": "298",
+      "id": "BJ0298",
+      "name": "昭陵",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 301,
+      "source_id": "299",
+      "id": "BJ0299",
+      "name": "睿恩小镇",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 302,
+      "source_id": "300",
+      "id": "BJ0300",
+      "name": "西黄寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 303,
+      "source_id": "301",
+      "id": "BJ0301",
+      "name": "法海禅寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 304,
+      "source_id": "302",
+      "id": "BJ0302",
+      "name": "玲珑塔",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 305,
+      "source_id": "303",
+      "id": "BJ0303",
+      "name": "鬼笑石",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 306,
+      "source_id": "304",
+      "id": "BJ0304",
+      "name": "慈宁宫",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 307,
+      "source_id": "305",
+      "id": "BJ0305",
+      "name": "中国华侨历史博物馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 308,
+      "source_id": "306",
+      "id": "BJ0306",
+      "name": "海坨山",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 309,
+      "source_id": "307",
+      "id": "BJ0307",
+      "name": "九龙壁",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 310,
+      "source_id": "308",
+      "id": "BJ0308",
+      "name": "密云水库",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 311,
+      "source_id": "309",
+      "id": "BJ0309",
+      "name": "郡王府",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 312,
+      "source_id": "310",
+      "id": "BJ0310",
+      "name": "奥加美术馆",
+      "status": "selected"
+    },
+    {
+      "source_row": 313,
+      "source_id": "311",
+      "id": "BJ0311",
+      "name": "大江胡同",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 314,
+      "source_id": "312",
+      "id": "BJ0312",
+      "name": "大运河森林公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 315,
+      "source_id": "313",
+      "id": "BJ0313",
+      "name": "北京戏剧嘉年华",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 316,
+      "source_id": "314",
+      "id": "BJ0314",
+      "name": "陶然亭公园冰场",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 317,
+      "source_id": "315",
+      "id": "BJ0315",
+      "name": "奥林匹克水上公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 318,
+      "source_id": "316",
+      "id": "BJ0316",
+      "name": "宝燕乐园(大红门店)",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 319,
+      "source_id": "317",
+      "id": "BJ0317",
+      "name": "清晏舫",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 320,
+      "source_id": "318",
+      "id": "BJ0318",
+      "name": "丫髻山",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 321,
+      "source_id": "319",
+      "id": "BJ0319",
+      "name": "古观象台",
+      "status": "selected"
+    },
+    {
+      "source_row": 322,
+      "source_id": "320",
+      "id": "BJ0320",
+      "name": "湖广会馆",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 323,
+      "source_id": "321",
+      "id": "BJ0321",
+      "name": "莲花池公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 324,
+      "source_id": "322",
+      "id": "BJ0322",
+      "name": "报国寺",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 325,
+      "source_id": "323",
+      "id": "BJ0323",
+      "name": "秀水街",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 326,
+      "source_id": "324",
+      "id": "BJ0324",
+      "name": "北海公园游船",
+      "status": "selected"
+    },
+    {
+      "source_row": 327,
+      "source_id": "325",
+      "id": "BJ0325",
+      "name": "HI-Fun竞技主题乐园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 328,
+      "source_id": "326",
+      "id": "BJ0326",
+      "name": "荷花市场",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 329,
+      "source_id": "327",
+      "id": "BJ0327",
+      "name": "大运河源头遗址公园",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 330,
+      "source_id": "328",
+      "id": "BJ0328",
+      "name": "颐和园-船坞",
+      "status": "selected"
+    },
+    {
+      "source_row": 331,
+      "source_id": "329",
+      "id": "BJ0329",
+      "name": "中央电视台新台址",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 332,
+      "source_id": "330",
+      "id": "BJ0330",
+      "name": "北坞公园",
+      "status": "selected"
+    },
+    {
+      "source_row": 333,
+      "source_id": "331",
+      "id": "BJ0331",
+      "name": "恐龙公园",
+      "status": "category_outside_mvp"
+    },
+    {
+      "source_row": 334,
+      "source_id": "332",
+      "id": "BJ0332",
+      "name": "詹天佑纪念馆",
+      "status": "outside_bbox"
+    },
+    {
+      "source_row": 335,
+      "source_id": "333",
+      "id": "BJ0333",
+      "name": "乾清门",
+      "status": "eligible_not_selected"
+    },
+    {
+      "source_row": 336,
+      "source_id": "334",
+      "id": "BJ0334",
+      "name": "东四胡同博物馆",
+      "status": "eligible_not_selected"
+    }
+  ],
+  "transformations": [
+    "Stable city-prefixed source ID",
+    "Source yuan to exact integer cents",
+    "Minimum recommended hours to ceiling integer minutes",
+    "Day-only opening intervals",
+    "Fixed category mapping/quota",
+    "Estimated spherical-distance transport; no road navigation",
+    "Source zeros and missing update dates preserved, not verified as current"
+  ]
+}

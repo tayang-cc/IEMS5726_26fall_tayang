@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "jingyaogong/minimind",
+    "revision": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+    "commit_date": "2026-11-26T08:55:11Z",
+    "tree": {
+      "sha": "408851142696db22acda37f779e13784fde9f94d",
+      "url": "https://api.github.com/repos/jingyaogong/minimind/git/trees/408851142696db22acda37f779e13784fde9f94d"
+    },
+    "message": "Merge pull request #960 from kustcl/fix/warmup-one-based-steps\n\n[fix] align warmup learning rates with one-based training steps"
+  },
+  {
+    "repository": "WxxShirley/Agent-STAR",
+    "revision": "14aa665d5d0c7256e8de4168c8ab3889d2e6658e",
+    "commit_date": "2026-08-23T07:06:10Z",
+    "tree": {
+      "sha": "917fb2c428e53dcf9c46fb18314e86485f61de78",
+      "url": "https://api.github.com/repos/WxxShirley/Agent-STAR/git/trees/917fb2c428e53dcf9c46fb18314e86485f61de78"
+    },
+    "message": "feat: RL codes init"
+  }
+]
