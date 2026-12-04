@@ -110,7 +110,7 @@ P1测试必须覆盖：预算恰好边界/超1分、时间恰好边界/超1分�
 - 保存epoch/step不可覆盖版本；epoch末和关键步骤保存推理FP16、完整精度恢复状态/optimizer/scaler/RNG、config/tokenizer、训练配置/日志/校验值。独立val回调/脚本选择后续候选。
 - 成功后先持久化、下载Mac、SHA256比对、实际加载并val试跑，再考虑释放实例。
 
-P2命令会在薄包装实现后以 `docs/EXPERIMENTS.md` 的真实执行命令记录；当前不提供不存在的CLI或可误触正式训练的默认命令。
+12/4已实现并通过本地准备验收：受限训练入口、Linux带哈希锁、版本化保存/指针恢复、完整备份和Mac验证入口、可审核上传包。`make p2-preflight`、`make p2-tests`、`make p2-bundle`、`make p2-verify`均为本地准备命令；已执行记录在EXPERIMENTS.md。CUDA训练/备份回传示例在AUTODL_SMOKE.md，仍未执行。59项本地回归与包内20项测试不能替代实际GPU验收。
 
 **Go/No-Go**：可加载smoke权重+日志+可恢复checkpoint均回传、校验通过；val跑通；耗时/显存/费用记录完整；后续成本外推在上限内。只在这些证据成立后P3。
 
@@ -118,7 +118,7 @@ P2命令会在薄包装实现后以 `docs/EXPERIMENTS.md` 的真实执行命令�
 
 从同一官方起点重新做2000条起步、1–3epoch全参数SFT；根据val选epoch与配置，不用test调参。稳定后才考虑5000，消融与样本量扩展二选一且可取消。不额外增加LoRA/RL路线。
 
-名义固定长度计算输入token为N×epochs×seq_len；例如2000×2×1024=4,096,000，是**规划算量**而非实际训练记录。非padding文本token、监督token、计算token分别统计，step/优化器更新数考虑最后不足batch与梯度累积。
+名义固定长度计算输入token为N×epochs×seq_len；按当前完整轨迹需要3072，2000×2×3072=12,288,000，是**规划算量**而非实际训练记录。正式数据还需重新检查长度，不沿用会截断的768/1024假设。非padding文本token、监督token、计算token分别统计，step/优化器更新数考虑最后不足batch与梯度累积。
 
 成本由smoke实测step time×预计step数外推，并加加载/验证/备份余量，再乘实际卡价。20–30元仅规范中的初始预算建议，不是报价/保证；CPU推理速度不能推导GPU训练吞吐。没有足够依据时不启动长任务。
 
@@ -150,6 +150,6 @@ P7：source_code/放完整数据科学代码，application/放部署与模型链
 
 ## 11. 阶段状态与降级顺序
 
-P0、P1分别以results/p0、results/p1的acceptance.json为依据；后续阶段仍需记录真实产物和测试，不能因目录存在标完成。P2–P4尚无结果或成本。
+P0、P1分别以results/p0、results/p1的acceptance.json为依据；P2本地准备另以results/p2_preparation/acceptance.json为依据，训练验收仍未完成。后续阶段仍需真实产物和测试，不能因目录存在标完成。P2–P4尚无训练/评估结果或成本。
 
 按顺序处理困难：减少候选/压缩工具输出、固定单城一日、缩小复杂约束、改善错误修复数据；时间紧先取消可选消融/复杂前端。保住真实SFT权重、独立评估、Mac Demo和课程三类交付。改变基座、引入其他训练路线或扩大任务核心范围需先确认。

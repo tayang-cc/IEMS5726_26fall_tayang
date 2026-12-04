@@ -1,0 +1,25 @@
+test_backup_detects_tampered_metadata (source_code.tests.test_training.CheckpointTests.test_backup_detects_tampered_metadata) ... ok
+test_corruption_detected_before_model_loading (source_code.tests.test_training.CheckpointTests.test_corruption_detected_before_model_loading) ... ok
+test_exclusive_run_lock (source_code.tests.test_training.CheckpointTests.test_exclusive_run_lock) ... ok
+test_failed_write_never_publishes_partial_checkpoint (source_code.tests.test_training.CheckpointTests.test_failed_write_never_publishes_partial_checkpoint) ... ok
+test_identity_mismatch_refuses_resume (source_code.tests.test_training.CheckpointTests.test_identity_mismatch_refuses_resume) ... ok
+test_immutable_versions_and_baseline_not_selected_as_trained (source_code.tests.test_training.CheckpointTests.test_immutable_versions_and_baseline_not_selected_as_trained) ... ok
+test_interrupted_pointer_publish_recovers_newest_complete_version (source_code.tests.test_training.CheckpointTests.test_interrupted_pointer_publish_recovers_newest_complete_version) ... ok
+test_second_backup_hashes_and_stale_destination_detection (source_code.tests.test_training.CheckpointTests.test_second_backup_hashes_and_stale_destination_detection) ... ok
+test_weights_optimizer_scaler_and_rng_round_trip_safely (source_code.tests.test_training.CheckpointTests.test_weights_optimizer_scaler_and_rng_round_trip_safely) ... ok
+test_cost_guard_uses_original_billing_time_and_reserve (source_code.tests.test_training.TrainingPolicyTests.test_cost_guard_uses_original_billing_time_and_reserve) ... ok
+test_cpu_and_mps_training_refused (source_code.tests.test_training.TrainingPolicyTests.test_cpu_and_mps_training_refused) ... ok
+test_default_cli_only_preflights (source_code.tests.test_training.TrainingPolicyTests.test_default_cli_only_preflights) ... ok
+test_execute_guard_precedes_model_and_optimizer (source_code.tests.test_training.TrainingPolicyTests.test_execute_guard_precedes_model_and_optimizer) ... ok
+test_local_batch_order_does_not_consume_global_rng (source_code.tests.test_training.TrainingPolicyTests.test_local_batch_order_does_not_consume_global_rng) ... ok
+test_only_official_sft_and_smoke_configuration (source_code.tests.test_training.TrainingPolicyTests.test_only_official_sft_and_smoke_configuration) ... ok
+test_partial_accumulation_group_count (source_code.tests.test_training.TrainingPolicyTests.test_partial_accumulation_group_count) ... ok
+test_validation_is_token_weighted_and_restores_model_mode (source_code.tests.test_training.TrainingPolicyTests.test_validation_is_token_weighted_and_restores_model_mode) ... ok
+test_warmup_is_one_based_and_final_lr_nonzero (source_code.tests.test_training.TrainingPolicyTests.test_warmup_is_one_based_and_final_lr_nonzero) ... ok
+test_archive_deterministic_on_identical_fixture_inputs (source_code.tests.test_training.TransferTests.test_archive_deterministic_on_identical_fixture_inputs) ... ok
+test_oracles_forbidden_in_transfer (source_code.tests.test_training.TransferTests.test_oracles_forbidden_in_transfer) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.793s
+
+OK

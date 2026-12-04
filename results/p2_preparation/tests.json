@@ -1,0 +1,9 @@
+{
+  "run": 59,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "training_executed": false,
+  "checkpoint_tests_use_synthetic_temporary_payloads": true
+}

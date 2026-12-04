@@ -1,0 +1,49 @@
+{
+  "stage": "P2 local preparation only",
+  "status": "LOCAL_PREPARATION_PASS",
+  "checked_at_utc": "2026-12-04T14:15:46.445168+00:00",
+  "p2_training_acceptance_complete": false,
+  "checks": {
+    "strict_official_load": true,
+    "unique_parameters": 63912192,
+    "train_rows": 100,
+    "validation_rows": 20,
+    "independent_token_masks_checked": 120,
+    "local_regression_tests_passed": 59,
+    "packaged_preparation_tests_passed": 20,
+    "python_compilation": true,
+    "mac_dependency_consistency": true,
+    "hashed_linux_packages": 61,
+    "linux_packages_installed_on_Mac": false,
+    "extracted_stdlib_verification": {
+      "status": "PASS",
+      "files_verified": 57,
+      "test_data_present": false,
+      "training_started": false
+    },
+    "extracted_preflight_passed": true,
+    "test_data_in_transfer": false
+  },
+  "archive": {
+    "path": "output/autodl/minimind-travel-p2-smoke.tar.gz",
+    "bytes": 126827709,
+    "sha256": "84a04c47fb26f7cfb2045af0f212c1287ae6d414ebfe403430bbaf9288059536",
+    "files": 57,
+    "project_git": {
+      "head_commit": "80f0f2e66da7b0d2539b312de314a4d07634a423",
+      "branch": "codex/p0-source-audit",
+      "dirty": false,
+      "source": "project checkout; exact packaged files additionally hashed"
+    }
+  },
+  "not_verified": [
+    "Linux installation and CUDA forward/backward/optimizer updates",
+    "CUDA continuous/resumed training equivalence",
+    "3072-token GPU peak memory, speed and real billing",
+    "Actually trained weights, full backup return, Mac load and validation"
+  ],
+  "gpu_rented": false,
+  "training_started": false,
+  "remote_pushed": false,
+  "llm_test_inference_executed": false
+}

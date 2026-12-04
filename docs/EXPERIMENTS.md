@@ -32,6 +32,24 @@ Token长度实际需要3072：train最大2761，P50/P95/P99为2456/2694.35/2725.
 
 完整记录results/p1/，数据卡说明全部限定条件。后续P2仍需CUDA包装/版本化备份、用户租卡授权与真实吞吐/费用；候选batch4/1epoch/LR1e-5配置不代表已训练。
 
+## 已执行：P2本地准备验收（2026-12-04，非训练）
+
+官方起点和P1冻结manifest均未变；运行配置`source_code/configs/sft_smoke.json`只被读取/预检，未执行SFT。Linux锁跨平台解析目标CPython3.12/x86_64、torch2.6.0/CUDA12.4，共61个带哈希依赖；Mac仍为47包。
+
+| 实际执行 | 证据与范围 |
+|---|---|
+| `uv pip compile requirements-linux.in --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --generate-hashes --no-build -o requirements-linux.lock`（UV_CACHE_DIR为本项目.cache/uv） | 独立Linux锁；只解析/下载元信息，没有在Mac安装CUDA |
+| `.venv/bin/python -m source_code.training.train_sft --output results/p2_preparation/preflight_initial.json` | 早期严格官方加载/100 train+20 val预检，训练false；最终源码检查见当前preflight.json |
+| `make p2-tests` | 修复指针发布中断后20项准备测试通过；临时checkpoint与optimizer状态均为合成序列化fixture，没有反向或参数更新 |
+| `make p2-bundle` | 首个候选随后归档到output/autodl/candidates，最终包126,827,709 bytes、57文件；实际SHA256与清单见transfer_receipt.json |
+| `make p2-verify` | 59本地回归、47包依赖一致、compile、严格官方加载/120条mask；真实解包，Python -S校验57文件，解包目录再次预检及20项准备测试通过 |
+
+最终上传包项目commit为`80f0f2e66da7b0d2539b312de314a4d07634a423`（当时clean），上游commit不变；SHA256 `84a04c47fb26f7cfb2045af0f212c1287ae6d414ebfe403430bbaf9288059536`。打包和验证的是官方起点文件，不是自训模型。原P0/P1结果不覆盖，当前回归独立保存。
+
+首次完整验收的59项回归和标准库解包校验已通过，但解包CPU预检受Mac执行沙箱OpenMP共享内存限制（error179）退出；原始日志保存在attempt01_sandbox。随后在正常本地权限下执行同一离线命令通过，最终验收时间22:15:46 Asia/Shanghai，见acceptance.json。未关闭模型确定性、修改数据或启动训练。
+
+本次本地预检仅统计真实数据：train文本245,890 tokens、shift后监督36,738、固定计算307,200/epoch；val文本49,582、监督7,388、固定计算61,440/轮。这些是数据算量，不是GPU吞吐或模型指标。全部GPU安装/前向/反向、连续和断点训练等价、训练loss/显存/费用、真实权重备份回传和Mac val仍未执行；没有任何自训效果结论。
+
 ## 后续每次SFT记录必须包含
 
 run_id、开始/结束时刻、项目与上游revision、base SHA256、所有配置、seed、数据/split/generator版本与哈希、样本数/非padding文本token/监督token/计算token、epoch/step/batch/accumulation/optimizer更新数、dtype和GPU信息、step time/峰值显存、loss/val、不可覆盖的epoch/step推理权重与恢复状态、SHA256、备份路径、Mac回传加载结果、GPU时长与真实账单。选模只用val，冻结后test单独建记录。

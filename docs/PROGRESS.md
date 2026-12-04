@@ -1,13 +1,13 @@
 # 项目进度
 
-最后更新：2026-12-04（Asia/Shanghai）。**P0、P1均验收通过；P2尚未开始。** 仅记录已发生的运行，不将计划写作结果。
+最后更新：2026-12-04（Asia/Shanghai）。**P0、P1验收通过；P2本地准备验收通过，真实GPU smoke尚未开始。** 仅记录已发生的运行，不将计划写作结果。
 
 ## 当前约束
 
 - 官方MiniMind-3 Dense full_sft为唯一训练起点，仅全参数领域SFT。
 - 没有Pretrain、tokenizer训练、任何RL或奖励模型；没有租GPU/计费、训练、远端推送或模型发布。
 - 机器实测M1 Pro、32GiB；Mac CPU FP32默认推理，训练仅在后续获授权的AutoDL。
-- 首城北京，单人一日、2–4景点，计划约100个POI；未扩大到酒店/多城/订票。
+- 首城北京，单人一日、2–4景点，已有100个POI；未扩大到酒店/多城/订票。
 
 ## 1. 工作区与本地环境检查：完成
 
@@ -25,7 +25,7 @@
 - [x] MiniMind必要源码/tokenizer精确vendor，保留Apache许可证；12个非空选中文件哈希通过。
 - [x] 下载官方full_sft_768.pth，137,683,346 bytes，SHA256与官方相同。
 - [x] ChinaTravel独立Sandbox中文raw ZIP及132个成员逐一官方SHA256校验；10城市3413景点字段/计数审计。
-- [x] 北京335条、关键字段无缺失、12类、无跨夜时段；中央范围247候选，P1计划选约100条。尚未生成最终子集。
+- [x] P0核实北京335条、关键字段无缺失、12类、无跨夜时段；中央范围247候选。P1随后冻结100条子集，见第6节。
 - [x] 核实停留单位为小时、价格为元；交通是离线估算，非真实路线时间矩阵；缺CRS/逐POI更新时间等记录局限。
 - [x] ChinaTravel代码MIT、数据CC BY 4.0分开记录；Agent-STAR根代码许可未明确，数据card MIT、模型other不能混用。
 - [x] Agent-STAR公开需求17,594条及子集实际审计，无conversations；只参考采样/可行性思路，不复用长程数据/代码/权重。
@@ -85,9 +85,22 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 - 3个高票价必访候选在本轮预算范围内未构成可行任务，丢弃并留记录；没有误标全局无解。
 - 3072的GPU显存/吞吐、训练费用与学习效果均未实测。CPU无梯度forward不是训练；没有val/test模型成功率。
 
-### 下一步：P2准备（未启动训练）
+## 7. P2本地准备：验收通过，训练验收未完成
 
-准备CUDA SFT薄包装、显式官方起点严格校验、版本化step/epoch保存、完整恢复状态/RNG、验证与Mac回传校验，再提供可审核上传包/命令。GPU报价和成本上限确定、用户授权计费后才运行100条smoke。当前不直接运行上游默认pretrain入口。
+1. 已实现受限CUDA smoke入口，默认只预检；起点必须为固定官方full_sft哈希、63,912,192参数全部可训练，数据只接受冻结100 train/20 val。3072完整长度、1epoch、batch4、accumulation1、LR1e-5、seed42；没有正式训练/Pretrain/RL/随机起点入口。
+2. Linux CPython3.12/x86_64依赖单独跨平台解析，61包含PyTorch2.6.0/CUDA12.4，全部带SHA256；没有在Mac安装CUDA。Linux安装、实际驱动/GPU/BF16及训练显存仍待验证。
+3. 已实现token加权验证与累积、AMP、确定性样本顺序、完整Python/NumPy/Torch CPU/CUDA RNG恢复；每5组/epoch末保存独立推理和FP32恢复状态，原子发布+SHA256、latest/best_trained分开，step0不当自训最佳。恢复指针发布中断的合成测试通过。
+4. run同时保存配置、tokenizer、项目Git来源、上游revision、精确源码/依赖副本、逐步loss/LR/时间/token/显存/overflow/费用估算。费用输入必须来自实际小时价、批准上限、真实计费开始时间；停止计算不会停止平台计费，实际账单另存。
+5. 已实现全部关键checkpoint的第二份版本化备份、Mac逐一SHA/strict-load、最新恢复模型完整性和val试跑入口。当前只以临时合成状态测试序列化/随机数/拷贝，**没有真实自训权重或CUDA连续/断点等价结果**。
+6. 最终上传包`output/autodl/minimind-travel-p2-smoke.tar.gz`实测126,827,709 bytes（约121 MiB），57个输入文件，SHA256 `84a04c47fb26f7cfb2045af0f212c1287ae6d414ebfe403430bbaf9288059536`；打包代码commit `80f0f2e66da7b0d2539b312de314a4d07634a423`，当时工作区干净。只含官方baseline和train/val，没有test/oracle/凭据；不是课程源码ZIP。旧候选包与哈希记录保留，未覆盖。
+7. `make p2-tests`实际20项通过；`make p2-verify`完整本地59项回归、47包依赖检查、compile、严格官方加载、120条独立mask通过。真实解包后用Python -S校验57文件，再在解包目录重新严格加载/检查120条，包内20项准备测试通过。
+8. 第一次解包CPU预检因Mac执行沙箱的OpenMP共享内存限制退出（error179）；失败日志与当次59项通过记录保存在`results/p2_preparation/attempt01_sandbox/`。随后在正常本地权限下重跑同一离线验收通过，没有修改模型/数据/算法来绕过，也没有启动训练。
+
+完整本地准备验收：`results/p2_preparation/acceptance.json`，状态明确为LOCAL_PREPARATION_PASS、p2_training_acceptance_complete=false；原P1的39项历史记录保留。云端操作见`docs/AUTODL_SMOKE.md`，全部云端命令仍标为待执行。
+
+### 下一步：报价/预算确认后运行100条CUDA smoke
+
+先核对AutoDL实际卡型/显存/小时价和授权上限，再启动计费、上传/安装并做CUDA预检。真实训练日志、时间/显存/账单、全部关键版本/恢复状态回传、Mac严格加载与val试跑齐全后，才能标P2通过并决定P3规模。当前没有GPU吞吐、费用、loss或成功率结果，不直接运行上游默认pretrain入口。
 
 ### 后续待外部核对（P2或最终提交前）
 
@@ -101,7 +114,7 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 |---|---|---|
 | P0 | 完成，通过 | acceptance.json、SOURCE_AUDIT、真实原始探针 |
 | P1 | 完成，通过 | 100 POI、三工具、独立验证、100 train/20 val/20 test，39测试及完整验收证据 |
-| P2 | 未开始 | P1通过、GPU授权、smoke/备份/Mac回载 |
+| P2 | 本地准备通过，GPU smoke未开始 | 59本地回归+包内20测试、57文件解包验收；待GPU授权、真实训练/账单/备份/Mac val |
 | P3 | 未开始 | 真实正式SFT及版本化归档 |
 | P4 | 未开始 | 锁定test、E0–E3对照、真实指标/失败分析 |
 | P5 | 未开始 | 本地Planner/Arena/分析，实际工具事件与离线Demo |

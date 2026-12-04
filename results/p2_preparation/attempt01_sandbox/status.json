@@ -1,0 +1,7 @@
+{
+  "status": "failed_in_extracted_preflight",
+  "reason": "Mac sandbox OMP error 179: cannot open SHM",
+  "local_tests_passed": 59,
+  "extracted_files_verified": 57,
+  "training_started": false
+}

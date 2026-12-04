@@ -2,7 +2,7 @@
 
 CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
 
-**P0、P1均已验收通过。** 已有北京100 POI数据库、三工具、独立solver/validator、100条完整SFT训练轨迹、20条val及20条隔离测试任务，39项测试通过。没有自训权重、模型效果评估或Web应用；未租GPU、训练或远端发布。
+**P0、P1验收通过；P2本地准备验收通过，GPU训练尚未开始。** 已有北京100 POI数据库、三工具、独立solver/validator、100条完整SFT训练轨迹、20条val及20条隔离测试任务。当前59项回归测试通过，AutoDL包解包后另有20项准备测试通过。没有自训权重、模型效果评估或Web应用；未租GPU、训练或远端发布。
 
 ## 项目约束
 
@@ -15,8 +15,10 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - [实施计划、目录结构与阶段门槛](docs/IMPLEMENTATION_PLAN.md)
 - [第三方归属](THIRD_PARTY_NOTICES.md)
 - [P1数据卡、单位、切分、token长度和复现](docs/DATA_CARD.md)
+- [AutoDL smoke上传、训练、恢复及Mac回传说明](docs/AUTODL_SMOKE.md)
 - `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
 - `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
+- `results/p2_preparation/`：59项当前回归、包内20项准备测试、120条mask/strict-load预检、57文件上传清单/解包校验；CUDA和真实训练验收明确未完成。
 
 根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
 
@@ -62,8 +64,18 @@ make demo-tools KIND=infeasible RUN_ID=my-demo
 
 P1样本只在native_sft/train.jsonl和val.jsonl中存原生conversations；task_id/split等另存metadata，test没有SFT轨迹。固定预处理不改官方tokenizer/template。完整轨迹实际最大2761 tokens，选择max_seq_len3072，不能用768/1024静默截断。数据卡记录当前“都有必访名称”等smoke局限；正式数据尚未扩展。
 
-## 后续开发
+## P2本地准备与下一步
 
-下一步是P2的CUDA SFT薄包装、版本化保存/恢复和上传包准备，再经用户授权计费后运行100条smoke。候选配置在source_code/configs/sft_smoke_candidate.json，尚未执行；不直接运行原生默认pretrain脚本。AutoDL报价、3072长度的显存/吞吐和总成本尚无实测。每次成功训练必须保存独立推理权重、恢复状态/RNG、配置/tokenizer、日志/SHA256并回传Mac。
+```bash
+make p2-preflight   # 默认只预检，不训练
+make p2-tests       # 20项准备测试，checkpoint仅为临时合成状态
+make p2-verify      # 验收已经存在的上传包，含59项本地回归和真实解包检查
+```
+
+上传包在`output/autodl/minimind-travel-p2-smoke.tar.gz`，126,827,709 bytes，SHA256和57个实际文件清单见`results/p2_preparation/transfer_receipt.json`。含官方baseline和train/val；不含test/oracle。此tar不是课程源码ZIP。`make p2-bundle`用于首次打包，已有包会拒绝覆盖；代码变更后用新的P2_BUNDLE/P2_RECEIPT名称保存并验收。
+
+受限训练入口、完整状态恢复、不可覆盖checkpoint、备份/Mac回载与val探针已实现；实际执行配置为`source_code/configs/sft_smoke.json`，候选历史文件保留。默认禁止Mac/CPU/MPS训练，仅支持100条CUDA smoke。真实GPU前向/反向、断点训练等价、3072长度显存/吞吐及费用仍未实测。
+
+下一步先核对AutoDL实际卡型、显存、小时价和批准预算，授权计费后按AUTODL_SMOKE.md运行；不要提前开机等待准备。P2须在真实训练、全部关键权重/恢复状态回传、Mac strict-load和val试跑后才通过；此前不能开始正式2000条训练。
 
 课程代码包保留source_code/与application/；训练模型和视频以外部链接/单独提交，不放ZIP。正式课程截止日期为2026-12-17，具体时刻和提交入口需在Blackboard核对。
