@@ -21,7 +21,7 @@ PINNED_MODEL_KEYS = ["hidden_size", "num_hidden_layers", "use_moe", "vocab_size"
 
 
 def source_identity():
-    directories = [ROOT / "source_code/training", ROOT / "source_code/environment", ROOT / "source_code/inference"]
+    directories = [ROOT / "source_code/training", ROOT / "source_code/environment", ROOT / "source_code/inference", ROOT / "source_code/data_pipeline"]
     files = [ROOT / "source_code/common.py", ROOT / "source_code/data_pipeline/check_sft.py"]
     for directory in directories:
         files.extend(sorted(directory.glob("*.py")))
@@ -92,7 +92,7 @@ def prepare(config, require_cuda=False):
             verify_transfer(ROOT)
     data = resolve(config.dataset_directory)
     if file_sha(data / "manifest.json") != config.dataset_manifest_sha256:
-        raise ValueError("P1 frozen smoke dataset manifest changed")
+        raise ValueError("Frozen stage dataset manifest changed")
     manifest = json.loads((data / "manifest.json").read_text())
     inputs = {}
     for split in ["train", "val"]:
@@ -111,10 +111,10 @@ def prepare(config, require_cuda=False):
         if file_sha(ROOT / "source_code/vendor/minimind" / relative) != expected:
             raise ValueError(f"Upstream code/template changed: {relative}")
     prepared, stats = {}, {}
-    for split, expected_rows in [("train", 100), ("val", 20)]:
+    for split, expected_rows in [("train", config.train_rows), ("val", config.validation_rows)]:
         dataset = FixedSFTDataset(data / f"native_sft/{split}.jsonl", tokenizer, max_length=config.max_seq_len)
         if len(dataset) != expected_rows:
-            raise ValueError("This entry point is restricted to the 100/20 smoke data")
+            raise ValueError("Row counts differ from the authorized frozen stage")
         tensors, text_tokens, supervised = [], 0, 0
         for index in range(len(dataset)):
             ids, labels = dataset[index]
@@ -132,13 +132,15 @@ def prepare(config, require_cuda=False):
     if require_cuda:
         model.to("cuda").eval()
         torch.cuda.reset_peak_memory_stats()
+        probe_ids = torch.stack([row[0] for row in prepared["train"][:config.batch_size]]).to("cuda")
+        probe_labels = torch.stack([row[1] for row in prepared["train"][:config.batch_size]]).to("cuda")
         with torch.inference_mode(), torch.autocast("cuda", dtype=getattr(torch, precision)):
-            result = model(prepared["train"][0][0][None].to("cuda"), labels=prepared["train"][0][1][None].to("cuda"))
+            result = model(probe_ids, labels=probe_labels)
         torch.cuda.synchronize()
         if not torch.isfinite(result.loss):
             raise RuntimeError("CUDA forward loss is non-finite")
         cuda_forward_peak = torch.cuda.max_memory_allocated()
-        del result
+        del result, probe_ids, probe_labels
     identity = {"config": config.serialized(), "config_sha256": config.fingerprint, "base_sha256": BASE_SHA256, "project_git": project_git(),
                 "upstream_commit": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
                 "model_config_sha256": digest(model_values), "data_manifest_sha256": config.dataset_manifest_sha256,
@@ -147,4 +149,5 @@ def prepare(config, require_cuda=False):
               "data": stats, "unique_parameters": 63_912_192, "all_parameters_trainable": True,
               "strict_official_load": True, "training_started": False, "cuda_path_checked": require_cuda, "identity": identity}
     report["cuda_forward_peak_allocated_bytes"] = cuda_forward_peak
+    report["cuda_forward_batch_size"] = config.batch_size if require_cuda else None
     return report, model, tokenizer, prepared

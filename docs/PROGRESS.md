@@ -1,11 +1,11 @@
 # 项目进度
 
-最后更新：2026-12-04（Asia/Shanghai）。**P0、P1验收通过；P2本地准备验收通过，真实GPU smoke尚未开始。** 仅记录已发生的运行，不将计划写作结果。
+最后更新：2026-12-04（Asia/Shanghai）。**P0、P1验收通过；P2本地准备通过；用户要求跳过独立smoke，现准备直接正式SFT。** 仅记录已发生的运行，不将计划写作结果。
 
 ## 当前约束
 
 - 官方MiniMind-3 Dense full_sft为唯一训练起点，仅全参数领域SFT。
-- 没有Pretrain、tokenizer训练、任何RL或奖励模型；没有租GPU/计费、训练、远端推送或模型发布。
+- 没有Pretrain、tokenizer训练、任何RL或奖励模型；用户已自行启动AutoDL并授权连接与正式训练，不设预算上限，单价1.88元/小时；尚未启动训练、远端推送或发布。
 - 机器实测M1 Pro、32GiB；Mac CPU FP32默认推理，训练仅在后续获授权的AutoDL。
 - 首城北京，单人一日、2–4景点，已有100个POI；未扩大到酒店/多城/订票。
 
@@ -114,8 +114,8 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 |---|---|---|
 | P0 | 完成，通过 | acceptance.json、SOURCE_AUDIT、真实原始探针 |
 | P1 | 完成，通过 | 100 POI、三工具、独立验证、100 train/20 val/20 test，39测试及完整验收证据 |
-| P2 | 本地准备通过，GPU smoke未开始 | 59本地回归+包内20测试、57文件解包验收；待GPU授权、真实训练/账单/备份/Mac val |
-| P3 | 未开始 | 真实正式SFT及版本化归档 |
+| P2 | 本地准备通过；独立GPU smoke按用户要求跳过 | 保留原准备验收；不标为已完成GPU训练 |
+| P3 | 正式数据核验完成，云端环境准备中 | 2000/200/200、8690工具重放、2200 mask；待实际训练/备份/Mac val |
 | P4 | 未开始 | 锁定test、E0–E3对照、真实指标/失败分析 |
 | P5 | 未开始 | 本地Planner/Arena/分析，实际工具事件与离线Demo |
 | P6–P7 | 未开始 | 模型链接、报告/视频/ZIP、VeriGuide和课程提交核对 |

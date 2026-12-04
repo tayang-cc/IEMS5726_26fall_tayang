@@ -18,7 +18,7 @@ def normalized_request(spec):
     return digest(data)
 
 
-def verify_dataset(directory, store):
+def verify_dataset(directory, store, expected_counts=None):
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text())
     assert manifest["database_content_sha256"] == store.metadata["content_sha256"]
@@ -27,7 +27,8 @@ def verify_dataset(directory, store):
     assert not (directory / "native_sft/test.jsonl").exists(), "Never write test ground truth as SFT"
     tasks = {s: read_jsonl(directory / "tasks" / f"{s}.jsonl") for s in ["train", "val", "test"]}
     by_id = {s: {r["task_id"]: r for r in rows} for s, rows in tasks.items()}
-    assert [len(tasks[s]) for s in tasks] == [100, 20, 20]
+    expected_counts = expected_counts or {"train": 100, "val": 20, "test": 20}
+    assert {s: len(tasks[s]) for s in tasks} == expected_counts
     features = {s: {"group": set(), "task": set(), "request": set(), "utterance": set(), "anchor": set(), "template": set(), "target_set": set()} for s in tasks}
     counts = Counter()
     for split, rows in tasks.items():

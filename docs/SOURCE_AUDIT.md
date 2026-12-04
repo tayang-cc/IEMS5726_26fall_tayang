@@ -191,3 +191,10 @@ raw有subway JSON、POI和城际train/airplane文件。现有Transportation.goto
 - checkpoint采用独立group/epoch目录、推理与恢复权重、哈希/原子发布、最新与最佳已更新权重指针；保存全部配置、tokenizer、项目Git来源、上游revision、精确源码/依赖副本。另有第二份完整备份、Mac逐checkpoint strict-load和val首调用探针入口。合成状态序列化测试不能代替真实CUDA断点恢复与训练验收。
 - [AutoDL标准环境目录](https://api.autodl.com/docs/env/)与[Pro实例数据说明](https://www.autodl.com/docs/instance_pro_data/)的磁盘规则不同，不能硬编码所有实例具有同样持久性。操作文档要求确认挂载/空间，下载全部关键权重并在Mac校验后才释放实例；[官方下载说明](https://www.autodl.com/docs/down/)支持使用SSH/SCP等方式传回本地。
 - 当前不包含真实GPU报价、实例可用性、吞吐/显存、训练loss或效果结论。CPU预检、合成状态测试和上传包解包证据统一记录到`results/p2_preparation/`；完整执行步骤见`AUTODL_SMOKE.md`。P2必须在真实训练、备份回传和Mac val均完成后才能标通过。
+
+## 9. 用户指定直接正式训练的调整（2026-12-04）
+
+- 用户已经开机、报告单价1.88元/小时，随后明确取消预算上限并跳过独立smoke。本轮按最新用户指示检查后直接进行2000条正式SFT，不将未执行的smoke标为通过；解释和固定参数见DIRECT_FORMAL_SFT.md。
+- 实机GPU报告RTX4090、24564MiB，driver595.91.07、BF16可用；Python3.12.3，镜像实际torch2.5.1+cu124，与先前截图不同。因此建立独立venv安装锁定2.6.0/CUDA12.4，不能假定截图等于运行环境。挂载数据盘50G，独立文件存储200G。
+- formal-v1在同一许可快照上生成2000/200/200，加入普通与排除需求，并保护初始smoke heldout。8690工具事件/2200 mask与实际无梯度shift检查、逐字节重建均通过，详见DATA_CARD及results/p3_formal；尚无模型训练效果结论。
+- 原有CostGuard保留，新增显式--no-cost-cap以记录用户豁免，cap=null。真实开机时间未知，仅从首次成功连接2026-12-04T14:41:01Z记录部分费用估算，不伪造预算或完整账单。原P0/P1/P2准备证据作为历史保留。

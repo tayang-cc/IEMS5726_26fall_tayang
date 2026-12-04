@@ -11,7 +11,6 @@ import time
 from source_code.common import ROOT, compact, digest, file_sha, read_jsonl, write_json
 from source_code.training.backup import verify_backup
 from source_code.training.checkpoints import verify_checkpoint
-from source_code.training.config import DATA_SHA256
 from source_code.training.dataset import FixedSFTDataset
 from source_code.training.metrics import masked_validation_loss
 from source_code.inference.tool_protocol import InvalidToolCall, parse_tool_calls
@@ -37,8 +36,8 @@ def evaluate(directory, output, selection="best_trained", probes=3):
     if file_sha(checkpoint / "manifest.json") != pointer["manifest_sha256"] or manifest["progress"]["optimizer_updates"] < 1:
         raise ValueError("Select an actually updated SFT checkpoint, not the step-zero official copy")
     data = ROOT / identity["config"]["dataset_directory"]
-    if file_sha(data / "manifest.json") != DATA_SHA256:
-        raise ValueError("Use the original frozen P1 validation data")
+    if file_sha(data / "manifest.json") != identity["data_manifest_sha256"]:
+        raise ValueError("Use the frozen validation data from this run's actual identity")
     val = data / "native_sft/val.jsonl"
     if file_sha(val) != identity["input_hashes"]["native_sft/val.jsonl"]:
         raise ValueError("Validation file changed")

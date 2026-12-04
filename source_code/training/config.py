@@ -1,4 +1,4 @@
-"""Restricted 100-row smoke-SFT configuration; no alternate training stages."""
+"""Pinned smoke and explicitly authorized formal configurations; full SFT only."""
 import json
 import math
 from pathlib import Path
@@ -41,9 +41,36 @@ class SmokeConfig(BaseModel):
     def fingerprint(self):
         return digest(self.serialized())
 
+    @property
+    def train_rows(self):
+        return 100
+
+    @property
+    def validation_rows(self):
+        return 20
+
+
+class FormalConfig(SmokeConfig):
+    """The explicitly authorized formal stage; same architecture and SFT only."""
+    stage: Literal["formal"] = "formal"
+    dataset_directory: Literal["data/splits/formal-v1"] = "data/splits/formal-v1"
+    dataset_manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    epochs: StrictInt = Field(default=2, ge=1, le=3)
+    save_every_updates: StrictInt = Field(default=500, ge=50, le=1000)
+
+    @property
+    def train_rows(self):
+        return 2000
+
+    @property
+    def validation_rows(self):
+        return 200
+
 
 def load_config(path):
-    return SmokeConfig.model_validate_json(Path(path).read_text())
+    raw = Path(path).read_text()
+    model = FormalConfig if json.loads(raw).get("stage") == "formal" else SmokeConfig
+    return model.model_validate_json(raw)
 
 
 def planned_groups(config, samples=100):

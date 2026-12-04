@@ -1,0 +1,48 @@
+{
+  "split_counts": {
+    "train": 2000,
+    "val": 200,
+    "test": 200
+  },
+  "overlap_counts": {
+    "train/val": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    },
+    "train/test": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    },
+    "val/test": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    }
+  },
+  "replay": {
+    "validated_feasible_trajectories": 1870,
+    "replayed_tool_calls": 8690,
+    "repaired_trajectories": 330,
+    "proven_infeasible_trajectories": 330,
+    "validated_test_oracle_plans": 170,
+    "proven_test_infeasible_tasks": 30
+  },
+  "real_tools_replayed": true,
+  "test_sft_present": false,
+  "test_model_inference_executed": false,
+  "training_started": false
+}

@@ -21,8 +21,8 @@ from source_code.common import ROOT, digest, file_sha
 from source_code.training.backup import create_backup, verify_backup
 from source_code.training.bundle import create_bundle, verify_transfer
 from source_code.training.checkpoints import atomic_json, latest_checkpoint, load_resume, recover_run_pointers, save_checkpoint, verify_checkpoint
-from source_code.training.config import BASE_SHA256, SmokeConfig, load_config, planned_groups
-from source_code.training.control import CostGuard, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock
+from source_code.training.config import BASE_SHA256, FormalConfig, SmokeConfig, load_config, planned_groups
+from source_code.training.control import CostGuard, UncappedCostTracker, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock
 from source_code.training.metrics import masked_validation_loss
 
 (ROOT / "tmp").mkdir(exist_ok=True)
@@ -42,6 +42,22 @@ def fixture_state(group=0, updates=0):
 
 
 class TrainingPolicyTests(unittest.TestCase):
+    def test_formal_stage_is_explicit_and_stays_official_full_sft(self):
+        config = load_config(ROOT / "source_code/configs/sft_formal_v1.json")
+        self.assertIsInstance(config, FormalConfig)
+        self.assertEqual((config.train_rows, config.validation_rows, planned_groups(config, config.train_rows)), (2000, 200, 1000))
+        for values in [{"method": "grpo"}, {"from_weight": "pretrain"}, {"epochs": 4}, {"max_seq_len": 1024}, {"dataset_manifest_sha256": "unknown"}]:
+            with self.assertRaises(ValidationError):
+                FormalConfig.model_validate({**config.serialized(), **values})
+
+    def test_user_waived_cap_keeps_unknown_billing_start_explicit(self):
+        tracker = UncappedCostTracker(1.88, observed_start_utc="2026-12-04T14:41:01Z")
+        self.assertIsNone(tracker.cap)
+        self.assertIsNone(tracker.billing_start_timestamp)
+        self.assertIn("actual rental start unknown", tracker.cost_basis)
+        self.assertAlmostEqual(tracker.estimate(tracker.start + 3600), 1.88)
+        self.assertTrue(tracker.permits(now=tracker.start + 1000000))
+
     def test_only_official_sft_and_smoke_configuration(self):
         config = load_config(ROOT / "source_code/configs/sft_smoke.json")
         self.assertEqual(planned_groups(config), 25)

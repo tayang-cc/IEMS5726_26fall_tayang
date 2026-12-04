@@ -72,6 +72,8 @@ class CostGuard:
             raise ValueError("Billing start must include UTC offset")
         self.start = start.timestamp()
         self.rate, self.cap, self.reserve = hourly_rate, cap, reserve_seconds
+        self.billing_start_timestamp = self.start
+        self.cost_basis = "GPU rental estimate from user-provided billing start; not the actual invoice"
 
     def estimate(self, now=None):
         now = datetime.now(timezone.utc).timestamp() if now is None else now
@@ -81,6 +83,31 @@ class CostGuard:
 
     def permits(self, additional_seconds=0, now=None):
         return self.estimate(now) + (self.reserve + additional_seconds) * self.rate / 3600 < self.cap
+
+
+class UncappedCostTracker:
+    """Explicit user waiver; never invent a cap or an unknown rental start."""
+    def __init__(self, hourly_rate, billing_start_utc=None, observed_start_utc=None):
+        if not math.isfinite(hourly_rate) or hourly_rate <= 0:
+            raise ValueError("Actual positive hourly rate required")
+        supplied = billing_start_utc or observed_start_utc
+        value = datetime.fromisoformat(supplied.replace("Z", "+00:00")) if supplied else datetime.now(timezone.utc)
+        if value.tzinfo is None:
+            raise ValueError("Cost observation start needs a timezone")
+        self.start, self.rate, self.cap, self.reserve = value.timestamp(), hourly_rate, None, 0
+        self.billing_start_timestamp = self.start if billing_start_utc else None
+        self.cost_basis = ("GPU rental estimate from user-provided billing start; no user cost cap" if billing_start_utc else
+                           "Partial GPU rental estimate from first observed connection/process time; actual rental start unknown; no user cost cap")
+
+    def estimate(self, now=None):
+        now = datetime.now(timezone.utc).timestamp() if now is None else now
+        if now < self.start - 5:
+            raise ValueError("Cost observation start is in the future")
+        return max(0, now - self.start) * self.rate / 3600
+
+    def permits(self, additional_seconds=0, now=None):
+        self.estimate(now)
+        return True
 
 
 @contextmanager

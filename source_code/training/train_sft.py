@@ -1,6 +1,6 @@
-"""AutoDL-only smoke SFT. Default mode is read-only preflight, never training.
+"""AutoDL-only pinned-stage SFT. Default mode is read-only preflight, never training.
 
-Execution additionally requires --execute and actual GPU rate/cap/billing time.
+Execution requires --execute and actual GPU rate, plus a cap or explicit waiver.
 There is no CPU/MPS, pretrain, RL, new-tokenizer, or random-start training path.
 """
 import argparse
@@ -20,7 +20,7 @@ import torch
 from source_code.common import ROOT, compact
 from source_code.training.checkpoints import append_event, atomic_json, latest_checkpoint, load_resume, recover_run_pointers, save_checkpoint
 from source_code.training.config import load_config, planned_groups
-from source_code.training.control import CostGuard, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock, setup_seed
+from source_code.training.control import CostGuard, UncappedCostTracker, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock, setup_seed
 from source_code.training.preflight import prepare
 from source_code.training.metrics import masked_validation_loss
 
@@ -71,7 +71,7 @@ def execute(config, run_dir, guard, resume=False):
         else:
             if context.exists() or (run_dir / "checkpoints").exists():
                 raise FileExistsError("Use a fresh run directory or explicit --resume")
-            atomic_json(context, {"identity": identity, "provider_declared": "AutoDL", "purpose": "100-row smoke SFT", "test_accessed": False})
+            atomic_json(context, {"identity": identity, "provider_declared": "AutoDL", "purpose": f"{config.train_rows}-row {config.stage} SFT", "test_accessed": False})
             atomic_json(run_dir / "train_config.json", config.serialized())
             atomic_json(run_dir / "model_config.json", json.loads((ROOT / config.model_config_path).read_text()))
             tokenizer.save_pretrained(run_dir / "tokenizer")
@@ -86,8 +86,10 @@ def execute(config, run_dir, guard, resume=False):
                 shutil.copyfile(ROOT / relative, target)
         session_id = str(time.time_ns())
         session = {"at_utc": datetime.now(timezone.utc).isoformat(), "session_id": session_id, "event": "resume" if resume else "start",
-                   "billing_start_timestamp": guard.start, "hourly_rate_yuan": guard.rate, "cost_cap_yuan": guard.cap,
-                   "reserve_seconds": guard.reserve, "cost_note": "GPU rental estimate only; stopping this process does not stop cloud billing"}
+                   "billing_start_timestamp": guard.billing_start_timestamp, "observed_cost_start_timestamp": guard.start,
+                   "hourly_rate_yuan": guard.rate, "cost_cap_yuan": guard.cap, "user_explicitly_waived_cost_cap": guard.cap is None,
+                   "reserve_seconds": guard.reserve, "cost_basis": guard.cost_basis,
+                   "cost_note": "GPU rental estimate only; stopping this process does not stop cloud billing"}
         append_event(run_dir / "events.jsonl", session)
         total_groups = planned_groups(config, len(data["train"]))
         duration_estimate = 30.0
@@ -160,13 +162,13 @@ def execute(config, run_dir, guard, resume=False):
                              "estimated_gpu_cost_yuan": guard.estimate()}
                     append_event(run_dir / "events.jsonl", event)
                     print(compact(event), flush=True)
-                    if next_step % config.save_every_updates == 0 or cursor == len(batches):
+                    if next_step % config.save_every_updates == 0 or cursor == len(batches) or config.stage == "formal" and next_step == 1:
                         val_loss = validation_loss(model, data["val"], config.validation_batch_size, precision)
                         save_current(val_loss)
             if progress["optimizer_updates"] == 0:
-                raise RuntimeError("No successful optimizer update; smoke training has not succeeded")
+                raise RuntimeError("No successful optimizer update; training has not succeeded")
             status = {"status": "training_finished_pending_Mac_backup_and_validation", "progress": progress,
-                      "estimated_gpu_cost_yuan": guard.estimate(), "test_accessed": False,
+                      "estimated_gpu_cost_yuan": guard.estimate(), "cost_basis": guard.cost_basis, "test_accessed": False,
                       "process_peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024}
             atomic_json(run_dir / "status.json", status)
             print(compact(status), flush=True)
@@ -193,8 +195,11 @@ def main():
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--hourly-rate-yuan", type=float)
     parser.add_argument("--cost-cap-yuan", type=float)
+    parser.add_argument("--no-cost-cap", action="store_true", help="Only when the user explicitly waives a cost cap")
+    parser.add_argument("--observed-start-utc", help="First actual connection time if rental start is unknown; estimate is partial")
     parser.add_argument("--billing-start-utc", help="Actual rental start with UTC offset from the console")
     args = parser.parse_args()
+    torch.set_num_threads(4)
     config = load_config(args.config)
     if not args.execute:
         if args.resume:
@@ -203,9 +208,16 @@ def main():
         atomic_json(args.output, report)
         print(compact({k: v for k, v in report.items() if k != "identity"}))
         return
-    if args.run_dir is None or any(v is None for v in [args.hourly_rate_yuan, args.cost_cap_yuan, args.billing_start_utc]):
-        parser.error("Execution needs --run-dir, actual hourly rate, authorized cap, and actual billing start")
-    guard = CostGuard(args.hourly_rate_yuan, args.cost_cap_yuan, args.billing_start_utc)
+    if args.run_dir is None or args.hourly_rate_yuan is None:
+        parser.error("Execution needs --run-dir and the actual hourly rate")
+    if args.no_cost_cap:
+        if args.cost_cap_yuan is not None:
+            parser.error("Choose either an explicit cap or the user-authorized --no-cost-cap")
+        guard = UncappedCostTracker(args.hourly_rate_yuan, args.billing_start_utc, args.observed_start_utc)
+    else:
+        if args.cost_cap_yuan is None or args.billing_start_utc is None:
+            parser.error("Bounded execution needs the authorized cap and actual billing start")
+        guard = CostGuard(args.hourly_rate_yuan, args.cost_cap_yuan, args.billing_start_utc)
     execute(config, args.run_dir, guard, args.resume)
 
 

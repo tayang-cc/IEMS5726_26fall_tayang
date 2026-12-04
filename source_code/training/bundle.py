@@ -17,32 +17,36 @@ from source_code.training.provenance import project_git
 PREFIX = "minimind-travel-p2"
 
 
-def bundle_paths():
+def bundle_paths(stage="smoke"):
     paths = [ROOT / "source_code/__init__.py", ROOT / "source_code/common.py", ROOT / "source_code/data_pipeline/__init__.py",
              ROOT / "source_code/data_pipeline/check_sft.py", ROOT / "source_code/tests/__init__.py", ROOT / "source_code/tests/test_training.py",
              ROOT / "requirements-linux.in", ROOT / "requirements-linux.lock", ROOT / "THIRD_PARTY_NOTICES.md",
              ROOT / "docs/AUTODL_SMOKE.md", ROOT / "docs/DATA_CARD.md", ROOT / "docs/SOURCE_AUDIT.md",
              ROOT / "results/p0/github_metadata/minimind_selected_files.json", ROOT / "results/p1/acceptance.json",
              ROOT / "models/official/minimind3/full_sft_768.pth"]
-    for directory in ["source_code/training", "source_code/environment", "source_code/inference"]:
+    for directory in ["source_code/training", "source_code/environment", "source_code/inference", "source_code/data_pipeline"]:
         paths.extend(sorted((ROOT / directory).glob("*.py")))
     paths.extend(sorted((ROOT / "source_code/configs").glob("*.json")))
+    if stage == "formal":
+        paths.append(ROOT / "docs/DIRECT_FORMAL_SFT.md")
+        paths.append(ROOT / "source_code/scripts/prepare_linux_wheels.py")
     for relative in ["__init__.py", "model/__init__.py", "model/model_minimind.py", "model/tokenizer.json", "model/tokenizer_config.json",
                      "dataset/__init__.py", "dataset/lm_dataset.py", "LICENSE", "UPSTREAM.md"]:
         # The upstream root is a Python namespace package and may have no __init__.py.
         path = ROOT / "source_code/vendor/minimind" / relative
         if relative != "__init__.py" or path.exists():
             paths.append(path)
-    data = ROOT / "data/splits/smoke-v1"
+    data = ROOT / ("data/splits/formal-v1" if stage == "formal" else "data/splits/smoke-v1")
     paths.append(data / "manifest.json")
     for folder in ["native_sft", "metadata", "tasks"]:
         paths.extend(data / folder / f"{split}.jsonl" for split in ["train", "val"])
     return sorted(set(paths))
 
 
-def create_bundle(output, evidence_path):
+def create_bundle(output, evidence_path, stage="smoke", include_base=True):
     output = Path(output)
-    paths = bundle_paths()
+    paths = bundle_paths(stage) if stage != "smoke" else bundle_paths()
+    prefix = "minimind-travel-formal-v1" if stage == "formal" else PREFIX
     if file_sha(ROOT / "models/official/minimind3/full_sft_768.pth") != BASE_SHA256:
         raise ValueError("Baseline integrity failed")
     files = {}
@@ -53,9 +57,10 @@ def create_bundle(output, evidence_path):
         if "/test.jsonl" in relative or "/oracles/" in relative or ".env" in path.name:
             raise ValueError("Test/oracle/credential files are forbidden in the training transfer package")
         files[relative] = {"bytes": path.stat().st_size, "sha256": file_sha(path)}
-    manifest = {"schema_version": 1, "purpose": "AutoDL smoke SFT transfer, not course submission", "project_git": project_git(),
+    manifest = {"schema_version": 1, "purpose": f"AutoDL {stage} SFT transfer, not course submission", "project_git": project_git(),
                 "official_base_sha256": BASE_SHA256, "files": files, "input_snapshot_sha256": digest(files),
-                "test_data_included": False, "training_started": False}
+                "test_data_included": False, "training_started": False,
+                "requires_existing_official_base": not include_base}
     manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
     output.parent.mkdir(parents=True, exist_ok=True)
     if output.exists():
@@ -65,11 +70,13 @@ def create_bundle(output, evidence_path):
         with temp.open("wb") as raw, gzip.GzipFile(fileobj=raw, filename="", mode="wb", mtime=0, compresslevel=4) as zipped:
             with tarfile.open(fileobj=zipped, mode="w|") as archive:
                 for relative, spec in files.items():
-                    item = tarfile.TarInfo(f"{PREFIX}/{relative}")
+                    if not include_base and relative == "models/official/minimind3/full_sft_768.pth":
+                        continue
+                    item = tarfile.TarInfo(f"{prefix}/{relative}")
                     item.size, item.mode, item.mtime = spec["bytes"], 0o644, 0
                     with (ROOT / relative).open("rb") as f:
                         archive.addfile(item, f)
-                item = tarfile.TarInfo(f"{PREFIX}/transfer_manifest.json")
+                item = tarfile.TarInfo(f"{prefix}/transfer_manifest.json")
                 item.size, item.mode, item.mtime = len(manifest_bytes), 0o644, 0
                 archive.addfile(item, io.BytesIO(manifest_bytes))
         temp.rename(output)
@@ -104,11 +111,13 @@ def main():
     build = sub.add_parser("build")
     build.add_argument("--output", type=Path, required=True)
     build.add_argument("--evidence", type=Path, required=True)
+    build.add_argument("--stage", choices=["smoke", "formal"], default="smoke")
+    build.add_argument("--without-base", action="store_true", help="Overlay only: existing baseline must match its full manifest SHA")
     verify = sub.add_parser("verify")
     verify.add_argument("--directory", type=Path, default=ROOT)
     args = parser.parse_args()
     if args.command == "build":
-        result = create_bundle(args.output, args.evidence)
+        result = create_bundle(args.output, args.evidence, args.stage, not args.without_base)
         print(compact({k: v for k, v in result.items() if k != "manifest"}))
     else:
         print(compact(verify_transfer(args.directory)))

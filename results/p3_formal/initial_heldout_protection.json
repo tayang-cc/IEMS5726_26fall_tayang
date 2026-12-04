@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "formal_train_vs_initial_smoke_heldout": {
+    "val": {
+      "anchor_overlap": 0,
+      "target_set_overlap": 0
+    },
+    "test": {
+      "anchor_overlap": 0,
+      "target_set_overlap": 0
+    }
+  },
+  "model_test_inference": false
+}
