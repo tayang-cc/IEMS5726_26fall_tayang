@@ -1,0 +1,14 @@
+
+> minimind-travel-local@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.53 kB │ gzip:  0.34 kB
+dist/assets/index-r9nfRxUp.css  15.27 kB │ gzip:  4.20 kB
+dist/assets/index-BaEo3OsS.js   89.85 kB │ gzip: 34.80 kB
+
+✓ built in 129ms

@@ -1,0 +1,204 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "infeasible",
+    "reason": "budget",
+    "suggestion": "请提高门票与景点间交通预算。"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "南海子公园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "art"
+        ],
+        "max_price": 0,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0217",
+            "name": "南池子美术馆",
+            "category": "art",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0281",
+          "BJ0049",
+          "BJ0050",
+          "BJ0082",
+          "BJ0217"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.779483,
+            "lon": 116.47561
+          },
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "price": 0,
+            "open": "00:00",
+            "close": "24:00",
+            "stay": 150,
+            "lat": 39.991061,
+            "lon": 116.501104
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 40.007638,
+            "lon": 116.342234
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 120,
+            "lat": 39.931462,
+            "lon": 116.415454
+          },
+          {
+            "id": "BJ0217",
+            "name": "南池子美术馆",
+            "price": 0,
+            "open": "10:00",
+            "close": "13:00",
+            "stay": 150,
+            "lat": 39.919969,
+            "lon": 116.409785
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0281",
+          "BJ0049",
+          "BJ0050",
+          "BJ0082"
+        ],
+        "start_time": "08:30",
+        "end_time": "18:00",
+        "budget": 0
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_VIOLATION",
+          "violations": [
+            {
+              "code": "OPEN_HOURS",
+              "detail": "BJ0082"
+            },
+            {
+              "code": "BUDGET_EXCEEDED",
+              "detail": ""
+            }
+          ],
+          "global_infeasibility": {
+            "reason": "budget",
+            "minimum_cents_lower_bound": 3603,
+            "budget_cents": 0,
+            "basis": "cheapest minimum-count tickets plus globally minimum inter-attraction fares"
+          }
+        }
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": null,
+    "global_proof": {
+      "reason": "budget",
+      "minimum_cents_lower_bound": 3603,
+      "budget_cents": 0,
+      "basis": "cheapest minimum-count tickets plus globally minimum inter-attraction fares"
+    }
+  },
+  "seconds": 0.012989124981686473,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": null,
+    "enumerated": 120,
+    "feasible_sequences": 0,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-eb44bb503f346256",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

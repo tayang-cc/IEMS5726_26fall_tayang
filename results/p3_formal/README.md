@@ -45,3 +45,8 @@ observed intervals only; 0.1146 yuan is not the total rental bill.
 See [model card](../../docs/MODEL_CARD_FORMAL_001.md),
 [experiment ledger](../../docs/EXPERIMENTS.md), and
 [progress](../../docs/PROGRESS.md).
+
+Subsequent stages have now run: [test-001](../p4_test/test-001/README.md) records
+the actual independent evaluation (SFT49/170 feasible,23/30 correct refusal), and
+[P5](../p5_app/README.md) records the real local Web demo. The original P3 JSON
+receipts retain their historical scope and have not been rewritten as test results.

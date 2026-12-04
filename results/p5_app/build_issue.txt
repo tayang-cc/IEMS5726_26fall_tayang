@@ -1,0 +1,1 @@
+First Vite 8.4.1 build: vue-tsc passed, then 3 UNRESOLVED_IMPORT errors for /api/figures/training_loss, task_success and task_latency. Vue asset transformation attempted to import these runtime API URLs. Corrected all three to explicit dynamic src bindings; dependency versions and figure data unchanged.

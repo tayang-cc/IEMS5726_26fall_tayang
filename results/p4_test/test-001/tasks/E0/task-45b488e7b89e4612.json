@@ -1,0 +1,200 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "infeasible",
+    "reason": "budget",
+    "suggestion": "请提高门票与景点间交通预算。"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "北京大观园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0034",
+            "name": "北京大观园",
+            "category": "culture",
+            "price": 4000
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "culture",
+          "art"
+        ],
+        "max_price": 0,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0007",
+            "name": "圆明园",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0011",
+            "name": "中国科学技术馆",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0034",
+          "BJ0001",
+          "BJ0003",
+          "BJ0007",
+          "BJ0011"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0034",
+            "name": "北京大观园",
+            "price": 4000,
+            "open": "07:30",
+            "close": "18:00",
+            "stay": 180,
+            "lat": 39.877081,
+            "lon": 116.362822
+          },
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "price": 0,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 39.924091,
+            "lon": 116.403414
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0007",
+            "name": "圆明园",
+            "price": 0,
+            "open": "07:00",
+            "close": "19:00",
+            "stay": 30,
+            "lat": 40.016191,
+            "lon": 116.309736
+          },
+          {
+            "id": "BJ0011",
+            "name": "中国科学技术馆",
+            "price": 0,
+            "open": "09:30",
+            "close": "17:00",
+            "stay": 120,
+            "lat": 40.012333,
+            "lon": 116.404938
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0034",
+          "BJ0001",
+          "BJ0003"
+        ],
+        "start_time": "09:00",
+        "end_time": "19:00",
+        "budget": 0
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_VIOLATION",
+          "violations": [
+            {
+              "code": "BUDGET_EXCEEDED",
+              "detail": ""
+            }
+          ],
+          "global_infeasibility": {
+            "reason": "budget",
+            "minimum_cents_lower_bound": 2402,
+            "budget_cents": 0,
+            "basis": "cheapest minimum-count tickets plus globally minimum inter-attraction fares"
+          }
+        }
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": null,
+    "global_proof": {
+      "reason": "budget",
+      "minimum_cents_lower_bound": 2402,
+      "budget_cents": 0,
+      "basis": "cheapest minimum-count tickets plus globally minimum inter-attraction fares"
+    }
+  },
+  "seconds": 0.012590416008606553,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": null,
+    "enumerated": 60,
+    "feasible_sequences": 0,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-45b488e7b89e4612",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

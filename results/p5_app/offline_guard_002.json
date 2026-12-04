@@ -1,0 +1,12 @@
+{
+  "started_at_utc": "2026-12-04T18:17:15.121166+00:00",
+  "guard": "external Python socket connections and DNS denied",
+  "scope": "this acceptance server process; not an OS-wide network audit",
+  "denied": [
+    {
+      "host": "offline-control.invalid",
+      "control_probe": true
+    }
+  ],
+  "control_probe_passed": true
+}

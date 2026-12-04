@@ -1,6 +1,6 @@
 # 实施计划与阶段验收
 
-更新：2026-12-05（Asia/Shanghai）。依据：完整PROJECT_SPEC.md和课程13页PDF；实际技术事实见SOURCE_AUDIT.md。P0、P1及P2本地准备已验收；用户明确取消独立GPU smoke后，P3正式SFT、备份回传和Mac验证技术验收PASS，最终账单待补。P4–P7仍需实际完成。下文保留原阶段安排，并标注实际调整。
+更新：2026-12-05（Asia/Shanghai）。依据：完整PROJECT_SPEC.md和课程13页PDF；实际技术事实见SOURCE_AUDIT.md。P0、P1及P2本地准备已验收；用户取消独立GPU smoke后P3正式SFT/回传/Mac验证技术PASS，P4完整评测与P5本地Demo也已验收。最终账单待补；P6/P7报告、模型链接、视频和提交尚待完成。下文保留原阶段安排，并标注实际调整。
 
 ## 1. 目标与边界
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## 3. 代码目录
 
-已有核心包括P1的data_pipeline、environment、training/dataset、tests和results/p1。P4/P5及application仍为预留，不能视为已运行Web应用。下图保留各模块阶段职责。
+已有数据/环境/训练/评测、原生模型适配及测试；application已实现并通过真实本地HTTP、模型与浏览器验收。下图保留各模块职责；P4/P5实际证据见results/p4_test/test-001与results/p5_app，未来课程交付不能因目录存在标完成。
 
 ```text
 light-travel/
@@ -128,7 +128,9 @@ P1测试必须覆盖：预算恰好边界/超1分、时间恰好边界/超1分�
 
 强制归档：`models/travel/<run_id>/epochXX_stepYYYY/`下weights、resume、模型config、tokenizer、source lock、train config、SHA256；`results/<run_id>/`下stdout/逐步loss、val、step时间、峰值显存、GPU起止时间/账单。断点不能只覆盖last。发布用推理权重与恢复状态分开，课程ZIP不含二者。
 
-## 8. P4：独立评估（计划12/10–12）
+## 8. P4：独立评估（已于12/5完成）
+
+真实200任务×4模式、800输出、2780事件重放已完成。E2可行49/170、拒绝23/30；E3仅提高拒绝至26/30。技术验收PASS不代表高成功率；原计划要求及实际限制详见EVALUATION.md。
 
 冻结环境、prompt、控制器、工具预算/最大5调用、总token预算、greedy/seed与模型后统一跑锁定test。E0专家、E1官方、E2自训、E3推理修复；E3明确标注模型原计划/系统修复后结果。E4/E5可取消，优先E0–E3。
 
@@ -136,7 +138,12 @@ P1测试必须覆盖：预算恰好边界/超1分、时间恰好边界/超1分�
 
 落盘metrics.json/per_task.jsonl/summary.csv与真实图表；每条关联run/task/split/权重哈希/工具事件。Test一次冻结比较，val负责模型选择；效果不提升也如实报告。若时间允许配对bootstrap，不能编造误差条。
 
-## 9. P5：本地Demo（计划12/7–13，与后续阶段衔接）
+## 9. P5：本地Demo（已于12/5完成本地验收）
+
+实际采用FastAPI/Vue/Vite/TypeScript、原生SVG离线示意地图和真实Matplotlib图表。
+Planner/Live Compare/Replay Arena/合并Analytics、1440px桌面/390px手机、现场成功
+与真实失败均已验证。原生SVG取代瓦片依赖，Matplotlib图表取代额外ECharts依赖；
+不扩展导航精度或任务范围。具体安装与证据见DEPLOYMENT.md；以下保留原设计要求。
 
 FastAPI+SQLite+同一模型适配器；Vue3/Vite/TypeScript，Leaflet地图、ECharts图表。英语UI、中文需求。模型缓存、请求串行/限并发，输入长度和推理步数限制；不加载在线LLM。优先GET health/models、POST plan/compare，再metrics/dataset stats；SSE只需事件流，非token流。
 
@@ -154,6 +161,6 @@ P7：source_code/放完整数据科学代码，application/放部署与模型链
 
 ## 11. 阶段状态与降级顺序
 
-P0、P1分别以results/p0、results/p1的acceptance.json为依据；P2本地准备另以results/p2_preparation/acceptance.json为依据，独立GPU smoke未执行。P3以results/p3_formal/acceptance.json为依据，技术PASS且完整账单待补；训练损失与部分时段费用已有真实记录。P4–P7仍需真实产物和测试，不能因目录存在标完成，也不能把P3 val token loss当规划成功率。
+P0、P1分别以results/p0、results/p1的acceptance.json为依据；P2本地准备另以results/p2_preparation/acceptance.json为依据，独立GPU smoke未执行。P3以results/p3_formal/acceptance.json为依据，技术PASS且完整账单待补；P4/P5分别以results/p4_test/test-001/acceptance.json与results/p5_app/acceptance.json为依据。P6/P7仍需真实成品和用户核对，不将提纲当成提交，也不把P3 token loss当规划成功率。
 
 按顺序处理困难：减少候选/压缩工具输出、固定单城一日、缩小复杂约束、改善错误修复数据；时间紧先取消可选消融/复杂前端。保住真实SFT权重、独立评估、Mac Demo和课程三类交付。改变基座、引入其他训练路线或扩大任务核心范围需先确认。

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-04",
+  "github": [
+    {
+      "repo": "jingyaogong/minimind",
+      "revision": "96de8920ad12d888fb5c1c8ab4a42065f4c2ed98",
+      "license": "Apache-2.0",
+      "use": "vendored core; only full SFT and local inference"
+    },
+    {
+      "repo": "LAMDA-NeSy/ChinaTravel",
+      "revision": "f445e0011f42594fcc29b8c752ece06ded9a8218",
+      "license": "MIT code; CC-BY-4.0 datasets",
+      "use": "data/constraint reference"
+    },
+    {
+      "repo": "WxxShirley/Agent-STAR",
+      "revision": "14aa665d5d0c7256e8de4168c8ab3889d2e6658e",
+      "license": "No root/DataSynthesis license found; RL subdirectory licenses not generalized",
+      "use": "method reference only; no code/weights reused"
+    }
+  ],
+  "huggingface": [
+    {
+      "repo": "LAMDA-NeSy/ChinaTravel-Sandbox",
+      "revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+      "license_metadata": "cc-by-4.0",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/LAMDA-NeSy__ChinaTravel-Sandbox.json",
+      "inventory_sha256": "11cbc87b55bf74e746c233c75d7a4e80cf75d1e863dcf591aef1378a226dc63b"
+    },
+    {
+      "repo": "LAMDA-NeSy/ChinaTravel",
+      "revision": "a7d893afb628af6ca181625b6c7cca2d60a6bccb",
+      "license_metadata": "cc-by-4.0",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/LAMDA-NeSy__ChinaTravel.json",
+      "inventory_sha256": "d5f23b9eef0a849d5a72ef955288f19552f511d2ab35c09796e934ffc93e0c75"
+    },
+    {
+      "repo": "jingyaogong/minimind-3-pytorch",
+      "revision": "edba70ec15e06bc4280fbb96ac3383d73a7eab91",
+      "license_metadata": "apache-2.0",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/jingyaogong__minimind-3-pytorch.json",
+      "inventory_sha256": "a344a0748dd9b45878ba4612e8c435382f370a120ebb07e7257bb3e213d2b5ce"
+    },
+    {
+      "repo": "jingyaogong/minimind-3",
+      "revision": "f92512d4cd6142fa9acc0d6022375049a8974bf6",
+      "license_metadata": "apache-2.0",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/jingyaogong__minimind-3.json",
+      "inventory_sha256": "1b2af00f9b29928212443e7196ef5988211f34ca495f82e19f6454d8de92dd40"
+    },
+    {
+      "repo": "jingyaogong/minimind_dataset",
+      "revision": "312afb4f76391145c6902f765bb51691c09a12f5",
+      "license_metadata": [
+        "apache-2.0",
+        "cc-by-nc-2.0"
+      ],
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/jingyaogong__minimind_dataset.json",
+      "inventory_sha256": "95b3fdb2bb6540fd4945a43304ab2f76915706f7646347c33c7df601fb77c6ff"
+    },
+    {
+      "repo": "xxwu/Agent-STAR-SFT-1.5B",
+      "revision": "b3d55c10e763231d13f591bfa2ad2cb99d19b981",
+      "license_metadata": "other",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/xxwu__Agent-STAR-SFT-1.5B.json",
+      "inventory_sha256": "d915d0dd4e8c966a696bfdc8894c47a3e9a5b9174f3988e8880161de2596bc4c"
+    },
+    {
+      "repo": "xxwu/Agent-STAR-SFT-3B",
+      "revision": "dfb0d943ad8c7a1d6a5e38064a75a6f4e8b4e503",
+      "license_metadata": "other",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/xxwu__Agent-STAR-SFT-3B.json",
+      "inventory_sha256": "a08f80c77550bb51a8346861a45f143199172d765151b6d336162d00d41f6a85"
+    },
+    {
+      "repo": "xxwu/Agent-STAR-SFT-7B",
+      "revision": "945532c2ca454caaf1f62d1c42916cbec0a2973a",
+      "license_metadata": "other",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/xxwu__Agent-STAR-SFT-7B.json",
+      "inventory_sha256": "906635662e0d67b4ab71e2824cda435be17f8204a0d0a8f3ae3ffbc5a53a7271"
+    },
+    {
+      "repo": "xxwu/Agent-STAR-TravelDatabase",
+      "revision": "985c8c7ba3e6beb986b3b0a55a2b064d18f2e68e",
+      "license_metadata": "mit",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/xxwu__Agent-STAR-TravelDatabase.json",
+      "inventory_sha256": "66a747e98815c108357335de6bde886e360e1bfb8f57c00696879c6fb2f7fc4a"
+    },
+    {
+      "repo": "xxwu/Agent-STAR-TravelDataset",
+      "revision": "d644daaffe2c6a1ec63d86c70fe4c639215f28ee",
+      "license_metadata": "mit",
+      "public": true,
+      "gated": false,
+      "inventory": "results/p0/hf_metadata/xxwu__Agent-STAR-TravelDataset.json",
+      "inventory_sha256": "95fe4419a877096516bbdaf35a93f4d3fc4164ba09c18e38443b7af86b434b7f"
+    }
+  ],
+  "selected_minimind_files": "results/p0/github_metadata/minimind_selected_files.json",
+  "download_manifest": "results/p0/download_manifest.json",
+  "model_config": "source_code/configs/minimind3.json",
+  "baseline_checkpoint": {
+    "repo": "jingyaogong/minimind-3-pytorch",
+    "revision": "edba70ec15e06bc4280fbb96ac3383d73a7eab91",
+    "file": "full_sft_768.pth",
+    "local_path": "models/official/minimind3/full_sft_768.pth",
+    "sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0"
+  },
+  "default_inference": {
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 4,
+    "open_thinking": false,
+    "do_sample": false,
+    "seed": 42
+  },
+  "training_policy": {
+    "method": "full_parameter_domain_sft",
+    "from_weight": "full_sft",
+    "pretrain_allowed": false,
+    "rl_allowed": false,
+    "tokenizer_training_allowed": false,
+    "paid_gpu_authorized": false
+  }
+}

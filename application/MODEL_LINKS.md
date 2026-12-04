@@ -15,7 +15,11 @@ and recovery versions have been saved, copied to persistent storage and returned
 to Mac. All 80 source backup files passed SHA256 checks; all four inference and
 four recovery models loaded strictly on CPU. Mac validation NLL on 200 val rows
 is 0.0191881893; three first-tool-call probes parsed successfully.
-No complete planning-task success rate has been measured.
+Subsequent locked 200-task evaluation measured feasible success49/170 and correct
+infeasible refusal23/30; official baseline scored0/170 and0/30 under the same
+strict protocol. E3 system finalization changed refusal to26/30 with no feasible
+gain. Actual evaluation: `results/p4_test/test-001/`; local Web acceptance and
+screenshots: `results/p5_app/`. These results do not establish general travel accuracy.
 
 Local run: `models/travel/formal-001/`.
 Selected inference weight: `checkpoints/group001000_epoch02_batch0000/weights.pth`.

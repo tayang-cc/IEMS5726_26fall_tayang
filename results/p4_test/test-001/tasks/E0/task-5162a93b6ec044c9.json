@@ -1,0 +1,281 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0160",
+      "BJ0001"
+    ],
+    "total_cost": 4010,
+    "finish": "09:34"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "北京颐和园石舫",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0160",
+            "name": "北京颐和园石舫",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "culture",
+          "nature",
+          "art"
+        ],
+        "max_price": 32400,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "category": "culture",
+            "price": 4000
+          },
+          {
+            "id": "BJ0006",
+            "name": "天坛",
+            "category": "culture",
+            "price": 3400
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0160",
+          "BJ0001",
+          "BJ0003",
+          "BJ0005",
+          "BJ0006"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0160",
+            "name": "北京颐和园石舫",
+            "price": 0,
+            "open": "06:30",
+            "close": "18:00",
+            "stay": 60,
+            "lat": 40.004311,
+            "lon": 116.276081
+          },
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "price": 0,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 39.924091,
+            "lon": 116.403414
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "price": 4000,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 60,
+            "lat": 39.943381,
+            "lon": 116.392599
+          },
+          {
+            "id": "BJ0006",
+            "name": "天坛",
+            "price": 3400,
+            "open": "06:00",
+            "close": "22:00",
+            "stay": 150,
+            "lat": 39.889918,
+            "lon": 116.419289
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0160",
+          "BJ0001"
+        ],
+        "start_time": "07:30",
+        "end_time": "21:00",
+        "budget": 32400
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0160",
+            "BJ0001"
+          ],
+          "visits": [
+            {
+              "id": "BJ0160",
+              "start": "07:30",
+              "end": "08:30",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0001",
+              "start": "09:04",
+              "end": "09:34",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0160",
+              "to": "BJ0001",
+              "minutes": 34,
+              "cost": 4010
+            }
+          ],
+          "cost": {
+            "tickets": 0,
+            "transport": 4010,
+            "total": 4010
+          },
+          "finish": "09:34",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "culture"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0160",
+        "BJ0001"
+      ],
+      "visits": [
+        {
+          "id": "BJ0160",
+          "start": "07:30",
+          "end": "08:30",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0001",
+          "start": "09:04",
+          "end": "09:34",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0160",
+          "to": "BJ0001",
+          "minutes": 34,
+          "cost": 4010
+        }
+      ],
+      "cost": {
+        "tickets": 0,
+        "transport": 4010,
+        "total": 4010
+      },
+      "finish": "09:34",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 0,
+        "transport": 4010,
+        "total": 4010
+      },
+      "preferences_covered": [
+        "culture"
+      ],
+      "preferences_requested": [
+        "culture",
+        "nature",
+        "art"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0008692499250173569,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0160",
+      "BJ0001"
+    ],
+    "enumerated": 20,
+    "feasible_sequences": 8,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-5162a93b6ec044c9",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

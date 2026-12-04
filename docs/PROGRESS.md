@@ -1,6 +1,6 @@
 # 项目进度
 
-最后更新：2026-12-05（Asia/Shanghai）。**P0、P1验收通过；P2独立GPU smoke按用户要求跳过；P3正式SFT、全量回传与Mac验证技术验收通过。** 最终云账单待补；P4完整任务评估和P5应用尚未完成。用户已关闭实例，后续使用本地模型。第1–7节保留各阶段当时的检查记录，最新结果见第8节；仅记录已发生的运行。
+最后更新：2026-12-05（Asia/Shanghai）。**P0、P1、P3技术验收、P4完整独立评测和P5本地Demo验收通过；P2独立GPU smoke按用户要求跳过。** SFT可行成功49/170，仍有明显规划局限；P6/P7最终报告/视频/模型下载链接与提交未完成，完整云账单待补。用户已关闭实例，后续仅使用Mac本地模型。第1–7节保留各阶段历史状态，最新结果见第8–10节。
 
 ## 当前约束
 
@@ -130,6 +130,28 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 - 用户最终AutoDL账单；训练进程耗时不能替代整段租用费用。
 - 最终权重/衍生数据发布位置及用户授权；当前未发布。
 
+## 9. P4独立完整任务评测：完成，技术验收PASS
+
+- 冻结代码commit `a7a4311f777fc8ac6cd3f0b286ff4d6160c30e7c`，冻结时clean；身份SHA256 `ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd`。75个源码/config/锁文件副本、数据与模型身份均保存。先开发val6，再冻结全部test200，不用test调参；未追加训练。
+- Mac CPU FP32、greedy、4 threads、相同system/schema/controller，最多5工具/6生成/1536新tokens，200条中170可行/30有证明无解。全部模式各200条，共800真实记录；test oracle仅在生成完成后计分。
+- E0离线专家170/170可行、30/30拒绝；不是模型成绩。E1官方0/170、0/30；仅代表本轮严格协议。E2自训49/170（28.8%）、23/30（76.7%），全部正确72/200（36.0%）。E3复用E2、仅整理已观察到工具证明，49/170、26/30，全部75/200；3次系统整理均改善拒绝，无可行规划增益。
+- E1工具JSON有效292/311，typed参数81/311；E2分别1010/1020和940/1020。E1平均/P95任务时延3.2296/7.1905秒，E2为7.8411/9.3680秒，均不含加载/预热；E2多步调用更长，不据此声称模型每token更慢。
+- 自训可行任务按2/3/4点分别22/68、15/56、12/46。112/200任务曾发生VISIT_COUNT、28 TIME_EXCEEDED、23 OPEN_HOURS、23 BUDGET_EXCEEDED、3 MISSING_REQUIRED，非互斥发生率；保存真实失败样本。低val NLL不能替代规划成功率。
+- 全部2780工具事件按原始生成参数重放一致，800终答重新独立评估；400个模型初始prompt无隐藏具体ID/参考答案。SQLite实际文件SHA256自P1未变，官方/SFT权重哈希未变，E3无新增推理或工具。技术PASS是记录完整性，不是准确率门槛。
+
+证据：`results/p4_test/test-001/acceptance.json`、`metrics.json`、`per_task.jsonl`、`failure_analysis.json`、`checksums.json`及真实PNG/SVG/PDF图表。协议和复现命令见EVALUATION.md。
+
+## 10. P5本地Web Demo：完成，HTTP与浏览器验收PASS
+
+- 已实现FastAPI + Vue/Vite/TypeScript：Planner、同输入Live Compare/明确标注的Replay Arena、Dataset/Training Analytics。共用冻结模型、三工具、SQLite和validator；Live不调用solver或读取test oracle。原始用户字段经确认后生成中文请求，模型实际决定ID/顺序。
+- 原47包推理环境未改；独立`.venv-app`55包，全部47包版本相同；独立`.venv-analysis`11包。Node23.11.0、Vue3.5.47、Vite8.4.1、TypeScript5.9.3，完整哈希/安装锁保存。5个请求解析测试通过，vue-tsc及生产构建通过。
+- HTTP实际核验health、100 POI/真实split统计、解析歧义、200条Replay/图表、非法输入422、同时推理409和真正官方/SFT顺序推理。首次FastAPI原生遥测接口不兼容导致500，查实际源码后显式关闭未使用的原生遥测，业务metrics保留；失败记录不覆盖。
+- 两景点现场案例因VISIT_COUNT失败并保留；三景点文化、300元、09:00–18:00现场案例真实成功：故宫博物院→中国国家博物馆→颐和园，门票30元+估算交通57.64元，总87.64元，13:44结束，独立验证通过。此例成为Demo初始输入，不代表平均准确率；早先沟通中第三站误写为天坛，实际数据和页面已明确为颐和园。
+- 浏览器连接器两次超时后，用隔离临时profile的本机Chrome158实际点击、推理、回放、分析并保存截图。1440px桌面与390px手机通过，无横向溢出、页面JS异常、HTTP错误或意外外部页面请求；地图标签经实际截图检查改为错开放置。未使用静态假工具轨迹。
+- 在Python外部连接被阻断的验收服务中，完整HTTP/现场模型及浏览器流程仍通过；唯一被拒连接是刻意控制探针，不是模型请求。此证明范围为应用Python进程及观察到的页面请求，不声称OS全局断网审计。
+
+证据：`results/p5_app/acceptance.json`、`http-003/acceptance.json`、`browser-002/acceptance.json`及四张实际截图。原模型4个推理/恢复版本继续完整保留；未重开AutoDL、追加训练或发布。服务绑定localhost8000，运行/重启说明见DEPLOYMENT.md；P6/P7提纲为report_outline.md与DEMO_SCRIPT.md，尚不是成品报告/视频。
+
 ## 阶段总览
 
 | 阶段 | 状态 | 证据/剩余门槛 |
@@ -138,6 +160,6 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 | P1 | 完成，通过 | 100 POI、三工具、独立验证、100 train/20 val/20 test，39测试及完整验收证据 |
 | P2 | 本地准备通过；独立GPU smoke按用户要求跳过 | 保留原准备验收；不标为已完成GPU训练 |
 | P3 | 技术验收PASS；最终账单待补 | 1000实际更新、4个完整版本、80文件哈希、全部推理/恢复加载、200条Mac val；acceptance.json |
-| P4 | 未开始 | 锁定test、E0–E3对照、真实指标/失败分析 |
-| P5 | 未开始 | 本地Planner/Arena/分析，实际工具事件与离线Demo |
-| P6–P7 | 未开始 | 模型链接、报告/视频/ZIP、VeriGuide和课程提交核对 |
+| P4 | 完成，技术验收PASS | 200任务×4模式、800记录、2780事件重放、真实指标/失败分析/图表；质量局限明确 |
+| P5 | 完成，本地验收PASS | Planner/Arena/Analytics、实际Live与Replay、HTTP、桌面/手机截图、离线连接阻断检查 |
+| P6–P7 | 提纲已写，交付未完成 | 仍需授权模型链接、正式报告/视频/ZIP、真实VeriGuide和课程提交核对 |

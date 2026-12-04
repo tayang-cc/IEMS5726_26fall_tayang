@@ -18,7 +18,7 @@
 
 ## 尚未执行
 
-独立P2 GPU smoke后来按用户明确指示跳过；E0–E3 test完整任务评估尚未执行，不能报告规划成功率。P3正式SFT、备份回传和Mac验证的实际记录见下文；早期阶段保留当时状态。
+独立P2 GPU smoke按用户明确指示跳过，CUDA连续/断点更新等价、可选E4/E5、额外训练和最终账单核对尚未执行。P3正式SFT、P4独立test和P5应用的实际记录见下文；早期阶段保留当时状态。
 
 ## 已执行：P1数据/环境验收（2026-12-04）
 
@@ -92,6 +92,48 @@ Mac CPU FP32，200条相同val masked-token NLL=0.019188189340436947，114.7505�
 全部80源备份文件SHA256通过；4个推理和4个恢复模型均strict-load。3个更新版本的optimizer状态覆盖全部90个唯一参数张量，step为1/500/1000且moments有限；89个推理state-dict键与官方数值不同，官方base哈希不变。CUDA连续/断点更新等价尚未实测。`acceptance.json`技术PASS仅覆盖正式训练、权重保全及Mac验证，真实完整任务效果留给P4。
 
 原始证据索引：`results/p3_formal/README.md`；训练曲线数据`events.jsonl`、`training_steps.csv`；模型说明`docs/MODEL_CARD_FORMAL_001.md`。模型和恢复文件忽略Git，不放课程ZIP。
+
+## 已执行：test-001独立完整任务比较（2026-12-05）
+
+先运行6条开发val（E2为3/6），随后冻结commit `a7a4311f777fc8ac6cd3f0b286ff4d6160c30e7c`、
+身份`ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd`。
+真实命令为`make p4-freeze`、`source_code.evaluation.runner run`、`make p4-summary`和
+`make p4-plots`，stdout/stderr、75源码副本、全部800条真实记录均保存。
+测试后未修改模型、system/controller或限制再重跑；无新增训练或云GPU使用。
+
+170可行/30无解任务：E0专家170/170、30/30；E1官方0/170、0/30；E2自训49/170、
+23/30（全任务72/200）；E3系统终答整理49/170、26/30（75/200）。E3无额外生成/工具/
+solver，只改善3次拒绝的终止结果。具体分母、JSON/参数指标、时延和分层见EVALUATION。
+E2平均/中位/P95为7.8411/8.4150/9.3680秒；加载和预热不计。
+
+Posthoc独立重放2780工具事件、核验800终答、400初始prompt无具体隐藏ID/参考答案；
+75份源码、实际SQLite文件及两权重哈希均匹配。`verify_artifacts.py`和acceptance.json
+保存验证方法与PASS。失败分析显示112/200曾有景点数量违规，不能把val低loss当成
+端到端成功。原始曲线和PNG/SVG/PDF图形均从实际记录生成，不编造误差条。
+
+## 已执行：P5本地应用与离线验收（2026-12-05）
+
+FastAPI/Vue/Vite/TypeScript应用真实构建并运行于localhost8000；Planner、同输入
+Live Compare、明确Replay Arena及合并Analytics均已实现。原47包推理版本不动，
+独立app55包、plot11包；实际版本与许可证在results/p5_app/environment.json。
+
+真实安装/构建问题保留：Vite将静态API图表地址当作import，改为动态src；FastAPI
+原生telemetry与当前logger接口不匹配导致health500，按实际源码关闭未使用原生
+instrumentation，业务实验metrics不变。http-001失败、http-002业务流程通过但未观察到
+成功例、http-003完整PASS均留档，没有覆盖此前失败或调训练权重。
+
+两景点普通请求和一个canonical化开发val请求均发生VISIT_COUNT/必访失败；随后验证
+300元、09:00–18:00、3点文化请求真实成功，故宫博物院→中国国家博物馆→颐和园，
+门票3000分、估算交通5764分、总8764分，13:44结束；独立validator再次通过。
+初始Demo因此选3点，不用该例替代独立test成绩。早期沟通将第三站误称天坛已纠正，
+原始ID/名称及全部运行以保存记录为准。
+
+HTTP实际检查200 Replay、业务图表/统计、歧义提示、422非法输入、409并发保护及
+真正顺序官方/SFT生成；模型hash固定。Python外部socket/DNS阻断时所有功能仍通过，
+唯一被拒请求是控制探针。浏览器连接器两次超时后用隔离profile的Chrome158和其
+实际调试协议进行点击、现场生成、回放和分析，1440px桌面、390px手机PASS；
+无JS异常、HTTP错误或意外外部页面请求。实际截图检查后改进近邻标签，browser-001
+和最终browser-002均保留。证据索引见results/p5_app/README.md。
 
 ## 后续每次SFT记录必须包含
 

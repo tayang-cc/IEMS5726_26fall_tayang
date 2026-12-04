@@ -1,0 +1,58 @@
+{
+  "scope": "posthoc descriptive analysis; no model/controller changes after locked test",
+  "E2_constraint_violation_task_incidence": {
+    "VISIT_COUNT": 98,
+    "TIME_EXCEEDED": 14,
+    "OPEN_HOURS": 13,
+    "BUDGET_EXCEEDED": 9,
+    "MISSING_REQUIRED": 3
+  },
+  "incidence_denominator_all_tasks": 200,
+  "not_mutually_exclusive": true,
+  "examples": {
+    "INVALID_FINAL_JSON": {
+      "task_id": "task-00d7a8e7fe9b9029",
+      "utterance": "有位旅客需要当天游览北京。日程不能早于09:45也不能晚于20:00；兴趣类别是历史文化、艺术展馆；最终应有2个游览地点；支出边界263.00元，范围为门票和景点间交通；不要安排什刹海。",
+      "termination": "CALL_LIMIT",
+      "error": "INVALID_FINAL_JSON",
+      "constraint_violation_codes": [
+        "VISIT_COUNT"
+      ],
+      "raw_record": "tasks/E2/task-00d7a8e7fe9b9029.json"
+    },
+    "FINAL_NOT_SUPPORTED_BY_VALID_TOOL_PLAN": {
+      "task_id": "task-21719db7484d28e1",
+      "utterance": "有位旅客需要当天游览北京。必须包含老北京胡同游；日程不能早于09:00也不能晚于17:00；门票与景点间交通费用必须控制在335.00元以内；兴趣类别是自然公园、艺术展馆；最终应有2个游览地点。",
+      "termination": "FINAL",
+      "error": "FINAL_NOT_SUPPORTED_BY_VALID_TOOL_PLAN",
+      "constraint_violation_codes": [
+        "VISIT_COUNT"
+      ],
+      "raw_record": "tasks/E2/task-21719db7484d28e1.json"
+    },
+    "UNSUPPORTED_INFEASIBILITY": {
+      "task_id": "task-32ed9ba18ff10322",
+      "utterance": "有位旅客需要当天游览北京。必须包含日坛公园；旅行侧重于艺术展馆；日程不能早于08:15也不能晚于16:00；游览地点合计3处；门票与景点间交通费用必须控制在520.00元以内；不要安排teamLab无相艺术空间。",
+      "termination": "FINAL",
+      "error": "UNSUPPORTED_INFEASIBILITY",
+      "constraint_violation_codes": [
+        "VISIT_COUNT"
+      ],
+      "raw_record": "tasks/E2/task-32ed9ba18ff10322.json"
+    }
+  },
+  "feasible_by_stop_count": {
+    "2": {
+      "success": 22,
+      "tasks": 68
+    },
+    "3": {
+      "success": 15,
+      "tasks": 56
+    },
+    "4": {
+      "success": 12,
+      "tasks": 46
+    }
+  }
+}

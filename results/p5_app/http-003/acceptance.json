@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-12-04T18:21:54.389494+00:00",
+  "status": "PASS",
+  "checks": [
+    "localhost health: CPU FP32, no training",
+    "built SPA and local JavaScript assets served",
+    "actual snapshot, 100 POIs, split counts and 68 unverified zero prices",
+    "explicit-field parsing and ambiguity reporting over HTTP",
+    "all 200 real replays, three actual figures and strict artifact selection",
+    "invalid/unsupported constraints rejected before model execution",
+    "real sequential official/SFT comparison and concurrent inference rejection"
+  ],
+  "actual_live_success_cases": [
+    "sft"
+  ],
+  "evaluation_identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd",
+  "frontend_package_lock_sha256": "3df52f8b87da86bbf0ec3bd3e42b332ae8adbdc21d3652298427ceddc8364b89",
+  "app_requirements_lock_sha256": "89f8841d0f272a6aed2ab308903d94845185f5b9f8ef62cbf52f3f4e006e89f2",
+  "training_started": false,
+  "remote_gpu_used": false,
+  "limits": [
+    "Browser interaction and screenshot acceptance recorded separately",
+    "Static data and schematic map; not real navigation"
+  ]
+}

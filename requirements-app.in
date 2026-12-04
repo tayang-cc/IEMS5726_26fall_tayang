@@ -1,0 +1,5 @@
+# Keep all existing inference package versions; separate app environment.
+-c requirements-mac.lock
+-r requirements-mac.in
+fastapi>=0.115,<1
+uvicorn>=0.34,<1

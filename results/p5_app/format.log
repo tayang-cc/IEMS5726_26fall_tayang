@@ -1,0 +1,14 @@
+
+> minimind-travel-local@0.1.0 format
+> prettier --write src vite.config.ts package.json tsconfig.json index.html
+
+src/App.vue 142ms
+src/main.ts 1ms (unchanged)
+src/ResultCard.vue 23ms
+src/RouteMap.vue 16ms (unchanged)
+src/style.css 58ms
+src/types.ts 5ms (unchanged)
+vite.config.ts 1ms (unchanged)
+package.json 1ms (unchanged)
+tsconfig.json 1ms (unchanged)
+index.html 1ms (unchanged)

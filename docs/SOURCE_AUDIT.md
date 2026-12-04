@@ -207,3 +207,23 @@ raw有subway JSON、POI和城际train/airplane文件。现有Transportation.goto
 - RTX4090原生BF16、batch4×3072正式前向/反向共1000有效更新，CUDA分配峰值7,044,913,664 bytes、进程219.4805秒；未发生NaN/OOM/overflow。200条GPU val token NLL从0.694742至0.019217；这些是teacher-forced损失，不是完整规划准确率。
 - 4个推理/恢复版本均已返回Mac；80源文件SHA256、4个推理及4个FP32恢复strict-load、全部90参数optimizer状态通过，89个推理tensor键数值改变。相同200条val在Mac CPU FP32实测NLL=0.0191881893，3首调用可解析。CUDA连续/断点更新等价未实测，test完整任务评估未执行，模型/数据未发布。
 - 用户已报告关闭实例；完整权重在`models/travel/formal-001/`，不需要开云卡完成下一阶段本地评估。技术验收PASS与费用估算见`results/p3_formal/acceptance.json`、`training_metrics.json`；完整账单未知，不能以训练进程时段约0.1146元作为总费用。
+
+## 11. 本地完整评测与应用后续核验（2026-12-05）
+
+- 第10节的“test尚未执行”是P3完成时的历史状态。现已在固定Mac CPU/FP32方案上
+  完成200任务×4模式，保留800输出，2780工具事件重放一致；实际SQLite SHA256仍
+  `cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a`，源权重不变。
+  SFT可行49/170、拒绝23/30；系统整理只提高拒绝至26/30，未改变模型或训练路线。
+- FastAPI0.165.1/Starlette1.10.0/Uvicorn0.55.0独立55包，完整原47包版本相同；
+  Vue3.5.47、Vite8.4.1、TypeScript5.9.3与vue-tsc3.3.14实际构建通过，版本来源为
+  npm元数据和真实安装锁。源码API实查发现原生telemetry logger签名不兼容；关闭
+  本项目不使用的原生telemetry后真实health/模型流程通过，不改项目业务指标。
+- Vite实际处理静态绝对API图表src为import，改动态绑定后通过。独立11包Matplotlib
+  环境输出真实PNG/SVG/PDF；应用使用原生离线SVG地图和实际结果图，代替计划中的
+  Leaflet瓦片/ECharts依赖，降低离线部署复杂度。数据/任务/精度声明未扩大。
+- 实际HTTP/现场模型及桌面/手机检查通过；控制Python外部连接被拒情况下仍能运行，
+  页面请求仅localhost/内联资源。连接器超时后使用本机隔离Chrome158，不触碰个人
+  浏览器会话。第三方版本/许可证与前端runtime版权副本已保存；模型/数据未发布。
+- 以实际数据为准：现场三点成功例是故宫博物院、国博、**颐和园**，不是先前沟通中
+  误写的天坛。所有原始ID/工具结果均保留，费用87.64元为快照门票+估算交通，
+  不是实时旅行报价。源码权重/配置/核心目标不因这个名称纠正而改变。

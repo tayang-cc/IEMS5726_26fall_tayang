@@ -54,6 +54,12 @@ Ignored local audit snapshots are not part of the distributable source package.
 
 ## Python dependencies
 
-Exact versions are in `requirements-mac.lock`. Their packages retain their own
-licenses. The final report will list libraries actually used in the final system;
-planned frontend/backend dependencies are not yet represented as installed work.
+Exact versions are in `requirements-mac.lock`, `requirements-linux.lock`,
+`requirements-app.lock` and `requirements-analysis.lock`; frontend versions and
+integrity values are in `application/frontend/package-lock.json`. Packages retain
+their own licenses. The application actually uses FastAPI/Starlette/Uvicorn and
+Vue; actual figures use Matplotlib. Map rendering is original inline SVG; Leaflet
+and ECharts are not used. Frontend runtime license copies are retained at
+`application/frontend/THIRD_PARTY_LICENSES.txt`. Installed version/license metadata
+is recorded in `results/p5_app/environment.json`. No dependencies are claimed as
+project-authored code; all model/data attribution above remains applicable.

@@ -1,0 +1,273 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0049",
+      "BJ0091",
+      "BJ0050"
+    ],
+    "total_cost": 10775,
+    "finish": "14:25"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "art"
+        ],
+        "max_price": 35900,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "category": "art",
+            "price": 3990
+          },
+          {
+            "id": "BJ0095",
+            "name": "teamLab无相艺术空间",
+            "category": "art",
+            "price": 19300
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0049",
+          "BJ0050",
+          "BJ0091",
+          "BJ0095"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "price": 0,
+            "open": "00:00",
+            "close": "24:00",
+            "stay": 150,
+            "lat": 39.991061,
+            "lon": 116.501104
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 40.007638,
+            "lon": 116.342234
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "price": 3990,
+            "open": "10:00",
+            "close": "20:00",
+            "stay": 180,
+            "lat": 39.922161,
+            "lon": 116.418481
+          },
+          {
+            "id": "BJ0095",
+            "name": "teamLab无相艺术空间",
+            "price": 19300,
+            "open": "10:30",
+            "close": "19:00",
+            "stay": 60,
+            "lat": 39.930772,
+            "lon": 116.524819
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0049",
+          "BJ0091",
+          "BJ0050"
+        ],
+        "start_time": "07:30",
+        "end_time": "21:00",
+        "budget": 35900
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0049",
+            "BJ0091",
+            "BJ0050"
+          ],
+          "visits": [
+            {
+              "id": "BJ0049",
+              "start": "07:30",
+              "end": "10:00",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0091",
+              "start": "10:26",
+              "end": "13:26",
+              "ticket": 3990
+            },
+            {
+              "id": "BJ0050",
+              "start": "13:55",
+              "end": "14:25",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0049",
+              "to": "BJ0091",
+              "minutes": 26,
+              "cost": 3282
+            },
+            {
+              "from": "BJ0091",
+              "to": "BJ0050",
+              "minutes": 29,
+              "cost": 3503
+            }
+          ],
+          "cost": {
+            "tickets": 3990,
+            "transport": 6785,
+            "total": 10775
+          },
+          "finish": "14:25",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "art"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0049",
+        "BJ0091",
+        "BJ0050"
+      ],
+      "visits": [
+        {
+          "id": "BJ0049",
+          "start": "07:30",
+          "end": "10:00",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0091",
+          "start": "10:26",
+          "end": "13:26",
+          "ticket": 3990
+        },
+        {
+          "id": "BJ0050",
+          "start": "13:55",
+          "end": "14:25",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0049",
+          "to": "BJ0091",
+          "minutes": 26,
+          "cost": 3282
+        },
+        {
+          "from": "BJ0091",
+          "to": "BJ0050",
+          "minutes": 29,
+          "cost": 3503
+        }
+      ],
+      "cost": {
+        "tickets": 3990,
+        "transport": 6785,
+        "total": 10775
+      },
+      "finish": "14:25",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 3990,
+        "transport": 6785,
+        "total": 10775
+      },
+      "preferences_covered": [
+        "art"
+      ],
+      "preferences_requested": [
+        "art"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0008813750464469194,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0049",
+      "BJ0091",
+      "BJ0050"
+    ],
+    "enumerated": 24,
+    "feasible_sequences": 24,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-222666c0c1f1dec8",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

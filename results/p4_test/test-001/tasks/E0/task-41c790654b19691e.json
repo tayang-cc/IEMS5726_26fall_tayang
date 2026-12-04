@@ -1,0 +1,216 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "infeasible",
+    "reason": "time",
+    "suggestion": "请延长可用游玩时段。"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "天安门广场",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0013",
+            "name": "天安门广场",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "culture"
+        ],
+        "max_price": 36200,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "category": "culture",
+            "price": 3000
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "category": "culture",
+            "price": 4000
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0013",
+          "BJ0001",
+          "BJ0003",
+          "BJ0004",
+          "BJ0005"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0013",
+            "name": "天安门广场",
+            "price": 0,
+            "open": "00:00",
+            "close": "22:00",
+            "stay": 30,
+            "lat": 39.910095,
+            "lon": 116.404091
+          },
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "price": 0,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 39.924091,
+            "lon": 116.403414
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "price": 3000,
+            "open": "06:00",
+            "close": "20:00",
+            "stay": 30,
+            "lat": 40.008817,
+            "lon": 116.280234
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "price": 4000,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 60,
+            "lat": 39.943381,
+            "lon": 116.392599
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0013",
+          "BJ0001",
+          "BJ0003",
+          "BJ0004"
+        ],
+        "start_time": "14:00",
+        "end_time": "14:01",
+        "budget": 36200
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_VIOLATION",
+          "violations": [
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0013"
+            },
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0001"
+            },
+            {
+              "code": "OPEN_HOURS",
+              "detail": "BJ0003"
+            },
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0003"
+            },
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0004"
+            }
+          ],
+          "global_infeasibility": {
+            "reason": "time",
+            "minimum_minutes_lower_bound": 138,
+            "available_minutes": 1,
+            "basis": "shortest minimum-count stays plus globally minimum leg durations; waiting omitted"
+          }
+        }
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": null,
+    "global_proof": {
+      "reason": "time",
+      "minimum_minutes_lower_bound": 138,
+      "available_minutes": 1,
+      "basis": "shortest minimum-count stays plus globally minimum leg durations; waiting omitted"
+    }
+  },
+  "seconds": 0.013252542004920542,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": null,
+    "enumerated": 120,
+    "feasible_sequences": 0,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-41c790654b19691e",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

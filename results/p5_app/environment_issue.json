@@ -1,0 +1,8 @@
+{
+  "stage": "P5 first localhost health request",
+  "observed": "FastAPI0.165.1 native telemetry passed positional get_logger arguments incompatible with installed opentelemetry-api1.46.0; GET /api/health returned500",
+  "resolution": "Read installed FastAPI telemetry configuration and explicitly disabled unneeded native tracing/metrics/logs/operation_spans/auto_configure. Project actual experiment metrics endpoint remains enabled. No dependency/core-model/data versions changed.",
+  "first_failed_verifier": "http_verification.log",
+  "first_guard_report": "offline_guard.json",
+  "second_attempt": "http-002"
+}

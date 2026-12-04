@@ -1,0 +1,41 @@
+{
+  "scope": "Actual application source and fixed dependencies; shared model/controller source remains pinned by test-001",
+  "files": {
+    "application/MODEL_LINKS.md": "8bffc30b6fff3cf00dfd2bd0fc85ba0924ee55a2177841828dd97d6015b057d0",
+    "application/README.md": "f47780e8726195ca643785a5091f26a2e391e012101faa8fbba490b1cf032128",
+    "application/__init__.py": "16a83beb789641880bfb253825885efa9835cfea42805ce073abb45e40ab9a04",
+    "application/backend/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "application/backend/__init__.py": "6a5e8be74252d8cebc72a98e7f6fe7bea7c668450bad63fc9378c67134320172",
+    "application/backend/app.py": "1feebe7d2385912cb3317b33e1bdb815cc575263ff251cca6b6190476e396dbd",
+    "application/backend/offline_server.py": "001be47908119744fa8e271d43e59297d114ee4ab9b6de159b7d6f5b3579d32d",
+    "application/backend/requests.py": "b8870eface03f1198f0efe2d3a2dc15a1cd5980d7a9dadc1ae843a42c5f4ef01",
+    "application/backend/test_requests.py": "fbd8e5adc744d033e210636f944601d9abceab890f5dff75a65c0c09989d4441",
+    "application/backend/verify_local.py": "290e7f94587c54c25282dc205f906bd0a2a80d20c61d3b488c7dcbd396368429",
+    "application/frontend/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "application/frontend/THIRD_PARTY_LICENSES.txt": "cff55576b4293b866221201db6383d4b2e0bfca275f7ccb4502bf1ae56e61ff4",
+    "application/frontend/e2e.mjs": "62bca404a533d708ffb2a3541fe20f69c2ff1f919cec7fc2a7cb80ced56c8e86",
+    "application/frontend/index.html": "116b9dfeb7f18921f324c949ddc1392ecfdf89825d6b0a1c3d6f557fcb8cc64b",
+    "application/frontend/package-lock.json": "3df52f8b87da86bbf0ec3bd3e42b332ae8adbdc21d3652298427ceddc8364b89",
+    "application/frontend/package.json": "2a5e61ecc1c66297ccc5c0c3b18793b1faed954e5949674176cde9ea5035f70f",
+    "application/frontend/public/favicon.svg": "e652ea332f42a2d22153ba8b21dff13e95e2dfd25e06dcbbc0b61da11bcf2564",
+    "application/frontend/src/App.vue": "f4fe11decd92f2f33dc738174a8735d3322679f49470ff80d8337d8b9c8460b9",
+    "application/frontend/src/ResultCard.vue": "b039b687d8526265e240b6939b088bb1cce77398802c5b0bb7019e21fece4d89",
+    "application/frontend/src/RouteMap.vue": "1830fc99683dacc3b2eaacc63bd54c22efafe1730bab38e398b148cac287ac02",
+    "application/frontend/src/main.ts": "a9a77d229d3df173585188d0cfcdeb479cf61b5a0028b67353b4f5998c9e3ad9",
+    "application/frontend/src/style.css": "cbf9e24b0242f91f514770139a6e77ae3d8cf9155548a334700b6827f2a0555d",
+    "application/frontend/src/types.ts": "76c2c5fa3f11b4f280c152a6871d63390a39994254faf8185c6f1e63b72583ab",
+    "application/frontend/tsconfig.json": "801dff1d2050c3b028102990cee17281b0853316baaac99bab681b7d55684dbe",
+    "application/frontend/vite.config.ts": "6d6d06d55b1105d4d86b7e26dc5d3f6311a042a5728307942ebab5eb8d995cc0",
+    "Makefile": "7231bd311ad8f3bbba015319ede7f5d934e4b9b7f931e051bfb16ce9bd0adc9f",
+    "requirements-app.in": "a83553ca5f3ee21f55e40becb150dc697b9af8a63f80862f314623f8fe050d60",
+    "requirements-app.lock": "89f8841d0f272a6aed2ab308903d94845185f5b9f8ef62cbf52f3f4e006e89f2",
+    "requirements-analysis.in": "b340715dcf25c35bb320130782c7e0fe37870ae33fcc76987587010647169991",
+    "requirements-analysis.lock": "38199c91d2a2c6dda92cb7942daae006e95ce438b0d31a552856331f2cf3c4bf"
+  },
+  "frontend_dist": {
+    "application/frontend/dist/assets/index-BaEo3OsS.js": "81d0e7b0357055df5986f406b4ea99fd9adf9afd15400345cc332ff8189e7ce2",
+    "application/frontend/dist/assets/index-r9nfRxUp.css": "92a53dcdedec8ccc1b44209e161db7df21547857cb5b434f698f4dd79c0ad31d",
+    "application/frontend/dist/favicon.svg": "e652ea332f42a2d22153ba8b21dff13e95e2dfd25e06dcbbc0b61da11bcf2564",
+    "application/frontend/dist/index.html": "f2b5e59ed97b3837f8e31fcc5087848dd5e2ab242cdb8df21a0a58717bb8e626"
+  }
+}

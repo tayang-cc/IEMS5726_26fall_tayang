@@ -10,12 +10,14 @@ P3_VAL_OUTPUT ?= $(LOCAL_RESULTS)/returned_model_validation.json
 P3_ACCEPTANCE_OUTPUT ?= $(LOCAL_RESULTS)/formal_run_acceptance.json
 EVAL_RUN ?= results/p4_test/test-001
 ANALYSIS_PYTHON ?= .venv-analysis/bin/python
+APP_PYTHON ?= .venv-app/bin/python
 
 .PHONY: download p0-verify protocol-check smoke-cpu smoke-mps-fp32 smoke-mps-fp16 environment compile
 .PHONY: p1-snapshot p1-data p1-verify test demo-tools
 .PHONY: p2-preflight p2-tests p2-bundle p2-verify
 .PHONY: p3-summary p3-checkpoints p3-val p3-verify
 .PHONY: p4-freeze p4-run p4-summary p4-plots
+.PHONY: app-build app
 
 download:
 	$(PYTHON) source_code/scripts/download_p0_assets.py
@@ -94,3 +96,9 @@ p4-summary:
 
 p4-plots:
 	MPLCONFIGDIR=$(CURDIR)/.cache/matplotlib $(ANALYSIS_PYTHON) -m source_code.visualization.plot_results --training $(P3_RESULTS) --evaluation $(EVAL_RUN) --output $(EVAL_RUN)/figures
+
+app-build:
+	npm --prefix application/frontend run build
+
+app:
+	$(APP_PYTHON) -m uvicorn application.backend.app:app --host 127.0.0.1 --port 8000

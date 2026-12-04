@@ -1,0 +1,306 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0028",
+      "BJ0019",
+      "BJ0281"
+    ],
+    "total_cost": 6159,
+    "finish": "16:34"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "南海子公园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "nature"
+        ],
+        "max_price": 49400,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "category": "nature",
+            "price": 1500
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "category": "nature",
+            "price": 1000
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0281",
+          "BJ0009",
+          "BJ0019",
+          "BJ0027",
+          "BJ0028"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.779483,
+            "lon": 116.47561
+          },
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "price": 1500,
+            "open": "07:30",
+            "close": "19:00",
+            "stay": 60,
+            "lat": 39.947726,
+            "lon": 116.342331
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.932136,
+            "lon": 116.402966
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "price": 1000,
+            "open": "06:00",
+            "close": "19:30",
+            "stay": 180,
+            "lat": 39.995693,
+            "lon": 116.194051
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 150,
+            "lat": 39.934167,
+            "lon": 116.395006
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0028",
+          "BJ0019",
+          "BJ0281"
+        ],
+        "start_time": "09:15",
+        "end_time": "21:00",
+        "budget": 49400
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0028",
+            "BJ0019",
+            "BJ0281"
+          ],
+          "visits": [
+            {
+              "id": "BJ0028",
+              "start": "09:15",
+              "end": "11:45",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0019",
+              "start": "11:52",
+              "end": "13:52",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0281",
+              "start": "14:34",
+              "end": "16:34",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0028",
+              "to": "BJ0019",
+              "minutes": 7,
+              "cost": 1344
+            },
+            {
+              "from": "BJ0019",
+              "to": "BJ0281",
+              "minutes": 42,
+              "cost": 4815
+            }
+          ],
+          "cost": {
+            "tickets": 0,
+            "transport": 6159,
+            "total": 6159
+          },
+          "finish": "16:34",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "nature"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0028",
+        "BJ0019",
+        "BJ0281"
+      ],
+      "visits": [
+        {
+          "id": "BJ0028",
+          "start": "09:15",
+          "end": "11:45",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0019",
+          "start": "11:52",
+          "end": "13:52",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0281",
+          "start": "14:34",
+          "end": "16:34",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0028",
+          "to": "BJ0019",
+          "minutes": 7,
+          "cost": 1344
+        },
+        {
+          "from": "BJ0019",
+          "to": "BJ0281",
+          "minutes": 42,
+          "cost": 4815
+        }
+      ],
+      "cost": {
+        "tickets": 0,
+        "transport": 6159,
+        "total": 6159
+      },
+      "finish": "16:34",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 0,
+        "transport": 6159,
+        "total": 6159
+      },
+      "preferences_covered": [
+        "nature"
+      ],
+      "preferences_requested": [
+        "nature"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0011962500866502523,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0028",
+      "BJ0019",
+      "BJ0281"
+    ],
+    "enumerated": 60,
+    "feasible_sequences": 36,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-83724a384ccd5714",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

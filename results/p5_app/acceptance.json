@@ -1,0 +1,47 @@
+{
+  "stage": "P5 built local application and actual offline/live acceptance",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-04T18:42:05.729272+00:00",
+  "http_acceptance": "http-003/acceptance.json",
+  "browser_acceptance": "browser-002/acceptance.json",
+  "app_unit_tests_passed": 5,
+  "core_unit_tests_previously_passed": 75,
+  "vue_tsc_and_vite_build": "PASS",
+  "core_47_versions_unchanged": true,
+  "app_python_packages": 55,
+  "analysis_python_packages": 11,
+  "frontend_installed_packages": 52,
+  "live_demonstration": {
+    "stops": 3,
+    "ids": [
+      "BJ0001",
+      "BJ0003",
+      "BJ0004"
+    ],
+    "names": [
+      "故宫博物院",
+      "中国国家博物馆",
+      "颐和园"
+    ],
+    "total_cents": 8764,
+    "finish": "13:44",
+    "independent_validator_passed": true,
+    "two_stop_failure_preserved": true,
+    "representative_accuracy_claim": false
+  },
+  "python_external_connection_guard_control_passed": true,
+  "unexpected_external_browser_page_requests": 0,
+  "desktop_width": 1440,
+  "mobile_width": 390,
+  "javascript_exceptions": 0,
+  "http_errors": 0,
+  "remote_gpu_used": false,
+  "training_started": false,
+  "published": false,
+  "limits": [
+    "Independent feasible task success remains49/170; successful demo is selected, not a general guarantee",
+    "Static snapshot/estimated inter-attraction transport; map is schematic",
+    "Final model download publication, report/video/course submission and actual cloud invoice remain pending"
+  ],
+  "observed_non_control_python_connection_attempts": 0
+}

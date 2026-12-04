@@ -1,0 +1,279 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0019",
+      "BJ0003"
+    ],
+    "total_cost": 1669,
+    "finish": "12:55"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "中国国家博物馆",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "nature",
+          "art"
+        ],
+        "max_price": 33300,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "category": "nature",
+            "price": 1500
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "category": "nature",
+            "price": 1000
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0003",
+          "BJ0009",
+          "BJ0019",
+          "BJ0027",
+          "BJ0028"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "price": 1500,
+            "open": "07:30",
+            "close": "19:00",
+            "stay": 60,
+            "lat": 39.947726,
+            "lon": 116.342331
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.932136,
+            "lon": 116.402966
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "price": 1000,
+            "open": "06:00",
+            "close": "19:30",
+            "stay": 180,
+            "lat": 39.995693,
+            "lon": 116.194051
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 150,
+            "lat": 39.934167,
+            "lon": 116.395006
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0019",
+          "BJ0003"
+        ],
+        "start_time": "07:45",
+        "end_time": "18:00",
+        "budget": 33300
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0019",
+            "BJ0003"
+          ],
+          "visits": [
+            {
+              "id": "BJ0019",
+              "start": "07:45",
+              "end": "09:45",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0003",
+              "start": "09:55",
+              "end": "12:55",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0019",
+              "to": "BJ0003",
+              "minutes": 10,
+              "cost": 1669
+            }
+          ],
+          "cost": {
+            "tickets": 0,
+            "transport": 1669,
+            "total": 1669
+          },
+          "finish": "12:55",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "nature"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0019",
+        "BJ0003"
+      ],
+      "visits": [
+        {
+          "id": "BJ0019",
+          "start": "07:45",
+          "end": "09:45",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0003",
+          "start": "09:55",
+          "end": "12:55",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0019",
+          "to": "BJ0003",
+          "minutes": 10,
+          "cost": 1669
+        }
+      ],
+      "cost": {
+        "tickets": 0,
+        "transport": 1669,
+        "total": 1669
+      },
+      "finish": "12:55",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 0,
+        "transport": 1669,
+        "total": 1669
+      },
+      "preferences_covered": [
+        "nature"
+      ],
+      "preferences_requested": [
+        "nature",
+        "art"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0008572499500587583,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0019",
+      "BJ0003"
+    ],
+    "enumerated": 20,
+    "feasible_sequences": 8,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-8c5d88f61aca51e0",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

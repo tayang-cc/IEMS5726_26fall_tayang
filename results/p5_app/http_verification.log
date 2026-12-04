@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/tayang/Downloads/term1/IEMS5726/light-travel/application/backend/verify_local.py", line 129, in <module>
+    main()
+  File "/Users/tayang/Downloads/term1/IEMS5726/light-travel/application/backend/verify_local.py", line 125, in main
+    print(json.dumps(verify(args.base_url, args.output), ensure_ascii=False))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tayang/Downloads/term1/IEMS5726/light-travel/application/backend/verify_local.py", line 37, in verify
+    assert status == 200 and health["offline"] and not health["training_started"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

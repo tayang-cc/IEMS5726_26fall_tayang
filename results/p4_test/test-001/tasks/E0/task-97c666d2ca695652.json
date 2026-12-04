@@ -1,0 +1,277 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0001",
+      "BJ0143"
+    ],
+    "total_cost": 1579,
+    "finish": "10:39"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "老北京胡同游",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0143",
+            "name": "老北京胡同游",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "culture"
+        ],
+        "max_price": 51300,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "category": "culture",
+            "price": 3000
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "category": "culture",
+            "price": 4000
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0143",
+          "BJ0001",
+          "BJ0003",
+          "BJ0004",
+          "BJ0005"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0143",
+            "name": "老北京胡同游",
+            "price": 0,
+            "open": "07:00",
+            "close": "16:00",
+            "stay": 60,
+            "lat": 39.940188,
+            "lon": 116.396212
+          },
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "price": 0,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 39.924091,
+            "lon": 116.403414
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "price": 3000,
+            "open": "06:00",
+            "close": "20:00",
+            "stay": 30,
+            "lat": 40.008817,
+            "lon": 116.280234
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "price": 4000,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 60,
+            "lat": 39.943381,
+            "lon": 116.392599
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0001",
+          "BJ0143"
+        ],
+        "start_time": "09:00",
+        "end_time": "19:00",
+        "budget": 51300
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0001",
+            "BJ0143"
+          ],
+          "visits": [
+            {
+              "id": "BJ0001",
+              "start": "09:00",
+              "end": "09:30",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0143",
+              "start": "09:39",
+              "end": "10:39",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0001",
+              "to": "BJ0143",
+              "minutes": 9,
+              "cost": 1579
+            }
+          ],
+          "cost": {
+            "tickets": 0,
+            "transport": 1579,
+            "total": 1579
+          },
+          "finish": "10:39",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "culture"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0001",
+        "BJ0143"
+      ],
+      "visits": [
+        {
+          "id": "BJ0001",
+          "start": "09:00",
+          "end": "09:30",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0143",
+          "start": "09:39",
+          "end": "10:39",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0001",
+          "to": "BJ0143",
+          "minutes": 9,
+          "cost": 1579
+        }
+      ],
+      "cost": {
+        "tickets": 0,
+        "transport": 1579,
+        "total": 1579
+      },
+      "finish": "10:39",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 0,
+        "transport": 1579,
+        "total": 1579
+      },
+      "preferences_covered": [
+        "culture"
+      ],
+      "preferences_requested": [
+        "culture"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0008615829283371568,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0001",
+      "BJ0143"
+    ],
+    "enumerated": 20,
+    "feasible_sequences": 8,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-97c666d2ca695652",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

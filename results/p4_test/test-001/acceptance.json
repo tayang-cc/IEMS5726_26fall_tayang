@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-04T18:19:08.657747+00:00",
+  "scope": "complete independent 200-task E0/E1/E2/E3 evaluation and artifact integrity, not an accuracy threshold",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd",
+  "project_git_commit_at_freeze": "a7a4311f777fc8ac6cd3f0b286ff4d6160c30e7c",
+  "source_snapshots_verified": 75,
+  "traces_verified": 800,
+  "actual_tool_events_replayed": 2780,
+  "model_first_prompts_without_hidden_ids_or_oracle": 400,
+  "sqlite_sha256_unchanged_since_p1": "cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a",
+  "inference_weight_hashes_unchanged": true,
+  "E3_no_extra_inference_or_tools": true,
+  "test_used_for_training_or_model_selection": false,
+  "training_started": false,
+  "limits": [
+    "Only the frozen synthetic Beijing snapshot tasks were evaluated",
+    "E3 repairs finalization only; no feasible-plan gain observed",
+    "Core planning success remains limited; no new training or test-tuned prompt changes"
+  ]
+}

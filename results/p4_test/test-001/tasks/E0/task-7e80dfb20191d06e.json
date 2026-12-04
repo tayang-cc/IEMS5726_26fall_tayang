@@ -1,0 +1,277 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0004",
+      "BJ0050"
+    ],
+    "total_cost": 5257,
+    "finish": "11:16"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "颐和园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "category": "culture",
+            "price": 3000
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "art"
+        ],
+        "max_price": 22400,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "category": "art",
+            "price": 0
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "category": "art",
+            "price": 3990
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0004",
+          "BJ0049",
+          "BJ0050",
+          "BJ0082",
+          "BJ0091"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "price": 3000,
+            "open": "06:00",
+            "close": "20:00",
+            "stay": 30,
+            "lat": 40.008817,
+            "lon": 116.280234
+          },
+          {
+            "id": "BJ0049",
+            "name": "798艺术区",
+            "price": 0,
+            "open": "00:00",
+            "close": "24:00",
+            "stay": 150,
+            "lat": 39.991061,
+            "lon": 116.501104
+          },
+          {
+            "id": "BJ0050",
+            "name": "清华大学艺术博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 40.007638,
+            "lon": 116.342234
+          },
+          {
+            "id": "BJ0082",
+            "name": "中国美术馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 120,
+            "lat": 39.931462,
+            "lon": 116.415454
+          },
+          {
+            "id": "BJ0091",
+            "name": "悬空玻璃艺术馆",
+            "price": 3990,
+            "open": "10:00",
+            "close": "20:00",
+            "stay": 180,
+            "lat": 39.922161,
+            "lon": 116.418481
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0004",
+          "BJ0050"
+        ],
+        "start_time": "10:00",
+        "end_time": "23:59",
+        "budget": 22400
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0004",
+            "BJ0050"
+          ],
+          "visits": [
+            {
+              "id": "BJ0004",
+              "start": "10:00",
+              "end": "10:30",
+              "ticket": 3000
+            },
+            {
+              "id": "BJ0050",
+              "start": "10:46",
+              "end": "11:16",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0004",
+              "to": "BJ0050",
+              "minutes": 16,
+              "cost": 2257
+            }
+          ],
+          "cost": {
+            "tickets": 3000,
+            "transport": 2257,
+            "total": 5257
+          },
+          "finish": "11:16",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "art"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0004",
+        "BJ0050"
+      ],
+      "visits": [
+        {
+          "id": "BJ0004",
+          "start": "10:00",
+          "end": "10:30",
+          "ticket": 3000
+        },
+        {
+          "id": "BJ0050",
+          "start": "10:46",
+          "end": "11:16",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0004",
+          "to": "BJ0050",
+          "minutes": 16,
+          "cost": 2257
+        }
+      ],
+      "cost": {
+        "tickets": 3000,
+        "transport": 2257,
+        "total": 5257
+      },
+      "finish": "11:16",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 3000,
+        "transport": 2257,
+        "total": 5257
+      },
+      "preferences_covered": [
+        "art"
+      ],
+      "preferences_requested": [
+        "art"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0009875419782474637,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0004",
+      "BJ0050"
+    ],
+    "enumerated": 20,
+    "feasible_sequences": 8,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-7e80dfb20191d06e",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

@@ -1,0 +1,324 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0003",
+      "BJ0001",
+      "BJ0005",
+      "BJ0004"
+    ],
+    "total_cost": 13765,
+    "finish": "16:33"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "中国国家博物馆",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "culture"
+        ],
+        "max_price": 36100,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "category": "culture",
+            "price": 0
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "category": "culture",
+            "price": 3000
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "category": "culture",
+            "price": 4000
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0003",
+          "BJ0001",
+          "BJ0004",
+          "BJ0005"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0003",
+            "name": "中国国家博物馆",
+            "price": 0,
+            "open": "09:00",
+            "close": "17:00",
+            "stay": 180,
+            "lat": 39.911449,
+            "lon": 116.408018
+          },
+          {
+            "id": "BJ0001",
+            "name": "故宫博物院",
+            "price": 0,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 30,
+            "lat": 39.924091,
+            "lon": 116.403414
+          },
+          {
+            "id": "BJ0004",
+            "name": "颐和园",
+            "price": 3000,
+            "open": "06:00",
+            "close": "20:00",
+            "stay": 30,
+            "lat": 40.008817,
+            "lon": 116.280234
+          },
+          {
+            "id": "BJ0005",
+            "name": "恭王府",
+            "price": 4000,
+            "open": "08:30",
+            "close": "17:00",
+            "stay": 60,
+            "lat": 39.943381,
+            "lon": 116.392599
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0003",
+          "BJ0001",
+          "BJ0005",
+          "BJ0004"
+        ],
+        "start_time": "10:45",
+        "end_time": "18:00",
+        "budget": 36100
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0003",
+            "BJ0001",
+            "BJ0005",
+            "BJ0004"
+          ],
+          "visits": [
+            {
+              "id": "BJ0003",
+              "start": "10:45",
+              "end": "13:45",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0001",
+              "start": "13:53",
+              "end": "14:23",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0005",
+              "start": "14:33",
+              "end": "15:33",
+              "ticket": 4000
+            },
+            {
+              "id": "BJ0004",
+              "start": "16:03",
+              "end": "16:33",
+              "ticket": 3000
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0003",
+              "to": "BJ0001",
+              "minutes": 8,
+              "cost": 1492
+            },
+            {
+              "from": "BJ0001",
+              "to": "BJ0005",
+              "minutes": 10,
+              "cost": 1667
+            },
+            {
+              "from": "BJ0005",
+              "to": "BJ0004",
+              "minutes": 30,
+              "cost": 3606
+            }
+          ],
+          "cost": {
+            "tickets": 7000,
+            "transport": 6765,
+            "total": 13765
+          },
+          "finish": "16:33",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "culture"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0003",
+        "BJ0001",
+        "BJ0005",
+        "BJ0004"
+      ],
+      "visits": [
+        {
+          "id": "BJ0003",
+          "start": "10:45",
+          "end": "13:45",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0001",
+          "start": "13:53",
+          "end": "14:23",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0005",
+          "start": "14:33",
+          "end": "15:33",
+          "ticket": 4000
+        },
+        {
+          "id": "BJ0004",
+          "start": "16:03",
+          "end": "16:33",
+          "ticket": 3000
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0003",
+          "to": "BJ0001",
+          "minutes": 8,
+          "cost": 1492
+        },
+        {
+          "from": "BJ0001",
+          "to": "BJ0005",
+          "minutes": 10,
+          "cost": 1667
+        },
+        {
+          "from": "BJ0005",
+          "to": "BJ0004",
+          "minutes": 30,
+          "cost": 3606
+        }
+      ],
+      "cost": {
+        "tickets": 7000,
+        "transport": 6765,
+        "total": 13765
+      },
+      "finish": "16:33",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 7000,
+        "transport": 6765,
+        "total": 13765
+      },
+      "preferences_covered": [
+        "culture"
+      ],
+      "preferences_requested": [
+        "culture"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0012071669334545732,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0003",
+      "BJ0001",
+      "BJ0005",
+      "BJ0004"
+    ],
+    "enumerated": 24,
+    "feasible_sequences": 16,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-a082b9cbaa385586",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}

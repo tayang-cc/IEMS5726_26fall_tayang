@@ -1,0 +1,202 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "infeasible",
+    "reason": "time",
+    "suggestion": "请延长可用游玩时段。"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "南海子公园",
+        "categories": [],
+        "max_price": null,
+        "limit": 1
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "nature"
+        ],
+        "max_price": 60400,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "category": "nature",
+            "price": 1500
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "category": "nature",
+            "price": 1000
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0281",
+          "BJ0009",
+          "BJ0019",
+          "BJ0027",
+          "BJ0028"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0281",
+            "name": "南海子公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.779483,
+            "lon": 116.47561
+          },
+          {
+            "id": "BJ0009",
+            "name": "北京动物园",
+            "price": 1500,
+            "open": "07:30",
+            "close": "19:00",
+            "stay": 60,
+            "lat": 39.947726,
+            "lon": 116.342331
+          },
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.932136,
+            "lon": 116.402966
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "price": 1000,
+            "open": "06:00",
+            "close": "19:30",
+            "stay": 180,
+            "lat": 39.995693,
+            "lon": 116.194051
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 150,
+            "lat": 39.934167,
+            "lon": 116.395006
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0281",
+          "BJ0009"
+        ],
+        "start_time": "15:00",
+        "end_time": "15:01",
+        "budget": 60400
+      },
+      "result": {
+        "ok": false,
+        "error": {
+          "code": "CONSTRAINT_VIOLATION",
+          "violations": [
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0281"
+            },
+            {
+              "code": "TIME_EXCEEDED",
+              "detail": "BJ0009"
+            }
+          ],
+          "global_infeasibility": {
+            "reason": "time",
+            "minimum_minutes_lower_bound": 66,
+            "available_minutes": 1,
+            "basis": "shortest minimum-count stays plus globally minimum leg durations; waiting omitted"
+          }
+        }
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": null,
+    "global_proof": {
+      "reason": "time",
+      "minimum_minutes_lower_bound": 66,
+      "available_minutes": 1,
+      "basis": "shortest minimum-count stays plus globally minimum leg durations; waiting omitted"
+    }
+  },
+  "seconds": 0.012144000036641955,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": null,
+    "enumerated": 20,
+    "feasible_sequences": 0,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-a107670964087ad8",
+  "mode": "E0",
+  "identity_sha256": "ab22b954dcd424375eac994bd4a0543a3e8d842a35784a928df92f42786894fd"
+}
