@@ -1,6 +1,6 @@
 # 项目进度
 
-最后更新：2026-12-05（Asia/Shanghai）。**P0、P1、P3技术验收、P4完整独立评测和P5本地Demo验收通过；P2独立GPU smoke按用户要求跳过。** SFT可行成功49/170，仍有明显规划局限；P6/P7最终报告/视频/模型下载链接与提交未完成，完整云账单待补。用户已关闭实例，后续仅使用Mac本地模型。第1–7节保留各阶段历史状态，最新结果见第8–10节。
+最后更新：2026-12-05（Asia/Shanghai）。**P0、P1、P3技术验收、P4完整独立评测和P5本地运行/交互验收通过；P2独立GPU smoke按用户要求跳过。** 本次完整交付审计进一步发现分析页还有PROJECT_SPEC图表覆盖缺口；按用户最新优先级先补数据科学45分的证据、分析与可视化。SFT可行成功49/170，仍有规划局限；P6/P7正式报告/视频/模型下载链接/干净课程包复现与提交未完成，完整云账单待补。GPU已关闭。第1–7节是历史记录，最新见第8–11节。
 
 ## 当前约束
 
@@ -152,6 +152,14 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 
 证据：`results/p5_app/acceptance.json`、`http-003/acceptance.json`、`browser-002/acceptance.json`及四张实际截图。原模型4个推理/恢复版本继续完整保留；未重开AutoDL、追加训练或发布。服务绑定localhost8000，运行/重启说明见DEPLOYMENT.md；P6/P7提纲为report_outline.md与DEMO_SCRIPT.md，尚不是成品报告/视频。
 
+## 11. 课程交付与数据科学证据审计（2026-12-05）
+
+用户明确强调数据科学评分的重要性。重新核对课程13页PDF、PROJECT_SPEC、实际代码与产物后，数据收集/预处理/表示15、建模15、可视化15合计45分。现有来源/清洗/表示/SFT/独立test证据真实且充分可用，下一步优先补EDA、token/预算/工具分布、分层失败分析与报告表达。
+
+P5既有PASS是运行、HTTP、现场模型与桌面/手机交互的技术验收；本次更细核对发现预算、任务复杂度、token与工具调用分布等尚未形成完整图表展示，不能把原技术验收当作所有规范细项或课程提交都完成。历史acceptance与冻结模型/test不改写。
+
+正式报告目前只有提纲，视频只有脚本/截图，自训模型没有外部下载链接，课程源码ZIP/RAR、干净解压复现、真实签名VeriGuide回执与Blackboard提交均未完成。完整逐项矩阵、证据路径、45分主线优先任务及需要用户的信息见[SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md)。本次未增加训练或重开GPU。
+
 ## 阶段总览
 
 | 阶段 | 状态 | 证据/剩余门槛 |
@@ -161,5 +169,5 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 | P2 | 本地准备通过；独立GPU smoke按用户要求跳过 | 保留原准备验收；不标为已完成GPU训练 |
 | P3 | 技术验收PASS；最终账单待补 | 1000实际更新、4个完整版本、80文件哈希、全部推理/恢复加载、200条Mac val；acceptance.json |
 | P4 | 完成，技术验收PASS | 200任务×4模式、800记录、2780事件重放、真实指标/失败分析/图表；质量局限明确 |
-| P5 | 完成，本地验收PASS | Planner/Arena/Analytics、实际Live与Replay、HTTP、桌面/手机截图、离线连接阻断检查 |
+| P5 | 运行/交互技术PASS；分析展示覆盖待补 | Planner/Arena/基础Analytics、Live/Replay及离线验收通过；完整EDA/token/预算/工具分布和直观失败图待补 |
 | P6–P7 | 提纲已写，交付未完成 | 仍需授权模型链接、正式报告/视频/ZIP、真实VeriGuide和课程提交核对 |
