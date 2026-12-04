@@ -2,7 +2,7 @@
 
 CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
 
-**P0、P1验收通过；P2本地准备验收通过，GPU训练尚未开始。** 已有北京100 POI数据库、三工具、独立solver/validator、100条完整SFT训练轨迹、20条val及20条隔离测试任务。当前59项回归测试通过，AutoDL包解包后另有20项准备测试通过。没有自训权重、模型效果评估或Web应用；未租GPU、训练或远端发布。
+**首轮正式SFT及Mac回载技术验收已完成（formal-001）。** 从官方MiniMind-3起点完成2000条、2epochs、1000次有效更新；4个推理/恢复版本已全量回传并校验，Mac CPU上的200条val token loss为0.019188。北京100 POI、三工具、数据流水线及65项本地测试已通过。完整规划成功率、基线对照和Web应用尚未完成，模型未公开发布；远程实例已由用户关闭。
 
 ## 项目约束
 
@@ -16,9 +16,12 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - [第三方归属](THIRD_PARTY_NOTICES.md)
 - [P1数据卡、单位、切分、token长度和复现](docs/DATA_CARD.md)
 - [AutoDL smoke上传、训练、恢复及Mac回传说明](docs/AUTODL_SMOKE.md)
+- [用户最新指定的直接正式SFT及真实环境记录](docs/DIRECT_FORMAL_SFT.md)
+- [本轮模型卡、权重哈希与加载](docs/MODEL_CARD_FORMAL_001.md)
 - `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
 - `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
 - `results/p2_preparation/`：59项当前回归、包内20项准备测试、120条mask/strict-load预检、57文件上传清单/解包校验；CUDA和真实训练验收明确未完成。
+- `results/p3_formal/`：正式2000/200/200数据、65项本地/22项云端准备测试、完整训练日志/CSV、Mac验证、4个恢复状态检查与acceptance.json。test模型推理尚未执行。
 
 根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
 
@@ -62,7 +65,7 @@ make demo-tools KIND=infeasible RUN_ID=my-demo
 
 以上expert demo真实执行共享工具，并标注为离线专家，不能当作模型规划效果。金额均为人民币分；交通为情境估算，价格为固定快照，零价未实时核实。模型/专家决定ID，工具不替换路线；原始预算/时段不可由模型放宽。search增加可选名称query，仍是三工具。
 
-P1样本只在native_sft/train.jsonl和val.jsonl中存原生conversations；task_id/split等另存metadata，test没有SFT轨迹。固定预处理不改官方tokenizer/template。完整轨迹实际最大2761 tokens，选择max_seq_len3072，不能用768/1024静默截断。数据卡记录当前“都有必访名称”等smoke局限；正式数据尚未扩展。
+P1样本只在native_sft/train.jsonl和val.jsonl中存原生conversations；task_id/split等另存metadata，test没有SFT轨迹。固定预处理不改官方tokenizer/template。P1完整轨迹最大2761 tokens，选择max_seq_len3072，不能用768/1024静默截断。数据卡保留“都有必访名称”等smoke局限；正式formal-v1已扩展至2000/200/200、最长2781，并加入普通与排除需求，训练与test保持隔离。
 
 ## P2本地准备与下一步
 
@@ -74,8 +77,23 @@ make p2-verify      # 验收已经存在的上传包，含59项本地回归和�
 
 上传包在`output/autodl/minimind-travel-p2-smoke.tar.gz`，126,827,709 bytes，SHA256和57个实际文件清单见`results/p2_preparation/transfer_receipt.json`。含官方baseline和train/val；不含test/oracle。此tar不是课程源码ZIP。`make p2-bundle`用于首次打包，已有包会拒绝覆盖；代码变更后用新的P2_BUNDLE/P2_RECEIPT名称保存并验收。
 
-受限训练入口、完整状态恢复、不可覆盖checkpoint、备份/Mac回载与val探针已实现；实际执行配置为`source_code/configs/sft_smoke.json`，候选历史文件保留。默认禁止Mac/CPU/MPS训练，仅支持100条CUDA smoke。真实GPU前向/反向、断点训练等价、3072长度显存/吞吐及费用仍未实测。
+受限训练入口、完整状态恢复、不可覆盖checkpoint、备份/Mac回载与val探针已实现；P2准备配置为`source_code/configs/sft_smoke.json`，候选历史文件保留。默认禁止Mac/CPU/MPS训练；smoke模式受限为100条，正式模式另有冻结2000条的显式配置。后续正式GPU实测见下节；CUDA连续/断点更新等价仍未实测。
 
-下一步先核对AutoDL实际卡型、显存、小时价和批准预算，授权计费后按AUTODL_SMOKE.md运行；不要提前开机等待准备。P2须在真实训练、全部关键权重/恢复状态回传、Mac strict-load和val试跑后才通过；此前不能开始正式2000条训练。
+用户后续已明确要求跳过独立100条smoke、不设预算上限，已按DIRECT_FORMAL_SFT.md检查后完成正式SFT。P2独立GPU smoke保留为未执行，不将它标通过。
+
+## 已训练模型与Mac复验
+
+完整模型目录为`models/travel/formal-001/`，保留step0、step1、epoch1、epoch2的推理和FP32恢复权重，配置/tokenizer、optimizer/scaler/RNG、精确源码、环境、stdout与事件日志。最佳推理文件为`checkpoints/group001000_epoch02_batch0000/weights.pth`，137,682,949 bytes，SHA256 `ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e`。所有权重忽略Git。
+
+```bash
+make p3-summary
+make p3-checkpoints
+make p3-val RUN_ID=formal-local-check-02
+make p3-verify RUN_ID=formal-local-check-02
+```
+
+这些命令只做本地分析、加载及推理，不训练；使用新RUN_ID保留旧验证结果。真实GPU val NLL从0.694742降至0.019217；回传权重在Mac CPU FP32上的NLL为0.019188，3条首调用探针均可解析。完整规划成功率需要P4实际评测；不能用这些数字代替任务成功率。全部80文件哈希、4个推理和4个恢复模型加载、所有90个参数的optimizer状态检查通过，官方base未改动。
+
+训练进程耗时219.48秒，按用户提供的1.88元/小时折算该进程时段约0.1146元；从首次SSH观察到训练结束约3.4853元，包含准备且不含后续回传与更早开机时间，最终账单待补。后续工作为本地P4完整任务基线对照和P5 Demo；未授权模型/数据发布或远端推送。
 
 课程代码包保留source_code/与application/；训练模型和视频以外部链接/单独提交，不放ZIP。正式课程截止日期为2026-12-17，具体时刻和提交入口需在Blackboard核对。

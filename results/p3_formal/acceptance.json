@@ -1,0 +1,60 @@
+{
+  "stage": "P3 formal SFT + full backup return + Mac validation",
+  "status": "PASS",
+  "checked_at_utc": "2026-12-04T17:04:50.643678+00:00",
+  "run_id": "formal-001",
+  "official_base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "selected_inference_sha256": "ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e",
+  "returned_files_sha256_verified": 80,
+  "recovery_payloads_strict_loaded_on_cpu": [
+    {
+      "checkpoint": "group000000_epoch00_batch0000",
+      "optimizer_updates": 0,
+      "optimizer_parameter_states": 0,
+      "strict_cpu_recovery_load": true
+    },
+    {
+      "checkpoint": "group000001_epoch00_batch0001",
+      "optimizer_updates": 1,
+      "optimizer_parameter_states": 90,
+      "strict_cpu_recovery_load": true
+    },
+    {
+      "checkpoint": "group000500_epoch01_batch0000",
+      "optimizer_updates": 500,
+      "optimizer_parameter_states": 90,
+      "strict_cpu_recovery_load": true
+    },
+    {
+      "checkpoint": "group001000_epoch02_batch0000",
+      "optimizer_updates": 1000,
+      "optimizer_parameter_states": 90,
+      "strict_cpu_recovery_load": true
+    }
+  ],
+  "inference_checkpoints_strict_loaded": 4,
+  "tensor_keys_numerically_changed_from_official": 89,
+  "progress": {
+    "epoch": 2,
+    "next_batch": 0,
+    "group_step": 1000,
+    "optimizer_updates": 1000,
+    "samples_seen": 4000,
+    "compute_tokens": 12288000,
+    "supervised_tokens": 1419690,
+    "text_tokens": 9719168,
+    "overflow_skips": 0
+  },
+  "mac_validation_rows": 200,
+  "mac_validation_masked_token_loss": 0.019188189340436947,
+  "qualitative_first_call_parse_valid": 3,
+  "qualitative_first_call_probes": 3,
+  "independent_gpu_smoke_skipped_by_user": true,
+  "test_model_inference_executed": false,
+  "published": false,
+  "limits": [
+    "Full planning success rate has not been evaluated",
+    "CUDA continuous/resumed equivalence is untested",
+    "Actual complete cloud invoice is unavailable"
+  ]
+}

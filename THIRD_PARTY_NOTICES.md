@@ -14,8 +14,9 @@ The source inventory contains no separate upstream NOTICE file at this commit.
 
 Official baseline weights: `jingyaogong/minimind-3-pytorch`, revision
 `edba70ec15e06bc4280fbb96ac3383d73a7eab91`; the model card declares Apache-2.0.
-These official weights are not this project's trained contribution. No project SFT
-checkpoint exists yet. General MiniMind training datasets have mixed license
+These official weights are the unchanged starting point. Project run `formal-001`
+was produced by full-parameter domain SFT on 2026-12-05; its provenance and limits
+are recorded in `docs/MODEL_CARD_FORMAL_001.md`. General MiniMind training datasets have mixed license
 metadata (Apache-2.0 / CC-BY-NC-2.0) and are not incorporated into training here.
 
 ## ChinaTravel

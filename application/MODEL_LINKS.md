@@ -9,8 +9,21 @@ License metadata: Apache-2.0. Local CPU/MPS loading verified in P0.
 
 ## Project Travel-SFT
 
-Not trained or published yet. No download URL or evaluation result exists.
-Before final submission, add the actual checkpoint link, SHA256, tokenizer/config,
-source revision, model card and a verified loading command. Publication requires
-user authorization. Inference weights and recovery checkpoints must stay outside
-the course source ZIP.
+Run `formal-001` completed on AutoDL on 2026-12-05 (Asia/Shanghai): 2,000 training
+trajectories, 2 epochs, 1,000 actual optimizer updates. Four independent weight
+and recovery versions have been saved, copied to persistent storage and returned
+to Mac. All 80 source backup files passed SHA256 checks; all four inference and
+four recovery models loaded strictly on CPU. Mac validation NLL on 200 val rows
+is 0.0191881893; three first-tool-call probes parsed successfully.
+No complete planning-task success rate has been measured.
+
+Local run: `models/travel/formal-001/`.
+Selected inference weight: `checkpoints/group001000_epoch02_batch0000/weights.pth`.
+SHA256: `ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e`.
+Model card/loading instructions: [MODEL_CARD_FORMAL_001.md](../docs/MODEL_CARD_FORMAL_001.md).
+
+Not published yet; no public download URL exists. Before final submission, add
+the authorized accessible checkpoint link, SHA256, tokenizer/config, source
+revision, model card and verified loading command. Publication requires user
+authorization. Inference weights and recovery checkpoints stay outside the
+course source ZIP. Current evidence: `results/p3_formal/acceptance.json`.

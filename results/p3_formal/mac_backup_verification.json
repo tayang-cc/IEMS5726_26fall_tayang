@@ -1,0 +1,1 @@
+{"status":"PASS","all_files_sha256_verified":80,"checkpoints_verified":4,"inference_checkpoints_strict_loaded":4,"latest_recovery_payload_loaded":true,"inference_loading_checked":true,"training_started_by_verifier":false,"note":"All inference checkpoints and latest recovery model loaded on CPU; CUDA continuation still requires a CUDA run"}

@@ -1,0 +1,70 @@
+{
+  "run_id": "formal-001",
+  "stage": "full_parameter_sft",
+  "source_events_sha256": "9ac9603118470c24e77a1e01d0b56996aebc9d6dcb062649b90ac5c8014e660c",
+  "process_wall_seconds": 219.48052354110405,
+  "progress": {
+    "epoch": 2,
+    "next_batch": 0,
+    "group_step": 1000,
+    "optimizer_updates": 1000,
+    "samples_seen": 4000,
+    "compute_tokens": 12288000,
+    "supervised_tokens": 1419690,
+    "text_tokens": 9719168,
+    "overflow_skips": 0
+  },
+  "training_loss": {
+    "first_minibatch": 0.7162213921546936,
+    "last_minibatch": 0.005829988978803158,
+    "first_50_token_weighted": 0.12891544328561017,
+    "last_50_token_weighted": 0.009694190360581549,
+    "whole_run_token_weighted": 0.02080844468353823
+  },
+  "step_compute_seconds": {
+    "mean": 0.12429849526518956,
+    "median": 0.12328311160672456,
+    "p95": 0.13058528380934148,
+    "sum": 124.29849526518956,
+    "note": "Step timer excludes initialization, validation, checkpoints and backups"
+  },
+  "peak_cuda_allocated_bytes": 7044913664,
+  "peak_cuda_reserved_bytes": 7392460800,
+  "validation": [
+    {
+      "group_step": 0,
+      "masked_token_loss": 0.6947419968199504,
+      "weight_role": "official_start_copy"
+    },
+    {
+      "group_step": 1,
+      "masked_token_loss": 0.47535633828006735,
+      "weight_role": "trained_sft"
+    },
+    {
+      "group_step": 500,
+      "masked_token_loss": 0.02397099467836709,
+      "weight_role": "trained_sft"
+    },
+    {
+      "group_step": 1000,
+      "masked_token_loss": 0.019217081886025725,
+      "weight_role": "trained_sft"
+    }
+  ],
+  "selected_checkpoint": "checkpoints/group001000_epoch02_batch0000",
+  "cost": {
+    "hourly_rate_yuan_user_provided": 1.88,
+    "user_waived_cap": true,
+    "training_process_interval_estimate_yuan": 0.11461760673813211,
+    "observed_rental_through_training_end_estimate_yuan": 3.4852891699049207,
+    "basis": "Partial GPU rental estimate from first observed connection/process time; actual rental start unknown; no user cost cap",
+    "actual_invoice_available": false
+  },
+  "limits": [
+    "Validation teacher-forced NLL is not complete planning success rate",
+    "Test model inference has not run",
+    "Cost is an estimate; actual rental start and complete invoice are unknown",
+    "CUDA continuous/resumed equivalence has not been tested"
+  ]
+}

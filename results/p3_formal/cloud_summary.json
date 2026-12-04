@@ -1,0 +1,126 @@
+{
+  "process": {
+    "session_id": "1796401716245416958",
+    "command": [
+      "/root/autodl-tmp/light-travel-env/bin/python",
+      "-u",
+      "-m",
+      "source_code.training.train_sft",
+      "--config",
+      "/root/autodl-tmp/minimind-travel-formal-v1/source_code/configs/sft_formal_v1.json",
+      "--execute",
+      "--run-dir",
+      "/root/autodl-tmp/minimind-travel-formal-v1/models/travel/formal-001",
+      "--hourly-rate-yuan",
+      "1.88",
+      "--no-cost-cap",
+      "--observed-start-utc",
+      "2026-12-04T14:41:01Z"
+    ],
+    "cwd": "/root/autodl-tmp/minimind-travel-formal-v1",
+    "wrapper_sha256": "2ad5013ce81829861e7986e6efb5fcdf62fef9d8609525b513ef5af99382d022",
+    "started_at_utc": "2026-12-04T16:28:36.245670+00:00",
+    "wrapper_pid": 5127,
+    "user_waived_cost_cap": true,
+    "hourly_rate_yuan": 1.88,
+    "observed_cost_start_utc": "2026-12-04T14:41:01Z",
+    "actual_rental_start_unknown": true,
+    "note": "Cost observation includes setup; not an actual bill. Training success requires the model process status and returned backups.",
+    "child_pid": 5128,
+    "process_state": "exited",
+    "returncode": 0,
+    "finished_at_utc": "2026-12-04T16:32:15.726171+00:00",
+    "wall_seconds": 219.48052354110405
+  },
+  "status": {
+    "status": "training_finished_pending_Mac_backup_and_validation",
+    "progress": {
+      "epoch": 2,
+      "next_batch": 0,
+      "group_step": 1000,
+      "optimizer_updates": 1000,
+      "samples_seen": 4000,
+      "compute_tokens": 12288000,
+      "supervised_tokens": 1419690,
+      "text_tokens": 9719168,
+      "overflow_skips": 0
+    },
+    "estimated_gpu_cost_yuan": 3.4852891699049207,
+    "cost_basis": "Partial GPU rental estimate from first observed connection/process time; actual rental start unknown; no user cost cap",
+    "test_accessed": false,
+    "process_peak_rss_bytes": 3557019648
+  },
+  "checkpoints": [
+    {
+      "checkpoint": "group000000_epoch00_batch0000",
+      "group_step": 0,
+      "validation_loss": 0.6947419968199504,
+      "weight_role": "official_start_copy",
+      "files": {
+        "resume.pth": {
+          "sha256": "2c0e8a4b19dbd43f55ab615c9b7449c81e7b891c1ac48e1b7e4b18b716e183db",
+          "bytes": 275346590
+        },
+        "weights.pth": {
+          "sha256": "958c031fdff1aa93153673f316422acfaef1b5c9487cb21f4a392b6e42ab1261",
+          "bytes": 137682949
+        }
+      }
+    },
+    {
+      "checkpoint": "group000001_epoch00_batch0001",
+      "group_step": 1,
+      "validation_loss": 0.47535633828006735,
+      "weight_role": "trained_sft",
+      "files": {
+        "resume.pth": {
+          "sha256": "a97be6864a4af336588654004e239052d2ee2c03cc01c28ced7dee2b421256f6",
+          "bytes": 786717165
+        },
+        "weights.pth": {
+          "sha256": "d7bec4a240b89942d02aecdb442750e30a80f61ce678fb68b54179964f35ca71",
+          "bytes": 137682949
+        }
+      }
+    },
+    {
+      "checkpoint": "group000500_epoch01_batch0000",
+      "group_step": 500,
+      "validation_loss": 0.02397099467836709,
+      "weight_role": "trained_sft",
+      "files": {
+        "resume.pth": {
+          "sha256": "01b3d31a084b9b0c40bfb4e72c752cfb6f9888925027e65423aa0eb60f8f6ac7",
+          "bytes": 786717165
+        },
+        "weights.pth": {
+          "sha256": "773a5aad2d9b12ad303ad923fa82c69dda39197b3e10f13cd33236fae714f958",
+          "bytes": 137682949
+        }
+      }
+    },
+    {
+      "checkpoint": "group001000_epoch02_batch0000",
+      "group_step": 1000,
+      "validation_loss": 0.019217081886025725,
+      "weight_role": "trained_sft",
+      "files": {
+        "resume.pth": {
+          "sha256": "417a8d466455f491f77cb258a9015f5942f133b223bdcfe7f78ca3de3cc30ab9",
+          "bytes": 786717165
+        },
+        "weights.pth": {
+          "sha256": "ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e",
+          "bytes": 137682949
+        }
+      }
+    }
+  ],
+  "best_trained": {
+    "checkpoint": "checkpoints/group001000_epoch02_batch0000",
+    "manifest_sha256": "ea47ac04ef43152977f84a97daf299d864fdfaaa167ed90344ba68a60ab3605c",
+    "validation_loss": 0.019217081886025725,
+    "optimizer_updates": 1000
+  },
+  "test_model_inference_executed": false
+}

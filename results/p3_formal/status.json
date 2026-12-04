@@ -1,0 +1,18 @@
+{
+  "status": "training_finished_pending_Mac_backup_and_validation",
+  "progress": {
+    "epoch": 2,
+    "next_batch": 0,
+    "group_step": 1000,
+    "optimizer_updates": 1000,
+    "samples_seen": 4000,
+    "compute_tokens": 12288000,
+    "supervised_tokens": 1419690,
+    "text_tokens": 9719168,
+    "overflow_skips": 0
+  },
+  "estimated_gpu_cost_yuan": 3.4852891699049207,
+  "cost_basis": "Partial GPU rental estimate from first observed connection/process time; actual rental start unknown; no user cost cap",
+  "test_accessed": false,
+  "process_peak_rss_bytes": 3557019648
+}

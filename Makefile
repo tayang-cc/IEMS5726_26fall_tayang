@@ -4,10 +4,15 @@ KIND ?= regular
 LOCAL_RESULTS = results/local/$(RUN_ID)
 P2_BUNDLE ?= output/autodl/minimind-travel-p2-smoke.tar.gz
 P2_RECEIPT ?= results/p2_preparation/transfer_receipt.json
+SFT_RUN ?= models/travel/formal-001
+P3_RESULTS ?= results/p3_formal
+P3_VAL_OUTPUT ?= $(LOCAL_RESULTS)/returned_model_validation.json
+P3_ACCEPTANCE_OUTPUT ?= $(LOCAL_RESULTS)/formal_run_acceptance.json
 
 .PHONY: download p0-verify protocol-check smoke-cpu smoke-mps-fp32 smoke-mps-fp16 environment compile
 .PHONY: p1-snapshot p1-data p1-verify test demo-tools
 .PHONY: p2-preflight p2-tests p2-bundle p2-verify
+.PHONY: p3-summary p3-checkpoints p3-val p3-verify
 
 download:
 	$(PYTHON) source_code/scripts/download_p0_assets.py
@@ -60,3 +65,16 @@ p2-bundle:
 
 p2-verify:
 	$(PYTHON) -m source_code.scripts.verify_p2_preparation --archive $(P2_BUNDLE) --receipt $(P2_RECEIPT)
+
+# Local, read-only analysis/inference of already returned weights. No training.
+p3-summary:
+	$(PYTHON) -m source_code.scripts.summarize_sft --cloud-summary $(P3_RESULTS)/cloud_summary.json --events $(P3_RESULTS)/events.jsonl --output $(P3_RESULTS)
+
+p3-checkpoints:
+	$(PYTHON) -m source_code.training.backup verify --directory $(SFT_RUN)
+
+p3-val:
+	$(PYTHON) -m source_code.training.evaluate_returned --directory $(SFT_RUN) --output $(P3_VAL_OUTPUT) --probes 3
+
+p3-verify:
+	$(PYTHON) -m source_code.scripts.verify_formal_run --directory $(SFT_RUN) --validation $(P3_VAL_OUTPUT) --metrics $(P3_RESULTS)/training_metrics.json --output $(P3_ACCEPTANCE_OUTPUT)

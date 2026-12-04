@@ -198,3 +198,12 @@ raw有subway JSON、POI和城际train/airplane文件。现有Transportation.goto
 - 实机GPU报告RTX4090、24564MiB，driver595.91.07、BF16可用；Python3.12.3，镜像实际torch2.5.1+cu124，与先前截图不同。因此建立独立venv安装锁定2.6.0/CUDA12.4，不能假定截图等于运行环境。挂载数据盘50G，独立文件存储200G。
 - formal-v1在同一许可快照上生成2000/200/200，加入普通与排除需求，并保护初始smoke heldout。8690工具事件/2200 mask与实际无梯度shift检查、逐字节重建均通过，详见DATA_CARD及results/p3_formal；尚无模型训练效果结论。
 - 原有CostGuard保留，新增显式--no-cost-cap以记录用户豁免，cap=null。真实开机时间未知，仅从首次成功连接2026-12-04T14:41:01Z记录部分费用估算，不伪造预算或完整账单。原P0/P1/P2准备证据作为历史保留。
+
+## 10. 正式SFT后的实机复核（2026-12-05）
+
+- 上述各节“待验证”是各阶段当时状态。本轮已完成同一官方权重、架构、tokenizer和原许可证下的全参数SFT；不是Pretrain或RL。MiniMind vendor仍逐文件保持原样，训练包commit为`25e08bcaf224fa7f012de6e10e15c2034e1e0850`，运行精确代码/依赖副本归档；官方base SHA256未变。
+- 独立Linux环境按原哈希锁完成61包核验，torch2.6.0+cu124、CUDA12.4、Python3.12.3。网络超时、pip check只检查已装包和并发下载临时文件冲突均有真实诊断及修复记录。用户要求停用Mac离线包方案后，余包全部在服务器下载；同版本CUDA分发包先核RECORD再复用，不换依赖版本。[AutoDL网络加速文档](https://www.autodl.com/docs/network_turbo/)用于GitHub/HF，未视为PyPI源；当时代理失败不隐藏。
+- formal-v1仍来自相同ChinaTravel北京100 POI，CC BY归属和静态/估算局限不变；2000/200/200、分组隔离、2200 mask、8690事件重放与再生成证据保存。Agent-STAR仍只参考方法，无其代码/权重/长程数据进入训练。
+- RTX4090原生BF16、batch4×3072正式前向/反向共1000有效更新，CUDA分配峰值7,044,913,664 bytes、进程219.4805秒；未发生NaN/OOM/overflow。200条GPU val token NLL从0.694742至0.019217；这些是teacher-forced损失，不是完整规划准确率。
+- 4个推理/恢复版本均已返回Mac；80源文件SHA256、4个推理及4个FP32恢复strict-load、全部90参数optimizer状态通过，89个推理tensor键数值改变。相同200条val在Mac CPU FP32实测NLL=0.0191881893，3首调用可解析。CUDA连续/断点更新等价未实测，test完整任务评估未执行，模型/数据未发布。
+- 用户已报告关闭实例；完整权重在`models/travel/formal-001/`，不需要开云卡完成下一阶段本地评估。技术验收PASS与费用估算见`results/p3_formal/acceptance.json`、`training_metrics.json`；完整账单未知，不能以训练进程时段约0.1146元作为总费用。

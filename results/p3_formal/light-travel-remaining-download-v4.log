@@ -1,0 +1,17 @@
+{"event": "download_progress", "completed_range_bytes": 244905, "seconds": 0.0}
+{"event": "range_retry", "package": "nvidia-cusparselt-cu12", "start": 109051904, "attempt": 1, "error_type": "URLError", "detail": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+{"event": "download_progress", "completed_range_bytes": 155597207, "seconds": 12.3}
+{"event": "download_progress", "completed_range_bytes": 172374423, "seconds": 34.3}
+{"event": "download_progress", "completed_range_bytes": 180907017, "seconds": 40.2}
+{"event": "range_retry", "package": "torch", "start": 92274688, "attempt": 1, "error_type": "URLError", "detail": "<urlopen error [Errno -3] Temporary failure in name resolution>"}
+{"event": "download_progress", "completed_range_bytes": 317126773, "seconds": 45.4}
+{"event": "download_progress", "completed_range_bytes": 359069813, "seconds": 51.6}
+{"event": "download_progress", "completed_range_bytes": 669448309, "seconds": 61.4}
+{"event": "download_progress", "completed_range_bytes": 753334389, "seconds": 70.7}
+{"event": "download_progress", "completed_range_bytes": 999865256, "seconds": 76.0}
+{"event": "download_progress", "completed_range_bytes": 1100528552, "seconds": 83.9}
+{"event": "download_progress", "completed_range_bytes": 1142471592, "seconds": 90.2}
+{"event": "download_progress", "completed_range_bytes": 1176026024, "seconds": 105.9}
+{"event": "download_progress", "completed_range_bytes": 1211081581, "seconds": 130.8}
+{"event": "download_progress", "completed_range_bytes": 1219470189, "seconds": 138.3}
+{"status": "PASS", "files": 13, "bytes": 1219470189, "original_lock_sha256": "710d1b4d8e441825cde9abbc0a37c75a886b08d42616a888f6a7589003bd826e", "all_wheel_hashes_verified": true, "linux_packages_installed_on_Mac": false, "training_started": false}

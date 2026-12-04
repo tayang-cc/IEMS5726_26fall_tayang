@@ -1,0 +1,13 @@
+{
+  "observed_error": "pip urllib3 ReadTimeoutError from pypi.tuna.tsinghua.edu.cn:443",
+  "pip_version_before": "24.0",
+  "required_core_packages_were_not_installed_after_failed_resolve": true,
+  "pip_check_success_was_not_a_completeness_check": true,
+  "local_dependency_pack_work_stopped_at_user_request": true,
+  "remote_cached_wheels_sha256_verified_and_installed": 36,
+  "training_started": false,
+  "pip_version_after": "26.3",
+  "remaining_locked_dependencies": 13,
+  "remote_range_download_started": true,
+  "original_training_dependency_versions_unchanged": true
+}

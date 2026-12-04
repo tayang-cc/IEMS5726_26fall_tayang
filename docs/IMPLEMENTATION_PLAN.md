@@ -1,10 +1,10 @@
 # 实施计划与阶段验收
 
-日期：2026-12-04（Asia/Shanghai）。依据：完整PROJECT_SPEC.md和课程13页PDF；实际技术事实见SOURCE_AUDIT.md。P0、P1已验收；P1实际结果/调整见DATA_CARD.md和PROGRESS.md，后续P2–P7仍是计划。
+更新：2026-12-05（Asia/Shanghai）。依据：完整PROJECT_SPEC.md和课程13页PDF；实际技术事实见SOURCE_AUDIT.md。P0、P1及P2本地准备已验收；用户明确取消独立GPU smoke后，P3正式SFT、备份回传和Mac验证技术验收PASS，最终账单待补。P4–P7仍需实际完成。下文保留原阶段安排，并标注实际调整。
 
 ## 1. 目标与边界
 
-唯一训练路线：固定官方MiniMind-3 Dense full_sft_768.pth → 全参数领域SFT → Mac CPU FP32推理。无Pretrain、tokenizer训练、任何RL/奖励模型/偏好优化。约64M架构、词表、chat template不改。AutoDL仅用于后续单卡SFT；租用、计费、发布模型/数据、远端推送均未获执行授权。
+唯一训练路线：固定官方MiniMind-3 Dense full_sft_768.pth → 全参数领域SFT → Mac CPU FP32推理。无Pretrain、tokenizer训练、任何RL/奖励模型/偏好优化。约64M架构、词表、chat template不改。用户已自行启动AutoDL并授权正式SFT（1.88元/小时、明确不设预算上限），随后已关闭实例；发布模型/数据和远端推送仍未获授权。
 
 MVP为北京、约100个景点、一人一日、2–4景点；硬约束城市/预算/起止时间，稳定后增加必访/排除；偏好文化/自然/艺术。费用只含门票与离线交通估算，不含餐饮/酒店。数据为2026.08.2发布快照，缺逐POI实时更新时间。地图用点/线示意，有本地无瓦片保底。无需实时导航、外部LLM API、登录或支付。
 
@@ -86,7 +86,7 @@ make smoke-cpu RUN_ID=local-check-01
 
 ## 5. P1：环境与首批数据（12/4已验收通过）
 
-下面为已落实的原计划与验收要求；实际采用100 train/20 val/20初始test、4–5次调用、3072长度，详情见DATA_CARD.md。100条以完整轨迹为主，正式数据类型/规模尚未扩充。
+下面为已落实的原计划与验收要求；初始采用100 train/20 val/20初始test、4–5次调用、3072长度，详情见DATA_CARD.md。正式formal-v1随后扩展到2000/200/200，加入普通/排除需求，仍保留全部原始heldout保护。
 
 1. 读取raw ZIP，不修改原件；北京中央候选池247条，固定seed42/类别配额/原始ID排序选约100条。保存完整selection manifest、原始行号、字段变更/舍弃原因。先检查自然类覆盖及空间距离，再冻结子集版本。
 2. SQLite表cities/attractions/travel_times，来源指向固定revision+ZIP成员+source_id；price使用Decimal元→整数分币，停留小时→整数分钟。缺失值保留null/invalid状态。类别映射、停留选择、估算交通参数各有版本。SQLite生成应重复运行得到相同内容哈希。
@@ -101,7 +101,9 @@ P1测试必须覆盖：预算恰好边界/超1分、时间恰好边界/超1分�
 
 **P1 Go/No-Go**：可复现SQLite、三工具+solver/独立validator通过集成测试；100条实际轨迹且原始/渲染/统计可追溯；split无泄漏、关键输出无截断、固定协议/mask正确。未满足不得租卡训练。下一工作优先实现schema/清洗与工具，不提前做复杂前端。
 
-## 6. P2：AutoDL Smoke SFT（计划12/8，必须先授权计费）
+## 6. P2：AutoDL Smoke SFT（原计划，独立GPU smoke按用户要求跳过）
+
+以下保留原方案。用户后续明确“不用管预算”“不用smoke test，检查一下没问题直接开始训练”，只替代本轮smoke/预算上限门槛；实际正式训练前的环境、源码、数据、mask和CUDA前向检查均通过。执行记录见DIRECT_FORMAL_SFT.md，不将独立smoke标成通过。
 
 - 授权前仅准备训练代码、数据、锁文件、打包清单与命令；不启动实例。获得实时卡价和用户成本上限，才进入计费。
 - 单卡3090 24GB优先；真实检查BF16支持，不支持则FP16+scaler。起点必须strict-load已知SHA的官方full_sft，全部参数可更新；禁止none/pretrain/其他RL权重。
@@ -114,11 +116,13 @@ P1测试必须覆盖：预算恰好边界/超1分、时间恰好边界/超1分�
 
 **Go/No-Go**：可加载smoke权重+日志+可恢复checkpoint均回传、校验通过；val跑通；耗时/显存/费用记录完整；后续成本外推在上限内。只在这些证据成立后P3。
 
-## 7. P3：正式SFT与备份（计划12/9–10）
+## 7. P3：正式SFT与备份（12/5技术验收PASS）
+
+本轮2000/200 formal-v1、2epochs、1000有效更新已完成。GPU val选epoch2，4个推理/恢复版本及80源文件全量回传校验，Mac200条val NLL=0.019188；详见MODEL_CARD_FORMAL_001.md和results/p3_formal/acceptance.json。最终云账单待补。未自动扩大样本/epochs或追加其他训练。
 
 从同一官方起点重新做2000条起步、1–3epoch全参数SFT；根据val选epoch与配置，不用test调参。稳定后才考虑5000，消融与样本量扩展二选一且可取消。不额外增加LoRA/RL路线。
 
-名义固定长度计算输入token为N×epochs×seq_len；按当前完整轨迹需要3072，2000×2×3072=12,288,000，是**规划算量**而非实际训练记录。正式数据还需重新检查长度，不沿用会截断的768/1024假设。非padding文本token、监督token、计算token分别统计，step/优化器更新数考虑最后不足batch与梯度累积。
+名义固定长度计算输入token为N×epochs×seq_len；本轮实测正式轨迹最长2781，采用3072，2000×2×3072=12,288,000已由实际训练计数确认。另有9,719,168非padding文本token、1,419,690监督token。未来新数据仍需重新检查长度，不能沿用会截断的768/1024假设；step/优化器更新数考虑最后不足batch与梯度累积。
 
 成本由smoke实测step time×预计step数外推，并加加载/验证/备份余量，再乘实际卡价。20–30元仅规范中的初始预算建议，不是报价/保证；CPU推理速度不能推导GPU训练吞吐。没有足够依据时不启动长任务。
 
@@ -150,6 +154,6 @@ P7：source_code/放完整数据科学代码，application/放部署与模型链
 
 ## 11. 阶段状态与降级顺序
 
-P0、P1分别以results/p0、results/p1的acceptance.json为依据；P2本地准备另以results/p2_preparation/acceptance.json为依据，训练验收仍未完成。后续阶段仍需真实产物和测试，不能因目录存在标完成。P2–P4尚无训练/评估结果或成本。
+P0、P1分别以results/p0、results/p1的acceptance.json为依据；P2本地准备另以results/p2_preparation/acceptance.json为依据，独立GPU smoke未执行。P3以results/p3_formal/acceptance.json为依据，技术PASS且完整账单待补；训练损失与部分时段费用已有真实记录。P4–P7仍需真实产物和测试，不能因目录存在标完成，也不能把P3 val token loss当规划成功率。
 
 按顺序处理困难：减少候选/压缩工具输出、固定单城一日、缩小复杂约束、改善错误修复数据；时间紧先取消可选消融/复杂前端。保住真实SFT权重、独立评估、Mac Demo和课程三类交付。改变基座、引入其他训练路线或扩大任务核心范围需先确认。

@@ -1,0 +1,33 @@
+{
+  "session_id": "1796401716245416958",
+  "command": [
+    "/root/autodl-tmp/light-travel-env/bin/python",
+    "-u",
+    "-m",
+    "source_code.training.train_sft",
+    "--config",
+    "/root/autodl-tmp/minimind-travel-formal-v1/source_code/configs/sft_formal_v1.json",
+    "--execute",
+    "--run-dir",
+    "/root/autodl-tmp/minimind-travel-formal-v1/models/travel/formal-001",
+    "--hourly-rate-yuan",
+    "1.88",
+    "--no-cost-cap",
+    "--observed-start-utc",
+    "2026-12-04T14:41:01Z"
+  ],
+  "cwd": "/root/autodl-tmp/minimind-travel-formal-v1",
+  "wrapper_sha256": "2ad5013ce81829861e7986e6efb5fcdf62fef9d8609525b513ef5af99382d022",
+  "started_at_utc": "2026-12-04T16:28:36.245670+00:00",
+  "wrapper_pid": 5127,
+  "user_waived_cost_cap": true,
+  "hourly_rate_yuan": 1.88,
+  "observed_cost_start_utc": "2026-12-04T14:41:01Z",
+  "actual_rental_start_unknown": true,
+  "note": "Cost observation includes setup; not an actual bill. Training success requires the model process status and returned backups.",
+  "child_pid": 5128,
+  "process_state": "exited",
+  "returncode": 0,
+  "finished_at_utc": "2026-12-04T16:32:15.726171+00:00",
+  "wall_seconds": 219.48052354110405
+}

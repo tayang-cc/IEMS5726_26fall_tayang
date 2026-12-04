@@ -1,0 +1,1 @@
+{"status":"PASS","all_files_sha256_verified":80,"checkpoints_verified":4,"inference_checkpoints_strict_loaded":0,"latest_recovery_payload_loaded":false,"inference_loading_checked":false,"training_started_by_verifier":false,"note":"Checksum-only verification is not a Mac model-load receipt"}

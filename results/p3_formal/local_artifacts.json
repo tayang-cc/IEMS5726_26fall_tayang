@@ -1,0 +1,7 @@
+{
+  "run_directory": "/Users/tayang/Downloads/term1/IEMS5726/light-travel/models/travel/formal-001",
+  "best_inference_checkpoint": "checkpoints/group001000_epoch02_batch0000/weights.pth",
+  "all_four_versions_retained": true,
+  "Mac_SHA256_and_strict_load_passed": true,
+  "remote_instance_shutdown_reported_by_user": true
+}

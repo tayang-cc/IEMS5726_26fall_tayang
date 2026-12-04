@@ -1,0 +1,20 @@
+{
+  "python": "3.12.3",
+  "project_environment": "/root/autodl-tmp/light-travel-env",
+  "installed_versions": {
+    "torch": null,
+    "transformers": null,
+    "datasets": null,
+    "numpy": null,
+    "pyarrow": null,
+    "pandas": null,
+    "pydantic": null,
+    "jinja2": null,
+    "psutil": null,
+    "triton": null,
+    "nvidia-cusparselt-cu12": null
+  },
+  "code_and_data_present": true,
+  "training_run_directory_present": false,
+  "verified_wheel_files": 36
+}

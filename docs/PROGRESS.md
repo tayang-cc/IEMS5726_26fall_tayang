@@ -1,12 +1,12 @@
 # 项目进度
 
-最后更新：2026-12-04（Asia/Shanghai）。**P0、P1验收通过；P2本地准备通过；用户要求跳过独立smoke，现准备直接正式SFT。** 仅记录已发生的运行，不将计划写作结果。
+最后更新：2026-12-05（Asia/Shanghai）。**P0、P1验收通过；P2独立GPU smoke按用户要求跳过；P3正式SFT、全量回传与Mac验证技术验收通过。** 最终云账单待补；P4完整任务评估和P5应用尚未完成。用户已关闭实例，后续使用本地模型。第1–7节保留各阶段当时的检查记录，最新结果见第8节；仅记录已发生的运行。
 
 ## 当前约束
 
 - 官方MiniMind-3 Dense full_sft为唯一训练起点，仅全参数领域SFT。
-- 没有Pretrain、tokenizer训练、任何RL或奖励模型；用户已自行启动AutoDL并授权连接与正式训练，不设预算上限，单价1.88元/小时；尚未启动训练、远端推送或发布。
-- 机器实测M1 Pro、32GiB；Mac CPU FP32默认推理，训练仅在后续获授权的AutoDL。
+- 没有Pretrain、tokenizer训练、任何RL或奖励模型；用户已自行启动AutoDL并授权正式SFT，不设预算上限，单价1.88元/小时；已完成2000条/2epoch全参数SFT，尚未远端推送或发布。
+- 机器实测M1 Pro、32GiB；Mac CPU FP32默认推理，本轮训练实际只在获授权的AutoDL RTX4090上进行。
 - 首城北京，单人一日、2–4景点，已有100个POI；未扩大到酒店/多城/订票。
 
 ## 1. 工作区与本地环境检查：完成
@@ -46,7 +46,7 @@
 - [x] IMPLEMENTATION_PLAN.md给出P1–P7的模块、依赖、日期、测试、Go/No-Go、降级与交付要求。
 - [x] source_code/的P1数据/环境/训练loader/测试已实现；application及P4/P5目录仍明确标注预留。
 - [x] Makefile/README提供实际可执行的下载、离线推理、协议检查和P0验收入口。
-- [x] 自训模型链接明确“尚未训练/发布”，没有虚假权重或效果。
+- [x] P0时自训模型链接明确“尚未训练/发布”；后续已更新为真实formal-001本地路径，仍未发布，没有虚假URL。
 - [x] 版本化训练权重、恢复状态/RNG、配置/tokenizer、Mac回传/SHA256、真实费用记录列为P2硬门槛。
 
 ## 5. P0验收与持续记录：完成
@@ -78,14 +78,16 @@
 
 P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_report.json、token_mask_report.json、snapshot_manifest.json、dataset_manifest.json及原始/渲染样本。全量数据位于本机data/processed与data/splits，SHA256与重建脚本均保存；细节见DATA_CARD.md。
 
-### 当前局限与调整
+### P1当时的局限与调整（正式数据更新见第8节）
 
 - 本轮100条为smoke，全部带一个以名称表达的必访点；正式数据还需扩展普通需求、排除条件和更多组合，不等于2000条正式训练集。
 - 同名子串可能先匹配另一景点，已改为完全名称匹配优先、再按ID稳定排序，并加入测试。
 - 3个高票价必访候选在本轮预算范围内未构成可行任务，丢弃并留记录；没有误标全局无解。
 - 3072的GPU显存/吞吐、训练费用与学习效果均未实测。CPU无梯度forward不是训练；没有val/test模型成功率。
 
-## 7. P2本地准备：验收通过，训练验收未完成
+## 7. P2本地准备：验收通过，独立GPU smoke后由用户取消
+
+以下为P2准备完成时的历史记录；本轮随后直接完成P3，不将P3冒充独立100条smoke。
 
 1. 已实现受限CUDA smoke入口，默认只预检；起点必须为固定官方full_sft哈希、63,912,192参数全部可训练，数据只接受冻结100 train/20 val。3072完整长度、1epoch、batch4、accumulation1、LR1e-5、seed42；没有正式训练/Pretrain/RL/随机起点入口。
 2. Linux CPython3.12/x86_64依赖单独跨平台解析，61包含PyTorch2.6.0/CUDA12.4，全部带SHA256；没有在Mac安装CUDA。Linux安装、实际驱动/GPU/BF16及训练显存仍待验证。
@@ -96,16 +98,36 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 7. `make p2-tests`实际20项通过；`make p2-verify`完整本地59项回归、47包依赖检查、compile、严格官方加载、120条独立mask通过。真实解包后用Python -S校验57文件，再在解包目录重新严格加载/检查120条，包内20项准备测试通过。
 8. 第一次解包CPU预检因Mac执行沙箱的OpenMP共享内存限制退出（error179）；失败日志与当次59项通过记录保存在`results/p2_preparation/attempt01_sandbox/`。随后在正常本地权限下重跑同一离线验收通过，没有修改模型/数据/算法来绕过，也没有启动训练。
 
-完整本地准备验收：`results/p2_preparation/acceptance.json`，状态明确为LOCAL_PREPARATION_PASS、p2_training_acceptance_complete=false；原P1的39项历史记录保留。云端操作见`docs/AUTODL_SMOKE.md`，全部云端命令仍标为待执行。
+完整本地准备验收：`results/p2_preparation/acceptance.json`，状态明确为LOCAL_PREPARATION_PASS、p2_training_acceptance_complete=false；原P1的39项历史记录保留。`docs/AUTODL_SMOKE.md`保留独立smoke说明；本次实际操作见`docs/DIRECT_FORMAL_SFT.md`。
 
-### 下一步：报价/预算确认后运行100条CUDA smoke
+### 原下一步计划（已由用户后续指示替代）
 
 先核对AutoDL实际卡型/显存/小时价和授权上限，再启动计费、上传/安装并做CUDA预检。真实训练日志、时间/显存/账单、全部关键版本/恢复状态回传、Mac严格加载与val试跑齐全后，才能标P2通过并决定P3规模。当前没有GPU吞吐、费用、loss或成功率结果，不直接运行上游默认pretrain入口。
 
-### 后续待外部核对（P2或最终提交前）
+### 远程依赖安装过程（历史，最终核验已通过）
+
+当前远程准备补充：用户要求停止本地离线依赖包方案，已停止本机下载及先前远程wheel下载。正式代码/数据和官方baseline均已在实例；项目venv `/root/autodl-tmp/light-travel-env` 为Python3.12.3，核心torch/transformers/datasets/numpy/pyarrow/pandas/pydantic/jinja2/psutil仍未安装，36个wheel仅下载并校验，不能算安装完成。实际清单见results/p3_formal/current_remote_dependencies.json。学术加速按用户提供官方说明执行后，对GitHub/HuggingFace均connection refused；未用于PyPI，原依赖版本不变。训练未启动，models/travel目录不存在。
+
+随后用户提供安装报错：清华源HTTPS read timeout。已确认pip check的绿色输出只针对当时已安装包，不能说明所需依赖齐全；升级项目pip24.0→26.3以支持断点重试，并将服务器缓存的36个包按原锁SHA256重新验证后成功安装。余下13包改为服务器端分段下载，未恢复本地依赖包方案，也未改训练依赖版本。所有安装阶段检查退出码，只有安装成功才继续pip check/版本与实际import/CUDA核验；仍未启动训练。诊断见results/p3_formal/install_error_diagnosis.json。
+
+以上两个安装中间状态已由完整61包安装、实际import/CUDA前向与正式训练结果更新，失败记录仍保留。用户明确取消预算上限并跳过独立smoke，不影响固定起点、数据隔离和备份要求。
+
+## 8. P3正式SFT、回传与Mac验证：技术验收通过（2026-12-05）
+
+1. **数据冻结**：formal-v1为2000 train/200 val/200 test请求；test无SFT轨迹，未用于训练、选模或模型推理。1400/300/300 train分别为常规/修复/可证明无解；加入400条普通无必访需求和679条带排除需求。保护初始heldout，所有规定跨split重叠为0；8690真实工具事件重放、2200条mask/shift和逐字节重建通过。最长2781 tokens，实际采用3072，不截断。manifest SHA256为`3edfc0c4e5477c450212d43012c6cc7b1ce4f8900fa17e3dfc5630c8055bac05`。
+2. **真实环境**：RTX4090 24564MiB、原生BF16，独立Python3.12.3 / torch2.6.0+cu124 / CUDA12.4，原Linux锁61包版本和哈希核验。缓存36包及同版本CUDA分发包先校验再复用，其余13包在服务器分段下载，未恢复Mac离线包方案。修复并发下载临时文件命名冲突后4项下载回归通过；总65项本地测试、22项云端准备测试和CUDA官方权重batch4×3072无梯度前向通过。
+3. **实际训练**：formal-001从未修改的官方full_sft开始，2epochs、batch4、accumulation1、LR1e-5、seed42、BF16，共1000次有效更新；12,288,000计算token、9,719,168文本token、1,419,690监督token，overflow=0，无NaN/OOM。北京时间00:28:36至00:32:15，进程219.4805秒；CUDA分配峰值7,044,913,664 bytes。
+4. **选模**：200条GPU val NLL依次为group0的0.694742、group1的0.475356、group500的0.023971、group1000的0.019217；按val选group1000，不读test。完整事件、1000行训练CSV、配置、精确代码和61包环境均归档。
+5. **关键权重保全**：step0、step1、epoch1和epoch2共4个目录，各有推理权重、完整FP32恢复状态、配置/tokenizer和SHA256。云端独立`/root/autodl-fs/light-travel/formal-001-backup-v1`及Mac均核验全部80源文件。最终本地目录`models/travel/formal-001/`，最佳`checkpoints/group001000_epoch02_batch0000/weights.pth`为137,682,949 bytes，SHA256 `ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e`。
+6. **Mac真实验证**：全部4个推理和4个恢复模型strict-load通过；已更新版本的全部90个参数optimizer状态分别为step1/500/1000且有限。89个推理tensor键数值与官方起点不同。CPU FP32的200条val NLL=0.019188189340436947，验证114.7505秒；3条首工具调用探针均可解析。首调用及token loss不等于完整规划成功率；CUDA连续/断点训练等价仍未实测。
+7. **费用与停机**：按用户单价1.88元/小时，训练进程时段折算0.1146元；首次成功SSH观察至训练结束约3.4853元，包含准备但不含更早开机、备份/回传，不能当总账单。实际租用开始和完整账单未知。全量回传后用户报告已关闭实例；Mac验证无需远程GPU，未重新连接或开机。
+
+技术验收`results/p3_formal/acceptance.json`为PASS，范围是正式SFT、备份回传和Mac验证；不是完整项目或任务成功率验收。模型说明见`MODEL_CARD_FORMAL_001.md`，证据索引见`results/p3_formal/README.md`。训练代码包commit为`25e08bcaf224fa7f012de6e10e15c2034e1e0850`，新验证/分析代码单独提交，原P0/P1/P2历史证据不覆盖。
+
+### 后续待外部核对
 
 - Blackboard准确截止时刻、组号/组队登记和AI使用规则；PDF只给12月17日。
-- AutoDL真实卡价/可用GPU及用户计费授权；尚未查询控制台/租卡。
+- 用户最终AutoDL账单；训练进程耗时不能替代整段租用费用。
 - 最终权重/衍生数据发布位置及用户授权；当前未发布。
 
 ## 阶段总览
@@ -115,7 +137,7 @@ P1完整验收证据：results/p1/acceptance.json、tests.json、split_replay_re
 | P0 | 完成，通过 | acceptance.json、SOURCE_AUDIT、真实原始探针 |
 | P1 | 完成，通过 | 100 POI、三工具、独立验证、100 train/20 val/20 test，39测试及完整验收证据 |
 | P2 | 本地准备通过；独立GPU smoke按用户要求跳过 | 保留原准备验收；不标为已完成GPU训练 |
-| P3 | 正式数据核验完成，云端环境准备中 | 2000/200/200、8690工具重放、2200 mask；待实际训练/备份/Mac val |
+| P3 | 技术验收PASS；最终账单待补 | 1000实际更新、4个完整版本、80文件哈希、全部推理/恢复加载、200条Mac val；acceptance.json |
 | P4 | 未开始 | 锁定test、E0–E3对照、真实指标/失败分析 |
 | P5 | 未开始 | 本地Planner/Arena/分析，实际工具事件与离线Demo |
 | P6–P7 | 未开始 | 模型链接、报告/视频/ZIP、VeriGuide和课程提交核对 |
