@@ -38,6 +38,7 @@ def runtime_identity():
     result = {"python": platform.python_version(), "system": platform.system(), "machine": platform.machine(),
               "packages": {p: importlib.metadata.version(p) for p in ["torch", "transformers", "datasets", "numpy", "pyarrow", "pydantic"]},
               "torch_cuda": torch.version.cuda, "cuda_available": torch.cuda.is_available()}
+    result["all_installed_packages"] = dict(sorted((d.metadata["Name"].lower(), d.version) for d in importlib.metadata.distributions() if d.metadata["Name"]))
     if torch.cuda.is_available():
         device = torch.cuda.get_device_properties(0)
         result.update(gpu_name=device.name, gpu_memory_bytes=device.total_memory, capability=list(torch.cuda.get_device_capability(0)),

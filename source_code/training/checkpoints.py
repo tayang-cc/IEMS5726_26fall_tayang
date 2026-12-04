@@ -108,6 +108,39 @@ def latest_checkpoint(run_dir):
     return path
 
 
+def recover_run_pointers(run_dir, identity):
+    """Under the run lock, finish a publish interrupted after directory rename.
+
+    Fully published directories are immutable and hash-verified. Hidden saving
+    directories are never considered. A corrupt existing pointer is not hidden
+    by silently falling back to another version.
+    """
+    root = Path(run_dir).resolve()
+    if (root / "latest.json").exists():
+        verify_checkpoint(latest_checkpoint(root), identity)
+    versions = []
+    for path in sorted((root / "checkpoints").glob("group*")):
+        if path.is_dir():
+            versions.append((path, verify_checkpoint(path, identity)))
+    if not versions:
+        raise ValueError("No complete checkpoint is available for recovery")
+    newest = max(versions, key=lambda item: item[1]["progress"]["group_step"])
+    trained = [item for item in versions if item[1]["progress"]["optimizer_updates"] > 0]
+    best = min(trained, key=lambda item: item[1]["validation_loss"]) if trained else None
+    repaired = []
+    for name, selected in [("latest.json", newest), ("best_trained.json", best)]:
+        if selected is None:
+            continue
+        path, manifest = selected
+        pointer = {"checkpoint": str(path.relative_to(root)), "manifest_sha256": file_sha(path / "manifest.json"),
+                   "validation_loss": manifest["validation_loss"], "optimizer_updates": manifest["progress"]["optimizer_updates"]}
+        target = root / name
+        if not target.exists() or json.loads(target.read_text()) != pointer:
+            atomic_json(target, pointer)
+            repaired.append(name)
+    return repaired
+
+
 def load_resume(path, identity):
     verify_checkpoint(path, identity)
     state = torch.load(Path(path) / "resume.pth", map_location="cpu", weights_only=True)

@@ -20,7 +20,7 @@ from pydantic import ValidationError
 from source_code.common import ROOT, digest, file_sha
 from source_code.training.backup import create_backup, verify_backup
 from source_code.training.bundle import create_bundle, verify_transfer
-from source_code.training.checkpoints import atomic_json, latest_checkpoint, load_resume, save_checkpoint, verify_checkpoint
+from source_code.training.checkpoints import atomic_json, latest_checkpoint, load_resume, recover_run_pointers, save_checkpoint, verify_checkpoint
 from source_code.training.config import BASE_SHA256, SmokeConfig, load_config, planned_groups
 from source_code.training.control import CostGuard, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock
 from source_code.training.metrics import masked_validation_loss
@@ -189,6 +189,23 @@ class CheckpointTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Another process"):
                 with run_lock(self.run):
                     pass
+
+    def test_interrupted_pointer_publish_recovers_newest_complete_version(self):
+        first = self.save()
+        def fail_latest(path, value):
+            if Path(path).name == "latest.json":
+                raise OSError("synthetic interruption after directory publish")
+            return atomic_json(path, value)
+        with patch("source_code.training.checkpoints.atomic_json", side_effect=fail_latest):
+            with self.assertRaisesRegex(OSError, "after directory"):
+                self.save(5, 1)
+        self.assertEqual(latest_checkpoint(self.run), first)
+        with run_lock(self.run):
+            self.assertEqual(recover_run_pointers(self.run, self.identity), ["latest.json", "best_trained.json"])
+            self.assertEqual(recover_run_pointers(self.run, self.identity), [])
+        restored = load_resume(latest_checkpoint(self.run), self.identity)
+        self.assertEqual(restored["progress"]["group_step"], 5)
+        self.assertTrue(first.is_dir())
 
     def test_second_backup_hashes_and_stale_destination_detection(self):
         self.save()

@@ -18,7 +18,7 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 import torch
 
 from source_code.common import ROOT, compact
-from source_code.training.checkpoints import append_event, atomic_json, latest_checkpoint, load_resume, save_checkpoint
+from source_code.training.checkpoints import append_event, atomic_json, latest_checkpoint, load_resume, recover_run_pointers, save_checkpoint
 from source_code.training.config import load_config, planned_groups
 from source_code.training.control import CostGuard, capture_rng, epoch_batches, learning_rate, require_training_device, restore_rng, run_lock, setup_seed
 from source_code.training.preflight import prepare
@@ -58,6 +58,9 @@ def execute(config, run_dir, guard, resume=False):
         if resume:
             if not context.exists() or json.loads(context.read_text())["identity"] != identity:
                 raise ValueError("Resume requires unchanged code/config/data/runtime")
+            repaired = recover_run_pointers(run_dir, identity)
+            if repaired:
+                append_event(run_dir / "events.jsonl", {"event": "recovered_published_checkpoint_pointers", "pointers": repaired})
             state = load_resume(latest_checkpoint(run_dir), identity)
             model.load_state_dict(state["model"], strict=True)
             optimizer.load_state_dict(state["optimizer"])
