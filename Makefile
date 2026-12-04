@@ -8,11 +8,14 @@ SFT_RUN ?= models/travel/formal-001
 P3_RESULTS ?= results/p3_formal
 P3_VAL_OUTPUT ?= $(LOCAL_RESULTS)/returned_model_validation.json
 P3_ACCEPTANCE_OUTPUT ?= $(LOCAL_RESULTS)/formal_run_acceptance.json
+EVAL_RUN ?= results/p4_test/test-001
+ANALYSIS_PYTHON ?= .venv-analysis/bin/python
 
 .PHONY: download p0-verify protocol-check smoke-cpu smoke-mps-fp32 smoke-mps-fp16 environment compile
 .PHONY: p1-snapshot p1-data p1-verify test demo-tools
 .PHONY: p2-preflight p2-tests p2-bundle p2-verify
 .PHONY: p3-summary p3-checkpoints p3-val p3-verify
+.PHONY: p4-freeze p4-run p4-summary p4-plots
 
 download:
 	$(PYTHON) source_code/scripts/download_p0_assets.py
@@ -78,3 +81,16 @@ p3-val:
 
 p3-verify:
 	$(PYTHON) -m source_code.scripts.verify_formal_run --directory $(SFT_RUN) --validation $(P3_VAL_OUTPUT) --metrics $(P3_RESULTS)/training_metrics.json --output $(P3_ACCEPTANCE_OUTPUT)
+
+# Freeze before test; subsequent runs check exact source/config/data identities.
+p4-freeze:
+	$(PYTHON) -m source_code.evaluation.runner freeze --split test --output $(EVAL_RUN)
+
+p4-run:
+	$(PYTHON) -u -m source_code.evaluation.runner run --output $(EVAL_RUN)
+
+p4-summary:
+	$(PYTHON) -m source_code.evaluation.runner summarize --output $(EVAL_RUN)
+
+p4-plots:
+	MPLCONFIGDIR=$(CURDIR)/.cache/matplotlib $(ANALYSIS_PYTHON) -m source_code.visualization.plot_results --training $(P3_RESULTS) --evaluation $(EVAL_RUN) --output $(EVAL_RUN)/figures

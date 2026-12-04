@@ -1,0 +1,3 @@
+# Preserve exact upstream/source-snapshot bytes and Matplotlib-generated SVGs.
+results/**/source_snapshot/** -whitespace
+results/**/figures/*.svg -whitespace

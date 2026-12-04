@@ -1,0 +1,275 @@
+{
+  "producer": "offline_expert",
+  "final": {
+    "status": "ok",
+    "attraction_ids": [
+      "BJ0028",
+      "BJ0019",
+      "BJ0031"
+    ],
+    "total_cost": 4066,
+    "finish": "15:28"
+  },
+  "events": [
+    {
+      "step": 1,
+      "name": "search_attractions",
+      "arguments": {
+        "city": "北京",
+        "query": "",
+        "categories": [
+          "nature",
+          "art"
+        ],
+        "max_price": 46500,
+        "limit": 4
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "category": "nature",
+            "price": 1000
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "category": "nature",
+            "price": 0
+          },
+          {
+            "id": "BJ0031",
+            "name": "朝阳公园",
+            "category": "nature",
+            "price": 0
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "name": "get_attraction",
+      "arguments": {
+        "ids": [
+          "BJ0019",
+          "BJ0027",
+          "BJ0028",
+          "BJ0031"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "attractions": [
+          {
+            "id": "BJ0019",
+            "name": "景山公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 120,
+            "lat": 39.932136,
+            "lon": 116.402966
+          },
+          {
+            "id": "BJ0027",
+            "name": "香山公园",
+            "price": 1000,
+            "open": "06:00",
+            "close": "19:30",
+            "stay": 180,
+            "lat": 39.995693,
+            "lon": 116.194051
+          },
+          {
+            "id": "BJ0028",
+            "name": "北海公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "21:00",
+            "stay": 150,
+            "lat": 39.934167,
+            "lon": 116.395006
+          },
+          {
+            "id": "BJ0031",
+            "name": "朝阳公园",
+            "price": 0,
+            "open": "06:00",
+            "close": "22:00",
+            "stay": 150,
+            "lat": 39.950002,
+            "lon": 116.489114
+          }
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "name": "create_itinerary",
+      "arguments": {
+        "attraction_ids": [
+          "BJ0028",
+          "BJ0019",
+          "BJ0031"
+        ],
+        "start_time": "08:00",
+        "end_time": "18:00",
+        "budget": 46500
+      },
+      "result": {
+        "ok": true,
+        "itinerary": {
+          "city": "北京",
+          "ids": [
+            "BJ0028",
+            "BJ0019",
+            "BJ0031"
+          ],
+          "visits": [
+            {
+              "id": "BJ0028",
+              "start": "08:00",
+              "end": "10:30",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0019",
+              "start": "10:37",
+              "end": "12:37",
+              "ticket": 0
+            },
+            {
+              "id": "BJ0031",
+              "start": "12:58",
+              "end": "15:28",
+              "ticket": 0
+            }
+          ],
+          "legs": [
+            {
+              "from": "BJ0028",
+              "to": "BJ0019",
+              "minutes": 7,
+              "cost": 1344
+            },
+            {
+              "from": "BJ0019",
+              "to": "BJ0031",
+              "minutes": 21,
+              "cost": 2722
+            }
+          ],
+          "cost": {
+            "tickets": 0,
+            "transport": 4066,
+            "total": 4066
+          },
+          "finish": "15:28",
+          "transport_estimated": true,
+          "snapshot": "2026.08.2"
+        },
+        "preferences_covered": [
+          "nature"
+        ]
+      }
+    }
+  ],
+  "generations": [],
+  "termination": "EXPERT_FINAL",
+  "assessment": {
+    "valid": true,
+    "error": null,
+    "plan": {
+      "city": "北京",
+      "ids": [
+        "BJ0028",
+        "BJ0019",
+        "BJ0031"
+      ],
+      "visits": [
+        {
+          "id": "BJ0028",
+          "start": "08:00",
+          "end": "10:30",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0019",
+          "start": "10:37",
+          "end": "12:37",
+          "ticket": 0
+        },
+        {
+          "id": "BJ0031",
+          "start": "12:58",
+          "end": "15:28",
+          "ticket": 0
+        }
+      ],
+      "legs": [
+        {
+          "from": "BJ0028",
+          "to": "BJ0019",
+          "minutes": 7,
+          "cost": 1344
+        },
+        {
+          "from": "BJ0019",
+          "to": "BJ0031",
+          "minutes": 21,
+          "cost": 2722
+        }
+      ],
+      "cost": {
+        "tickets": 0,
+        "transport": 4066,
+        "total": 4066
+      },
+      "finish": "15:28",
+      "transport_estimated": true,
+      "snapshot": "2026.08.2"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "computed_cost": {
+        "tickets": 0,
+        "transport": 4066,
+        "total": 4066
+      },
+      "preferences_covered": [
+        "nature"
+      ],
+      "preferences_requested": [
+        "nature",
+        "art"
+      ],
+      "budget_satisfied": true,
+      "time_satisfied": true
+    }
+  },
+  "seconds": 0.0008833749452605844,
+  "generated_tokens": 0,
+  "expert_search": {
+    "ids": [
+      "BJ0028",
+      "BJ0019",
+      "BJ0031"
+    ],
+    "enumerated": 24,
+    "feasible_sequences": 24,
+    "scope": "declared_candidates_only",
+    "globally_infeasible": false
+  },
+  "task_id": "task-01f64dd95758a6b2",
+  "mode": "E0",
+  "identity_sha256": "0a7852c338b18cd405a337f774282ad2b12cc2fafe82858ef576b8f1d3cf2f04"
+}

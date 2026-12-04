@@ -1,0 +1,23 @@
+{
+  "status": "P1_candidate_only_not_executed",
+  "method": "full_parameter_domain_sft",
+  "from_weight": "full_sft",
+  "base_checkpoint": "models/official/minimind3/full_sft_768.pth",
+  "base_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "model_config": "source_code/configs/minimind3.json",
+  "train_data": "data/splits/smoke-v1/native_sft/train.jsonl",
+  "validation_data": "data/splits/smoke-v1/native_sft/val.jsonl",
+  "dataset_class": "source_code.training.dataset.FixedSFTDataset",
+  "data_manifest": "data/splits/smoke-v1/manifest.json",
+  "max_seq_len": 3072,
+  "epochs": 1,
+  "batch_size": 4,
+  "accumulation_steps": 1,
+  "learning_rate": 0.00001,
+  "seed": 42,
+  "precision_policy": "Verify native CUDA BF16; otherwise FP16 with GradScaler",
+  "required_saves": ["immutable_step_and_epoch_inference_weights", "optimizer_scaler_rng_resume_state", "tokenizer_and_model_config", "source_and_data_hashes", "training_and_validation_logs", "Mac_verified_backup"],
+  "paid_gpu_authorized": false,
+  "training_started": false,
+  "note": "A P2 CUDA wrapper, memory/throughput measurement and explicit rental authorization are still required. This file never launches training."
+}

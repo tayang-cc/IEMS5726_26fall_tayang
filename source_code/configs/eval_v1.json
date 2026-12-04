@@ -1,0 +1,23 @@
+{
+  "version": "full-task-v1",
+  "seed": 42,
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 4,
+  "do_sample": false,
+  "open_thinking": false,
+  "max_tool_calls": 5,
+  "max_assistant_turns": 6,
+  "max_new_tokens_per_turn": 256,
+  "max_generated_tokens": 1536,
+  "max_context_tokens": 4096,
+  "task_timeout_seconds": 120,
+  "dataset_directory": "data/splits/formal-v1",
+  "dataset_manifest_sha256": "3edfc0c4e5477c450212d43012c6cc7b1ce4f8900fa17e3dfc5630c8055bac05",
+  "database": "data/processed/beijing-100-v1/travel.sqlite",
+  "official_weight": "models/official/minimind3/full_sft_768.pth",
+  "official_weight_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "sft_weight": "models/travel/formal-001/checkpoints/group001000_epoch02_batch0000/weights.pth",
+  "sft_weight_sha256": "ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e",
+  "e3_policy": "finalize_latest_valid_create_or_observed_global_proof_v1"
+}

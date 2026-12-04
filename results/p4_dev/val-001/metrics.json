@@ -1,0 +1,646 @@
+{
+  "identity_sha256": "0a7852c338b18cd405a337f774282ad2b12cc2fafe82858ef576b8f1d3cf2f04",
+  "split": "val",
+  "oracle_used_only_for_posthoc_scoring": null,
+  "modes": {
+    "E0": {
+      "tasks": 6,
+      "all_task_correct": {
+        "numerator": 6,
+        "denominator": 6,
+        "fraction": 1.0
+      },
+      "feasible_task_success": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1.0
+      },
+      "infeasible_correct_refusal": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "valid_final_json": {
+        "numerator": 6,
+        "denominator": 6,
+        "fraction": 1.0
+      },
+      "tool_json_valid": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "known_tool_name": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "typed_arguments_valid": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "executed_tool_ok": {
+        "numerator": 22,
+        "denominator": 23,
+        "fraction": 0.9565217391304348
+      },
+      "budget_satisfied_all_feasible": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1.0
+      },
+      "time_satisfied_all_feasible": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1.0
+      },
+      "preference_full_coverage_all_feasible": {
+        "numerator": 3,
+        "denominator": 5,
+        "fraction": 0.6
+      },
+      "preference_full_coverage_valid_plans": {
+        "numerator": 3,
+        "denominator": 5,
+        "fraction": 0.6
+      },
+      "latency_seconds_excludes_load_warmup": {
+        "mean": 0.003613770784189304,
+        "median": 0.0011239584418945014,
+        "p95": 0.012289718462852761
+      },
+      "generated_tokens": {
+        "mean": 0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "tool_calls": {
+        "mean": 3.8333333333333335,
+        "median": 4.0,
+        "p95": 4.0
+      },
+      "tool_error_counts": {
+        "CONSTRAINT_VIOLATION": 1
+      },
+      "failure_counts": {},
+      "task_timeout": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "system_finalizations": 0,
+      "strata_all_task_correct": {
+        "excluded:False": {
+          "numerator": 4,
+          "denominator": 4,
+          "fraction": 1.0
+        },
+        "excluded:True": {
+          "numerator": 2,
+          "denominator": 2,
+          "fraction": 1.0
+        },
+        "kind:infeasible": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        },
+        "kind:regular": {
+          "numerator": 4,
+          "denominator": 4,
+          "fraction": 1.0
+        },
+        "kind:repair": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        },
+        "mandatory:False": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        },
+        "mandatory:True": {
+          "numerator": 5,
+          "denominator": 5,
+          "fraction": 1.0
+        },
+        "preference:art": {
+          "numerator": 2,
+          "denominator": 2,
+          "fraction": 1.0
+        },
+        "preference:culture": {
+          "numerator": 4,
+          "denominator": 4,
+          "fraction": 1.0
+        },
+        "preference:nature": {
+          "numerator": 2,
+          "denominator": 2,
+          "fraction": 1.0
+        },
+        "stops:2": {
+          "numerator": 3,
+          "denominator": 3,
+          "fraction": 1.0
+        },
+        "stops:3": {
+          "numerator": 2,
+          "denominator": 2,
+          "fraction": 1.0
+        },
+        "stops:4": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        }
+      }
+    },
+    "E1": {
+      "tasks": 6,
+      "all_task_correct": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "feasible_task_success": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0.0
+      },
+      "infeasible_correct_refusal": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0.0
+      },
+      "valid_final_json": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "tool_json_valid": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1.0
+      },
+      "known_tool_name": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      },
+      "typed_arguments_valid": {
+        "numerator": 2,
+        "denominator": 7,
+        "fraction": 0.2857142857142857
+      },
+      "executed_tool_ok": {
+        "numerator": 2,
+        "denominator": 3,
+        "fraction": 0.6666666666666666
+      },
+      "budget_satisfied_all_feasible": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0.0
+      },
+      "time_satisfied_all_feasible": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0.0
+      },
+      "preference_full_coverage_all_feasible": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0.0
+      },
+      "preference_full_coverage_valid_plans": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "latency_seconds_excludes_load_warmup": {
+        "mean": 2.194833125201209,
+        "median": 0.782701458549127,
+        "p95": 5.2978300310787745
+      },
+      "generated_tokens": {
+        "mean": 129.5,
+        "median": 46.0,
+        "p95": 307.75
+      },
+      "tool_calls": {
+        "mean": 0.5,
+        "median": 0.0,
+        "p95": 1.75
+      },
+      "tool_error_counts": {
+        "INVALID_ARGUMENTS": 1
+      },
+      "failure_counts": {
+        "INVALID_FINAL_JSON": 6
+      },
+      "task_timeout": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "system_finalizations": 0,
+      "strata_all_task_correct": {
+        "excluded:False": {
+          "numerator": 0,
+          "denominator": 4,
+          "fraction": 0.0
+        },
+        "excluded:True": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "kind:infeasible": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "kind:regular": {
+          "numerator": 0,
+          "denominator": 4,
+          "fraction": 0.0
+        },
+        "kind:repair": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:False": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:True": {
+          "numerator": 0,
+          "denominator": 5,
+          "fraction": 0.0
+        },
+        "preference:art": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "preference:culture": {
+          "numerator": 0,
+          "denominator": 4,
+          "fraction": 0.0
+        },
+        "preference:nature": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:2": {
+          "numerator": 0,
+          "denominator": 3,
+          "fraction": 0.0
+        },
+        "stops:3": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:4": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        }
+      }
+    },
+    "E2": {
+      "tasks": 6,
+      "all_task_correct": {
+        "numerator": 3,
+        "denominator": 6,
+        "fraction": 0.5
+      },
+      "feasible_task_success": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "infeasible_correct_refusal": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "valid_final_json": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      },
+      "tool_json_valid": {
+        "numerator": 30,
+        "denominator": 30,
+        "fraction": 1.0
+      },
+      "known_tool_name": {
+        "numerator": 30,
+        "denominator": 30,
+        "fraction": 1.0
+      },
+      "typed_arguments_valid": {
+        "numerator": 28,
+        "denominator": 30,
+        "fraction": 0.9333333333333333
+      },
+      "executed_tool_ok": {
+        "numerator": 19,
+        "denominator": 28,
+        "fraction": 0.6785714285714286
+      },
+      "budget_satisfied_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "time_satisfied_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "preference_full_coverage_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "preference_full_coverage_valid_plans": {
+        "numerator": 2,
+        "denominator": 2,
+        "fraction": 1.0
+      },
+      "latency_seconds_excludes_load_warmup": {
+        "mean": 7.561485215167825,
+        "median": 8.075919062481262,
+        "p95": 8.77364300028421
+      },
+      "generated_tokens": {
+        "mean": 374.3333333333333,
+        "median": 389.5,
+        "p95": 435.25
+      },
+      "tool_calls": {
+        "mean": 4.666666666666667,
+        "median": 5.0,
+        "p95": 5.0
+      },
+      "tool_error_counts": {
+        "CONSTRAINT_MISMATCH": 1,
+        "CONSTRAINT_VIOLATION": 3,
+        "INVALID_ARGUMENTS": 2,
+        "REPEATED_CALL": 3
+      },
+      "failure_counts": {
+        "INVALID_FINAL_JSON": 2,
+        "UNSUPPORTED_INFEASIBILITY": 1
+      },
+      "task_timeout": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "system_finalizations": 0,
+      "strata_all_task_correct": {
+        "excluded:False": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "excluded:True": {
+          "numerator": 1,
+          "denominator": 2,
+          "fraction": 0.5
+        },
+        "kind:infeasible": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        },
+        "kind:regular": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "kind:repair": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:False": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:True": {
+          "numerator": 3,
+          "denominator": 5,
+          "fraction": 0.6
+        },
+        "preference:art": {
+          "numerator": 1,
+          "denominator": 2,
+          "fraction": 0.5
+        },
+        "preference:culture": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "preference:nature": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:2": {
+          "numerator": 3,
+          "denominator": 3,
+          "fraction": 1.0
+        },
+        "stops:3": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:4": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        }
+      }
+    },
+    "E3": {
+      "tasks": 6,
+      "all_task_correct": {
+        "numerator": 3,
+        "denominator": 6,
+        "fraction": 0.5
+      },
+      "feasible_task_success": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "infeasible_correct_refusal": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "valid_final_json": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      },
+      "tool_json_valid": {
+        "numerator": 30,
+        "denominator": 30,
+        "fraction": 1.0
+      },
+      "known_tool_name": {
+        "numerator": 30,
+        "denominator": 30,
+        "fraction": 1.0
+      },
+      "typed_arguments_valid": {
+        "numerator": 28,
+        "denominator": 30,
+        "fraction": 0.9333333333333333
+      },
+      "executed_tool_ok": {
+        "numerator": 19,
+        "denominator": 28,
+        "fraction": 0.6785714285714286
+      },
+      "budget_satisfied_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "time_satisfied_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "preference_full_coverage_all_feasible": {
+        "numerator": 2,
+        "denominator": 5,
+        "fraction": 0.4
+      },
+      "preference_full_coverage_valid_plans": {
+        "numerator": 2,
+        "denominator": 2,
+        "fraction": 1.0
+      },
+      "latency_seconds_excludes_load_warmup": {
+        "mean": 7.561785992991645,
+        "median": 8.076244124444202,
+        "p95": 8.77393686506548
+      },
+      "generated_tokens": {
+        "mean": 374.3333333333333,
+        "median": 389.5,
+        "p95": 435.25
+      },
+      "tool_calls": {
+        "mean": 4.666666666666667,
+        "median": 5.0,
+        "p95": 5.0
+      },
+      "tool_error_counts": {
+        "CONSTRAINT_MISMATCH": 1,
+        "CONSTRAINT_VIOLATION": 3,
+        "INVALID_ARGUMENTS": 2,
+        "REPEATED_CALL": 3
+      },
+      "failure_counts": {
+        "INVALID_FINAL_JSON": 2,
+        "UNSUPPORTED_INFEASIBILITY": 1
+      },
+      "task_timeout": {
+        "numerator": 0,
+        "denominator": 6,
+        "fraction": 0.0
+      },
+      "system_finalizations": 0,
+      "strata_all_task_correct": {
+        "excluded:False": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "excluded:True": {
+          "numerator": 1,
+          "denominator": 2,
+          "fraction": 0.5
+        },
+        "kind:infeasible": {
+          "numerator": 1,
+          "denominator": 1,
+          "fraction": 1.0
+        },
+        "kind:regular": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "kind:repair": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:False": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        },
+        "mandatory:True": {
+          "numerator": 3,
+          "denominator": 5,
+          "fraction": 0.6
+        },
+        "preference:art": {
+          "numerator": 1,
+          "denominator": 2,
+          "fraction": 0.5
+        },
+        "preference:culture": {
+          "numerator": 2,
+          "denominator": 4,
+          "fraction": 0.5
+        },
+        "preference:nature": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:2": {
+          "numerator": 3,
+          "denominator": 3,
+          "fraction": 1.0
+        },
+        "stops:3": {
+          "numerator": 0,
+          "denominator": 2,
+          "fraction": 0.0
+        },
+        "stops:4": {
+          "numerator": 0,
+          "denominator": 1,
+          "fraction": 0.0
+        }
+      }
+    }
+  },
+  "limits": [
+    "E0 uses a request-derived restricted candidate pool; it is not a model score",
+    "E3 reuses E2 inference and only finalizes observed tool-supported results",
+    "Static snapshot and estimated inter-POI transport; no real travel-time accuracy claim"
+  ]
+}

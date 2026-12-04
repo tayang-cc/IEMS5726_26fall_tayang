@@ -1,0 +1,25 @@
+{
+  "device": "cpu",
+  "dtype": "float32",
+  "weight_sha256": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+  "load_seconds": 0.9726687500951812,
+  "warmup": {
+    "prompt": "<|im_start|>user\n你好<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "input_tokens": 18,
+    "generated_token_ids": [
+      1968,
+      1364,
+      463,
+      357,
+      468,
+      1136,
+      3968,
+      615
+    ],
+    "generated_tokens": 8,
+    "raw_output": "你好！我是通义千问",
+    "ended_with_eos": false,
+    "seconds": 0.09154808393213898
+  },
+  "threads": 4
+}

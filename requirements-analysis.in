@@ -1,0 +1,3 @@
+# Separate plotting environment; does not alter the 47-package Mac inference env.
+numpy==1.26.4
+matplotlib==3.10.1

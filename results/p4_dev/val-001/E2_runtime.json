@@ -1,0 +1,25 @@
+{
+  "device": "cpu",
+  "dtype": "float32",
+  "weight_sha256": "ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e",
+  "load_seconds": 0.9574057919671759,
+  "warmup": {
+    "prompt": "<|im_start|>user\n你好<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "input_tokens": 18,
+    "generated_token_ids": [
+      1602,
+      36,
+      1114,
+      541,
+      442,
+      1152,
+      401,
+      2122
+    ],
+    "generated_tokens": 8,
+    "raw_output": "Hello! How can I assist you today",
+    "ended_with_eos": false,
+    "seconds": 0.08732520893681794
+  },
+  "threads": 4
+}

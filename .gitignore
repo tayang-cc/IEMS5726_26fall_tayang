@@ -1,5 +1,6 @@
 # Local environments, downloaded upstream repositories, models and source data
 .venv/
+.venv-analysis/
 .cache/
 third_party/
 models/
