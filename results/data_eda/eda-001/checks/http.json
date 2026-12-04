@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "responses": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "bytes": 147,
+      "type": "application/json"
+    },
+    {
+      "path": "/api/dataset/eda",
+      "status": 200,
+      "bytes": 10136,
+      "type": "application/json"
+    },
+    {
+      "path": "/api/dataset/figures/01_data_lineage",
+      "status": 200,
+      "bytes": 128204,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/02_cleaning_decisions",
+      "status": 200,
+      "bytes": 78410,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/03_poi_profile",
+      "status": 200,
+      "bytes": 159983,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/04_task_distributions",
+      "status": 200,
+      "bytes": 141838,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/05_token_supervision",
+      "status": 200,
+      "bytes": 106973,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/06_tool_trajectories",
+      "status": 200,
+      "bytes": 105231,
+      "type": "image/svg+xml"
+    },
+    {
+      "path": "/api/dataset/figures/07_native_representation",
+      "status": 200,
+      "bytes": 80626,
+      "type": "image/svg+xml"
+    }
+  ],
+  "unknown_figure_status": 404
+}

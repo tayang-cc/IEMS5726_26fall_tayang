@@ -42,3 +42,14 @@ Original runtime Vue license copies are in
 are documented in [DEPLOYMENT](../../docs/DEPLOYMENT.md) and
 [application README](../../application/README.md). No AutoDL restart, extra SFT,
 model/data publication or remote push occurred.
+
+## Data EDA extension / 2026-12-05
+
+`browser-003` checks the first EDA build; `browser-004` verifies the final formatted
+build. Both preserve actual Planner/Arena regression and all three data tabs with
+seven SVG figures. Desktop1440px/mobile390px, no page exceptions, HTTP errors or
+unexpected external requests. New screenshots include source/process, requests,
+training representation and mobile data views. The original acceptance remains
+historical; consolidated new evidence is in
+`results/data_eda/eda-001/acceptance.json`, with85 tests,26 byte-identical rebuilt
+artifacts and unchanged frozen source/data. See [DATA_EDA](../../docs/DATA_EDA.md).

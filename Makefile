@@ -11,6 +11,7 @@ P3_ACCEPTANCE_OUTPUT ?= $(LOCAL_RESULTS)/formal_run_acceptance.json
 EVAL_RUN ?= results/p4_test/test-001
 ANALYSIS_PYTHON ?= .venv-analysis/bin/python
 APP_PYTHON ?= .venv-app/bin/python
+EDA_RUN ?= results/data_eda/eda-001
 
 .PHONY: download p0-verify protocol-check smoke-cpu smoke-mps-fp32 smoke-mps-fp16 environment compile
 .PHONY: p1-snapshot p1-data p1-verify test demo-tools
@@ -18,6 +19,7 @@ APP_PYTHON ?= .venv-app/bin/python
 .PHONY: p3-summary p3-checkpoints p3-val p3-verify
 .PHONY: p4-freeze p4-run p4-summary p4-plots
 .PHONY: app-build app
+.PHONY: data-eda data-eda-plots data-eda-verify
 
 download:
 	$(PYTHON) source_code/scripts/download_p0_assets.py
@@ -102,3 +104,13 @@ app-build:
 
 app:
 	$(APP_PYTHON) -m uvicorn application.backend.app:app --host 127.0.0.1 --port 8000
+
+# Post-hoc data evidence only: no model weights, inference or training.
+data-eda:
+	$(PYTHON) -m source_code.data_pipeline.audit_data --output $(EDA_RUN)
+
+data-eda-plots:
+	MPLCONFIGDIR=$(CURDIR)/.cache/matplotlib $(ANALYSIS_PYTHON) -m source_code.visualization.plot_data_eda --directory $(EDA_RUN)
+
+data-eda-verify:
+	$(PYTHON) -m source_code.data_pipeline.verify_eda --directory $(EDA_RUN)

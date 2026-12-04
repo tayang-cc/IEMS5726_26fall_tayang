@@ -23,6 +23,9 @@ from source_code.inference.adapter import MiniMindAdapter
 
 CONFIG = json.loads((ROOT / "source_code/configs/eval_v1.json").read_text())
 EVALUATION = ROOT / "results/p4_test/test-001"
+EDA = ROOT / "results/data_eda/eda-001"
+EDA_FIGURES = {"01_data_lineage", "02_cleaning_decisions", "03_poi_profile", "04_task_distributions",
+               "05_token_supervision", "06_tool_trajectories", "07_native_representation"}
 STORE = SnapshotStore.from_sqlite(ROOT / CONFIG["database"])
 DATA_MANIFEST_FILE = ROOT / CONFIG["dataset_directory"] / "manifest.json"
 if file_sha(DATA_MANIFEST_FILE) != CONFIG["dataset_manifest_sha256"]:
@@ -143,6 +146,22 @@ def dataset_stats():
 def metrics():
     return {"training": load_json(ROOT / "results/p3_formal/training_metrics.json"),
             "evaluation": load_json(EVALUATION / "metrics.json"), "evaluation_id": "test-001"}
+
+
+@app.get("/api/dataset/eda")
+def dataset_eda():
+    return {"run_id": "eda-001", "summary": load_json(EDA / "summary.json"),
+            "representation": load_json(EDA / "representation.json")}
+
+
+@app.get("/api/dataset/figures/{name}")
+def data_figure(name: str):
+    if name not in EDA_FIGURES:
+        raise HTTPException(404, "Unknown data figure")
+    path = EDA / "figures" / f"{name}.svg"
+    if not path.is_file():
+        raise HTTPException(404, "Generate the versioned EDA figures first")
+    return FileResponse(path, media_type="image/svg+xml")
 
 
 @app.get("/api/replays")

@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "summary.json": "02ca50ae6d95ff270b1907adcac5f8c63e01489b657df358a6df4f6e9d248444",
+    "representation.json": "58a1ea2e141dde7a94c53320f24bd823f1f1a0ba04efa8f2713af1d9b9e09d79",
+    "source_profile.csv": "3692f63e92bb9469985503bf6c1dbb8db9141d640e208326c6d6fdaaa6c31027",
+    "poi_profile.csv": "a497d8273f92d20df053d40252d8ba7ae1030a247502b4e615d580ac8a936812",
+    "task_profile.csv": "bd52a822813e46b19c8b8962203245e35586f2a1555ff4cc3e524c473e7b9138",
+    "token_profile.csv": "0bcb9ad406512a652d6f708d8760999b6becd6975d89dc521e8995f817595636",
+    "tool_events.csv": "3dfd6c346cfc0d3ec99003eda63e9acfb9267d1854853c3aff08dd39479cfa5e",
+    "sample_token_mask.csv": "606660caa58e08e34009029b3f222158d8bfaccbc3bd7ef8b1a8d4af63c402f5"
+  },
+  "renderer_sha256": "036a2e628b5ba320402978eac8472b1eac746f064aa0353e2d0f149fed116b7f",
+  "analysis_lock_sha256": "38199c91d2a2c6dda92cb7942daae006e95ce438b0d31a552856331f2cf3c4bf",
+  "figures": {
+    "figures/01_data_lineage.png": "7bbac2a255e7628e9e389bfa6f84007d56f6144822f43c9d90be39130af9df9a",
+    "figures/01_data_lineage.svg": "ff14fa4baddba7aa73747751d6b8dae7d4f9040e69a344b914802257bd6b9510",
+    "figures/02_cleaning_decisions.png": "9ad4080d92c8a7edc73e5aca5d6426de9c50a48db1590e81f32163fb92f93d56",
+    "figures/02_cleaning_decisions.svg": "2eed60cbc64ee5e6d63d8e4d71a22a7e225e2091be18b9b769ec0e38bcfdfb09",
+    "figures/03_poi_profile.png": "503e11b59e949cbdd660301d5bc254e9e222f5be2b29e87df19443b9d00cbd35",
+    "figures/03_poi_profile.svg": "d5eb407fa8830d8c0cdaf601d0035be55f50b6bbd7329cd9cb7794f841b87fd6",
+    "figures/04_task_distributions.png": "6c962424b1fb99f9fa79004ee2df5f1715e80e8c498af08ba43b9e0f76b2e0e0",
+    "figures/04_task_distributions.svg": "ee2f175e83e9b1ec1ed6afa160fb5830b11268f0400207bea0e025f578e41803",
+    "figures/05_token_supervision.png": "e056e8f3183322621ee92b27dfdd24a73ce8535107885377cc5a463cfe5756bf",
+    "figures/05_token_supervision.svg": "b0d9883141448b4a143f6d65bdfe22954255d39f50b231ba95c1d2b8c7ceb4ba",
+    "figures/06_tool_trajectories.png": "c4c2782c5859f061250dd8078c1d9ea855b41431975a6e372e20511f3266a384",
+    "figures/06_tool_trajectories.svg": "b27d569db379f33b2990ee6e84314dccbc6ad0e2a28e09256342ff836d2a711f",
+    "figures/07_native_representation.png": "36280dbdf8b800bd2758d00bbe08cf653b40923fc2129683780feae267035a20",
+    "figures/07_native_representation.svg": "6bd178241b85c6ddbd404499f848a28148c9336fa4af82872e6619ec46c8e327"
+  },
+  "titles": {
+    "01_data_lineage": "Where the data came from",
+    "02_cleaning_decisions": "Source selection and exclusions",
+    "03_poi_profile": "Attraction coverage, prices, stays and coordinates",
+    "04_task_distributions": "Synthetic request composition and constraints",
+    "05_token_supervision": "Sequence lengths and actual training supervision",
+    "06_tool_trajectories": "Saved expert tool exchanges",
+    "07_native_representation": "A real sample: roles, token IDs and loss mask"
+  }
+}

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import ResultCard from "./ResultCard.vue";
+import DataExplorer from "./DataExplorer.vue";
 import { api, money, type Constraints, type Poi, type Trace } from "./types";
 
 const tab = ref("planner"),
@@ -429,6 +430,7 @@ const rate = (r: any) =>
               }}</strong>
             </article>
           </div>
+          <DataExplorer />
           <div class="analytics-grid">
             <article class="panel padded">
               <span class="eyebrow">DATASET EXPLORER</span>
@@ -513,7 +515,7 @@ const rate = (r: any) =>
               >
               <h2>Task outcomes, with denominators.</h2>
               <div class="table-scroll">
-                <table>
+                <table class="evaluation-table">
                   <thead>
                     <tr>
                       <th>Mode</th>

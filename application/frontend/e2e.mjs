@@ -149,7 +149,7 @@ try {
     `[...document.querySelectorAll('nav button')].find(b=>b.textContent.includes('Data & Experiments')).click()`,
   );
   await waitFor(
-    `document.querySelectorAll('table tbody tr').length===4 && [...document.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`,
+    `document.querySelectorAll('.evaluation-table tbody tr').length===4 && document.querySelectorAll('.eda-figure img').length===3 && [...document.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`,
   );
   const analyticsText = await evaluate(
     `document.querySelector('main').innerText`,
@@ -157,6 +157,16 @@ try {
   if (!analyticsText.includes("49/170") || !analyticsText.includes("23/30"))
     throw new Error("Actual test denominators missing");
   shots.push(await screenshot("analytics"));
+  for (const [label, count, expected] of [
+    ["Requests & tools", 2, "Constructed requests"],
+    ["Training representation", 2, "346 assistant targets"],
+  ]) {
+    await evaluate(`[...document.querySelectorAll('.eda-tabs button')].find(b=>b.textContent.includes(${JSON.stringify(label)})).click()`);
+    await waitFor(`document.querySelectorAll('.eda-figure img').length===${count} && [...document.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`);
+    const text = await evaluate(`document.querySelector('.data-explorer').innerText`);
+    if (!text.includes(expected)) throw new Error("EDA content missing: " + expected);
+    shots.push(await screenshot(label === "Requests & tools" ? "data_requests" : "data_representation"));
+  }
   await send("Emulation.setDeviceMetricsOverride", {
     width: 390,
     height: 844,
@@ -175,6 +185,15 @@ try {
       "Mobile horizontal overflow: " + JSON.stringify(dimensions),
     );
   shots.push(await screenshot("planner_mobile"));
+  await evaluate(`[...document.querySelectorAll('nav button')].find(b=>b.textContent.includes('Data & Experiments')).click()`);
+  await waitFor(`document.querySelectorAll('.eda-figure img').length===3 && [...document.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`);
+  for (const label of ["Source & processing", "Requests & tools", "Training representation"]) {
+    await evaluate(`[...document.querySelectorAll('.eda-tabs button')].find(b=>b.textContent.includes(${JSON.stringify(label)})).click()`);
+    await waitFor(`[...document.querySelectorAll('img')].every(i=>i.complete&&i.naturalWidth>0)`);
+    const size = await evaluate(`({width:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth})`);
+    if (size.scroll > size.width + 1) throw new Error("Mobile EDA overflow: " + label);
+  }
+  shots.push(await screenshot("data_mobile"));
   const external = requests.filter(
     (url) =>
       !url.startsWith("http://127.0.0.1:8000/") &&

@@ -1,0 +1,53 @@
+{
+  "version": "data-eda-v1",
+  "inputs": {
+    "data/processed/beijing-100-v1/manifest.json": "3131d05b9df8ce64b10f71916b48ea4d83c03d6ffe80fffebee55a1325651891",
+    "data/processed/beijing-100-v1/travel.sqlite": "cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a",
+    "data/raw/chinatravel/ChinaTravel_sandbox_zh.zip": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+    "data/splits/formal-v1/manifest.json": "3edfc0c4e5477c450212d43012c6cc7b1ce4f8900fa17e3dfc5630c8055bac05",
+    "data/splits/formal-v1/metadata/train.jsonl": "059c6a3d4c9c3b14259f161a3d8c94d4739e1c8620c7f591e1fd766a83ccd660",
+    "data/splits/formal-v1/metadata/val.jsonl": "3f6edc2a2e37d5a9803f44dd3dd5b36022ba2cebaf24edb85c6cbd89b8b2e9a1",
+    "data/splits/formal-v1/native_sft/train.jsonl": "49e8da15708132daa7c71a2729df2187b77992ec72e1a45bec27a128917fbdc2",
+    "data/splits/formal-v1/native_sft/val.jsonl": "e7e496eca04111737120026a876af1ac531b8ad82705f9c067290425f65be2d6",
+    "data/splits/formal-v1/tasks/test.jsonl": "f288af1919343ff58d4bfed2ee9d708af2ee5877014a263a796078eff6fa5d58",
+    "data/splits/formal-v1/tasks/train.jsonl": "ed400b0ea45c9e82e3041e9304e74fede9a84b4c62cda71ea0a5a812b0e0aa11",
+    "data/splits/formal-v1/tasks/val.jsonl": "fe3060c018ada56555eed7a37161394fb25ae8f822830c49824294c19e337ae1",
+    "results/p3_formal/data_verification.json": "adc2ee1e9866cb98a3e767a8acee7ef209676613929cb57f202564baabbe0172",
+    "results/p3_formal/token_mask_report.json": "9f3e8ca17c1d31a827049aaa089d47750370bee3d28d0aa9cb1b2039eb20a04a",
+    "results/p4_test/test-001/frozen.json": "c1dfee9d6f50aef97fb6e3348122e23c0d0f2f7b25804d9c2b6f466e4486b8c8",
+    "source_code/configs/data_v1.json": "e5a2565cb236c3231527f3465ed7427ed74d703fcf99979a3c4701095474f640",
+    "source_code/vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "source_code/vendor/minimind/model/tokenizer_config.json": "d7cd6a60c9f191c4f9ffec69b2eb289ad2f960366724f328b681ae1e46e4c110"
+  },
+  "producer_source_hashes": {
+    "source_code/data_pipeline/audit_data.py": "4b251b2fa16a60004a10091d7eaa14b05360632f8950d34fbb549c56c2368ee6",
+    "source_code/training/dataset.py": "a5073a477539f4faab3c94278133cbac1c951842ad8376f08baa591c3b1fe607",
+    "source_code/data_pipeline/check_sft.py": "c0cd7c29290d71bb21fbd87a07ee34ceb013e160dfcbd42c0c06a9b03cdf91a0",
+    "source_code/data_pipeline/build_snapshot.py": "8334300f6e85f20b09321294636c96a2a833c8a55445e7bd99328b3d669ac23d",
+    "source_code/data_pipeline/generate_formal.py": "259ffccb6560d7e46bc935978e9e4378c994005a13d3383a75532dd1508b7d33",
+    "source_code/common.py": "a0dca159a5a470fab95d902802bb42bed296601982ec9c6da1bd7d0b5006bb39",
+    "source_code/data_pipeline/verify_eda.py": "b18549876641b2f3e239b100c30b5f9d863f2b6eee9232a0098b67bc356b1fc7",
+    "source_code/visualization/plot_data_eda.py": "036a2e628b5ba320402978eac8472b1eac746f064aa0353e2d0f149fed116b7f",
+    "requirements-mac.lock": "98f639919bc70b8db0b010fdc39de8b50c54d98b2a177bf23bbb01f610f410c5",
+    "requirements-analysis.lock": "38199c91d2a2c6dda92cb7942daae006e95ce438b0d31a552856331f2cf3c4bf"
+  },
+  "artifacts": {
+    "cleaning_decisions.csv": "d3db90cec9171c2c91f5c4299862769c76709cf8434ac127017081db0709ddbc",
+    "historical_integrity.json": "b5c902739f17d85ad22002199bf41445021a452d8c5678a92ae889a6c7253d81",
+    "native_rendered_example.txt": "3323bb1240cbfb3a86182334464a087a276800f51a6f6f12c76dbee273100bdc",
+    "native_sft_example.json": "47be7ca22e12c5e55ccc27b25f7a688e6a232d529c15823286d1169bb6ac4a5a",
+    "poi_profile.csv": "a497d8273f92d20df053d40252d8ba7ae1030a247502b4e615d580ac8a936812",
+    "representation.json": "58a1ea2e141dde7a94c53320f24bd823f1f1a0ba04efa8f2713af1d9b9e09d79",
+    "sample_token_mask.csv": "606660caa58e08e34009029b3f222158d8bfaccbc3bd7ef8b1a8d4af63c402f5",
+    "source_profile.csv": "3692f63e92bb9469985503bf6c1dbb8db9141d640e208326c6d6fdaaa6c31027",
+    "summary.json": "02ca50ae6d95ff270b1907adcac5f8c63e01489b657df358a6df4f6e9d248444",
+    "task_profile.csv": "bd52a822813e46b19c8b8962203245e35586f2a1555ff4cc3e524c473e7b9138",
+    "token_profile.csv": "0bcb9ad406512a652d6f708d8760999b6becd6975d89dc521e8995f817595636",
+    "tool_events.csv": "3dfd6c346cfc0d3ec99003eda63e9acfb9267d1854853c3aff08dd39479cfa5e"
+  },
+  "project_commit_before_eda": "1d8e6cb5e3477916db2dffbe677e3ff8f879eb30",
+  "input_files_preserved": true,
+  "network_used": false,
+  "model_weights_loaded": false,
+  "training_started": false
+}

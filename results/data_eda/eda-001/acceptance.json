@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "scope": "posthoc data provenance/preprocessing/representation EDA and local Analytics integration",
+  "checks": {
+    "status": "PASS",
+    "tables": {
+      "source_profile.csv": 335,
+      "cleaning_decisions.csv": 335,
+      "poi_profile.csv": 100,
+      "task_profile.csv": 2400,
+      "token_profile.csv": 2200,
+      "tool_events.csv": 8690,
+      "sample_token_mask.csv": 3072
+    },
+    "figure_files": 14,
+    "figure_sets": 7,
+    "original_frozen_source_files_unchanged": 75,
+    "input_files_unchanged": 17,
+    "test_expert_sft_rows": 0,
+    "training_started": false,
+    "model_inference_started": false
+  },
+  "tests": {
+    "tests": 85,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "seconds": 2.925173708004877
+  },
+  "reproduction_byte_identical_files": 26,
+  "browser_evidence": {
+    "path": "results/p5_app/browser-004/acceptance.json",
+    "sha256": "e2a8b6fe23e9b82680ea5c60cf5b9217f67846e1fdb08e5c4336279d81020c18",
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "all_three_eda_tabs_observed": true,
+    "javascript_exceptions": 0,
+    "http_errors": 0,
+    "external_page_requests": 0,
+    "screenshots": [
+      "planner_live.png",
+      "arena_replay.png",
+      "analytics.png",
+      "data_requests.png",
+      "data_representation.png",
+      "planner_mobile.png",
+      "data_mobile.png"
+    ],
+    "earlier_eda_check_preserved": "results/p5_app/browser-003/acceptance.json"
+  },
+  "figure_visual_inspection": {
+    "all_seven_sets_viewed": true,
+    "task_legend_overlap_corrected": true,
+    "positive_price_histogram_equal_width_bins": true
+  },
+  "document_local_links_exist": true,
+  "original_spec_pdf_hashes_unchanged": true,
+  "data_analysis": {
+    "network_used": false,
+    "model_weights_loaded": false,
+    "training_started": false,
+    "test_oracle_read": false
+  },
+  "additional_browser_regression": {
+    "existing_local_sft_live_inference": true,
+    "training_started": false,
+    "independent_test_rerun": false,
+    "cloud_gpu_used": false
+  },
+  "limits": [
+    "Static POI price/freshness/CRS unverified",
+    "Requests and expert labels are synthetic; transport is estimated",
+    "Shared POI snapshot is not an unseen-city test",
+    "Formal report/video/submission and failure-strata visualization remain separate work"
+  ],
+  "code_hashes": {
+    "application/backend/app.py": "33aeff6dcdcb52148f1bc05ebad3322430ee0627d36c8729fa45a1c8c79e9f7b",
+    "application/frontend/src/DataExplorer.vue": "a8ac36dfe4e8bd35359751e225e8ce06b5b21fb7af260d18b0f577ad8ba23782",
+    "application/frontend/src/App.vue": "816bd3e11b959235f1c421789eecba94453e3469b3627906968a49891d3be1f3",
+    "application/frontend/e2e.mjs": "2cee51937f2f750e39467b3e31e9fee15d62ea7d1c548d1f065edaaf9e12a1f7",
+    "Makefile": "9b4b1c3ba2e9e15f03e122cb7f31fe74f744fccaf57c51fe5b5abf8854d61966"
+  },
+  "evidence_hashes": {
+    "README.md": "7dcae69b7ea0bcfbe940e74847aa66f42f1a5d8615a3382ce8bf88e0d4b319a3",
+    "checks/build.json": "8f680b5a16c98320d30729fe727c96f0ffec1d28fdf8c5a0062802a2ebb9f56c",
+    "checks/http.json": "bd2d0311daa7267827d4cf6bd6ebf0f8c6a34ab44ba3e9de58d4472eec9ef8dc",
+    "checks/reproduction.json": "3b5df6e0b837bbcf7ad635376179cac2983a8bd85e37445b0ef311a7b13c4df7",
+    "checks/tests.json": "55e6d040c681faa723b565fd4de65abfd636816e0ed7fedefb67c374d7665fe3",
+    "checks/tests.log": "af4027f51756e69b662a331acbcf1f70290260d9fe3396ecf007130f71d50dd1",
+    "cleaning_decisions.csv": "d3db90cec9171c2c91f5c4299862769c76709cf8434ac127017081db0709ddbc",
+    "figure_manifest.json": "be0de360131beed85a5b65c64a09ba5d47ca0a1f5201f070842af53561f7b112",
+    "figures/01_data_lineage.png": "7bbac2a255e7628e9e389bfa6f84007d56f6144822f43c9d90be39130af9df9a",
+    "figures/01_data_lineage.svg": "ff14fa4baddba7aa73747751d6b8dae7d4f9040e69a344b914802257bd6b9510",
+    "figures/02_cleaning_decisions.png": "9ad4080d92c8a7edc73e5aca5d6426de9c50a48db1590e81f32163fb92f93d56",
+    "figures/02_cleaning_decisions.svg": "2eed60cbc64ee5e6d63d8e4d71a22a7e225e2091be18b9b769ec0e38bcfdfb09",
+    "figures/03_poi_profile.png": "503e11b59e949cbdd660301d5bc254e9e222f5be2b29e87df19443b9d00cbd35",
+    "figures/03_poi_profile.svg": "d5eb407fa8830d8c0cdaf601d0035be55f50b6bbd7329cd9cb7794f841b87fd6",
+    "figures/04_task_distributions.png": "6c962424b1fb99f9fa79004ee2df5f1715e80e8c498af08ba43b9e0f76b2e0e0",
+    "figures/04_task_distributions.svg": "ee2f175e83e9b1ec1ed6afa160fb5830b11268f0400207bea0e025f578e41803",
+    "figures/05_token_supervision.png": "e056e8f3183322621ee92b27dfdd24a73ce8535107885377cc5a463cfe5756bf",
+    "figures/05_token_supervision.svg": "b0d9883141448b4a143f6d65bdfe22954255d39f50b231ba95c1d2b8c7ceb4ba",
+    "figures/06_tool_trajectories.png": "c4c2782c5859f061250dd8078c1d9ea855b41431975a6e372e20511f3266a384",
+    "figures/06_tool_trajectories.svg": "b27d569db379f33b2990ee6e84314dccbc6ad0e2a28e09256342ff836d2a711f",
+    "figures/07_native_representation.png": "36280dbdf8b800bd2758d00bbe08cf653b40923fc2129683780feae267035a20",
+    "figures/07_native_representation.svg": "6bd178241b85c6ddbd404499f848a28148c9336fa4af82872e6619ec46c8e327",
+    "historical_integrity.json": "b5c902739f17d85ad22002199bf41445021a452d8c5678a92ae889a6c7253d81",
+    "manifest.json": "3e389ac724a5620f10a8abc6ba443eac6d28a91f2907aaa4bd56a39ce1236018",
+    "native_rendered_example.txt": "3323bb1240cbfb3a86182334464a087a276800f51a6f6f12c76dbee273100bdc",
+    "native_sft_example.json": "47be7ca22e12c5e55ccc27b25f7a688e6a232d529c15823286d1169bb6ac4a5a",
+    "poi_profile.csv": "a497d8273f92d20df053d40252d8ba7ae1030a247502b4e615d580ac8a936812",
+    "representation.json": "58a1ea2e141dde7a94c53320f24bd823f1f1a0ba04efa8f2713af1d9b9e09d79",
+    "sample_token_mask.csv": "606660caa58e08e34009029b3f222158d8bfaccbc3bd7ef8b1a8d4af63c402f5",
+    "source_profile.csv": "3692f63e92bb9469985503bf6c1dbb8db9141d640e208326c6d6fdaaa6c31027",
+    "summary.json": "02ca50ae6d95ff270b1907adcac5f8c63e01489b657df358a6df4f6e9d248444",
+    "task_profile.csv": "bd52a822813e46b19c8b8962203245e35586f2a1555ff4cc3e524c473e7b9138",
+    "token_profile.csv": "0bcb9ad406512a652d6f708d8760999b6becd6975d89dc521e8995f817595636",
+    "tool_events.csv": "3dfd6c346cfc0d3ec99003eda63e9acfb9267d1854853c3aff08dd39479cfa5e"
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "version": "data-eda-v1",
+  "purpose": "posthoc descriptive EDA and representation audit; no training/model inference",
+  "origin": {
+    "dataset": "LAMDA-NeSy/ChinaTravel-Sandbox",
+    "revision": "885c7dad143bf040238ddca263f4788d582ee0f4",
+    "release": "2026.08.2",
+    "license": "CC BY 4.0",
+    "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/tree/885c7dad143bf040238ddca263f4788d582ee0f4",
+    "raw_zip": "data/raw/chinatravel/ChinaTravel_sandbox_zh.zip",
+    "raw_zip_sha256": "42d95ff7b8f96574d0ee972ca77599258e4854a219617868caeb462b79c715bd",
+    "member": "database/attractions/beijing/attractions.csv",
+    "member_sha256": "e1f384acd54303041d386c8abf119ae16674841cda079cb248ce3aa3fdd7eddf",
+    "source_update_dates_known": false,
+    "coordinate_crs_verified": false,
+    "original_fields": [
+      "id",
+      "name",
+      "type",
+      "lat",
+      "lon",
+      "opentime",
+      "endtime",
+      "price",
+      "recommendmintime",
+      "recommendmaxtime"
+    ],
+    "real_snapshot_rows": 335,
+    "real_vs_constructed": {
+      "POIs": "published static source snapshot",
+      "requests": "project rule-based synthetic requests",
+      "SFT_trajectories": "offline expert choices with real local tool execution",
+      "transport": "project spherical-distance scenario estimates",
+      "MiniMind": "official tokenizer/template/model starting point",
+      "Agent_STAR": "method reference only; no data/code/weights used"
+    }
+  },
+  "cleaning": {
+    "stages": [
+      {
+        "stage": "Beijing source CSV",
+        "rows": 335
+      },
+      {
+        "stage": "Inside geographic bounds",
+        "rows": 247
+      },
+      {
+        "stage": "Mapped MVP categories",
+        "rows": 182
+      },
+      {
+        "stage": "Fixed selected snapshot",
+        "rows": 100
+      }
+    ],
+    "decisions": {
+      "category_outside_mvp": 65,
+      "eligible_not_selected": 82,
+      "outside_bbox": 88,
+      "selected": 100
+    },
+    "decision_rows": 335
+  },
+  "selection_policy": "round_robin_by_price_bucket_and_source_type_then_source_id",
+  "bbox": {
+    "south": 39.75,
+    "north": 40.1,
+    "west": 116.1,
+    "east": 116.65
+  },
+  "category_mapping": {
+    "历史古迹": "culture",
+    "博物馆/纪念馆": "culture",
+    "人文景观": "culture",
+    "文化旅游区": "culture",
+    "红色景点": "culture",
+    "大学校园": "culture",
+    "公园": "nature",
+    "自然风光": "nature",
+    "园林": "nature",
+    "美术馆/艺术馆": "art"
+  },
+  "category_quotas": {
+    "culture": 55,
+    "nature": 32,
+    "art": 13
+  },
+  "poi": {
+    "rows": 100,
+    "category_counts": {
+      "culture": 55,
+      "nature": 32,
+      "art": 13
+    },
+    "eligible_category_counts": {
+      "culture": 137,
+      "nature": 32,
+      "art": 13
+    },
+    "price_cents": {
+      "observed": 100,
+      "missing": 0,
+      "zero": 68,
+      "min": 0.0,
+      "p50": 0.0,
+      "p95": 9194.999999999989,
+      "max": 69800.0
+    },
+    "positive_price_cents": {
+      "observed": 32,
+      "missing": 0,
+      "zero": 0,
+      "min": 1000.0,
+      "p50": 3200.0,
+      "p95": 18585.0,
+      "max": 69800.0
+    },
+    "stay_minutes": {
+      "observed": 100,
+      "missing": 0,
+      "zero": 0,
+      "min": 30.0,
+      "p50": 90.0,
+      "p95": 180.0,
+      "max": 180.0
+    },
+    "raw_missing_fields": {
+      "id": 0,
+      "name": 0,
+      "type": 0,
+      "lat": 0,
+      "lon": 0,
+      "opentime": 0,
+      "endtime": 0,
+      "price": 0,
+      "recommendmintime": 0,
+      "recommendmaxtime": 0
+    },
+    "raw_duplicate_source_ids": 0,
+    "raw_duplicate_names": 0,
+    "invalid_raw_rows": 0,
+    "unknown_update_dates": 100,
+    "unverified_crs": 100,
+    "all_prices_currently_unverified": true
+  },
+  "transport": {
+    "directed_legs": 9900,
+    "policy": {
+      "version": "taxi_estimate_v1",
+      "earth_radius_m": 6371008.8,
+      "metres_per_minute": 500,
+      "buffer_minutes": 5,
+      "base_fare_cents": 1200,
+      "cents_per_km": 200,
+      "is_estimated": true,
+      "note": "Project scenario estimate, not a real taxi fare or road-navigation service. Only inter-attraction legs are included."
+    },
+    "duration_minutes": {
+      "observed": 9900,
+      "missing": 0,
+      "zero": 0,
+      "min": 6.0,
+      "p50": 23.0,
+      "p95": 49.0,
+      "max": 81.0
+    },
+    "cost_cents": {
+      "observed": 9900,
+      "missing": 0,
+      "zero": 0,
+      "min": 1201.0,
+      "p50": 2971.0,
+      "p95": 5530.0,
+      "max": 8799.0
+    },
+    "all_estimated": true
+  },
+  "splits": {
+    "train": {
+      "tasks": 2000,
+      "groups": 86,
+      "kind_counts": {
+        "infeasible": 300,
+        "regular": 1400,
+        "repair": 300
+      },
+      "stop_counts": {
+        "2": 730,
+        "3": 687,
+        "4": 583
+      },
+      "ordinary_requests": 400,
+      "with_required": 1600,
+      "with_exclusions": 679,
+      "preference_counts": {
+        "art": 728,
+        "culture": 1004,
+        "nature": 895
+      },
+      "budget_cents": {
+        "observed": 2000,
+        "missing": 0,
+        "zero": 147,
+        "min": 0.0,
+        "p50": 35450.0,
+        "p95": 66300.0,
+        "max": 69900.0
+      },
+      "window_minutes": {
+        "observed": 2000,
+        "missing": 0,
+        "zero": 0,
+        "min": 1.0,
+        "p50": 570.0,
+        "p95": 914.0,
+        "max": 1019.0
+      }
+    },
+    "val": {
+      "tasks": 200,
+      "groups": 29,
+      "kind_counts": {
+        "infeasible": 30,
+        "regular": 140,
+        "repair": 30
+      },
+      "stop_counts": {
+        "2": 83,
+        "3": 63,
+        "4": 54
+      },
+      "ordinary_requests": 40,
+      "with_required": 160,
+      "with_exclusions": 80,
+      "preference_counts": {
+        "art": 84,
+        "culture": 94,
+        "nature": 78
+      },
+      "budget_cents": {
+        "observed": 200,
+        "missing": 0,
+        "zero": 16,
+        "min": 0.0,
+        "p50": 37850.0,
+        "p95": 65915.0,
+        "max": 70000.0
+      },
+      "window_minutes": {
+        "observed": 200,
+        "missing": 0,
+        "zero": 0,
+        "min": 1.0,
+        "p50": 570.0,
+        "p95": 886.999999999999,
+        "max": 1004.0
+      }
+    },
+    "test": {
+      "tasks": 200,
+      "groups": 18,
+      "kind_counts": {
+        "infeasible": 30,
+        "regular": 140,
+        "repair": 30
+      },
+      "stop_counts": {
+        "2": 78,
+        "3": 68,
+        "4": 54
+      },
+      "ordinary_requests": 40,
+      "with_required": 160,
+      "with_exclusions": 72,
+      "preference_counts": {
+        "art": 55,
+        "culture": 138,
+        "nature": 76
+      },
+      "budget_cents": {
+        "observed": 200,
+        "missing": 0,
+        "zero": 17,
+        "min": 0.0,
+        "p50": 37750.0,
+        "p95": 68000.0,
+        "max": 69800.0
+      },
+      "window_minutes": {
+        "observed": 200,
+        "missing": 0,
+        "zero": 0,
+        "min": 1.0,
+        "p50": 585.0,
+        "p95": 914.0,
+        "max": 1004.0
+      }
+    }
+  },
+  "native_sft_rows": {
+    "train": 2000,
+    "val": 200,
+    "test": 0
+  },
+  "tools": {
+    "events": 8690,
+    "counts": {
+      "search_attractions": 3960,
+      "get_attraction": 2200,
+      "create_itinerary": 2530
+    },
+    "response_counts": {
+      "OK": 8030,
+      "UNKNOWN_ID": 170,
+      "CONSTRAINT_VIOLATION": 329,
+      "CONSTRAINT_MISMATCH": 160,
+      "TIME_EXCEEDED": 1
+    },
+    "producer": "offline_expert_not_model",
+    "negative_responses_are_intentional_training_examples": true
+  },
+  "tokens": {
+    "max_seq_len": 3072,
+    "compact_schema_tokens": 755,
+    "splits": {
+      "train": {
+        "rows": 2000,
+        "length": {
+          "min": 2153,
+          "p50": 2410.0,
+          "p95": 2668.1,
+          "p99": 2747.0,
+          "max": 2781
+        },
+        "nonpadding_text_tokens": 4859584,
+        "supervised_tokens": 709845,
+        "padded_compute_tokens_per_epoch": 6144000,
+        "text_token_utilization": 0.7909479166666666,
+        "truncation_at_candidate_lengths": {
+          "768": {
+            "count": 2000,
+            "rate": 1.0
+          },
+          "1024": {
+            "count": 2000,
+            "rate": 1.0
+          },
+          "1536": {
+            "count": 2000,
+            "rate": 1.0
+          },
+          "2048": {
+            "count": 2000,
+            "rate": 1.0
+          },
+          "3072": {
+            "count": 0,
+            "rate": 0.0
+          }
+        },
+        "tool_calls_distribution": {
+          "4": 1300,
+          "3": 400,
+          "5": 300
+        },
+        "fixed_preprocessing": true,
+        "independent_masks_passed": 2000
+      },
+      "val": {
+        "rows": 200,
+        "length": {
+          "min": 2184,
+          "p50": 2414.0,
+          "p95": 2706.1,
+          "p99": 2750.05,
+          "max": 2781
+        },
+        "nonpadding_text_tokens": 487574,
+        "supervised_tokens": 71038,
+        "padded_compute_tokens_per_epoch": 614400,
+        "text_token_utilization": 0.7935774739583333,
+        "truncation_at_candidate_lengths": {
+          "768": {
+            "count": 200,
+            "rate": 1.0
+          },
+          "1024": {
+            "count": 200,
+            "rate": 1.0
+          },
+          "1536": {
+            "count": 200,
+            "rate": 1.0
+          },
+          "2048": {
+            "count": 200,
+            "rate": 1.0
+          },
+          "3072": {
+            "count": 0,
+            "rate": 0.0
+          }
+        },
+        "tool_calls_distribution": {
+          "4": 130,
+          "5": 30,
+          "3": 40
+        },
+        "fixed_preprocessing": true,
+        "independent_masks_passed": 200
+      }
+    }
+  },
+  "split_overlap_audit": {
+    "train/val": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    },
+    "train/test": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    },
+    "val/test": {
+      "group": 0,
+      "task": 0,
+      "request": 0,
+      "utterance": 0,
+      "anchor": 0,
+      "template": 0,
+      "target_set": 0
+    }
+  },
+  "source_example": {
+    "name": "颐和园",
+    "source_row": 6,
+    "raw": {
+      "id": "4",
+      "name": "颐和园",
+      "type": "文化旅游区",
+      "lat": "40.008817",
+      "lon": "116.280234",
+      "opentime": "06:00",
+      "endtime": "20:00",
+      "price": "30.0",
+      "recommendmintime": "0.5",
+      "recommendmaxtime": "1.0"
+    },
+    "processed": {
+      "id": "BJ0004",
+      "source_id": 4,
+      "category": "culture",
+      "price_cents": 3000,
+      "open_minute": 360,
+      "close_minute": 1200,
+      "stay_minutes": 30,
+      "coordinate_crs": "unspecified_by_source",
+      "source_updated_at": null
+    }
+  },
+  "limits": [
+    "Static data has unknown per-POI freshness/CRS and unverified zero prices",
+    "Requests/trajectories are synthetic, not real traveler demand or human chat logs",
+    "Transport is estimated and excludes meals/hotels/first-last mile",
+    "Shared POI environment is not an unseen-city test; groups are fewer than tasks",
+    "These are descriptive data statistics, not model performance or causal findings"
+  ]
+}

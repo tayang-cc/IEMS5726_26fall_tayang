@@ -135,6 +135,23 @@ HTTP实际检查200 Replay、业务图表/统计、歧义提示、422非法输�
 无JS异常、HTTP错误或意外外部页面请求。实际截图检查后改进近邻标签，browser-001
 和最终browser-002均保留。证据索引见results/p5_app/README.md。
 
+## 已执行：冻结数据EDA与表示整理（2026-12-05）
+
+`make data-eda`、`make data-eda-plots`、`make data-eda-verify`，产物在
+`results/data_eda/eda-001/`；第二个全新目录 `results/local/eda-reproduction-001`
+重新运行采集/绘图，12份数据/表示文件及14份PNG/SVG逐字节相同。无网络采集、
+无模型权重加载、无训练/forward；只重新tokenize一条实际train样本并独立核对mask。
+本次导出7张明细CSV（335/335/100/2400/2200/8690/3072行）、JSON/模板例、
+7组图和哈希链，说明来源、过滤/配额、分币/分钟、合成需求、工具教学与原生监督。
+
+核心75项+新增EDA5项+请求5项共85测试通过，Vue类型检查/生产构建通过。
+HTTP检查本地9个端点和未知图404。`node application/frontend/e2e.mjs browser-003`
+在隔离Chrome158点击所有数据视图、加载7图、检查1440/390px布局，并回归一次
+已有SFT三点成功例（87.64元）；无JS异常、HTTP错误或外部页面请求。
+Vue源码格式化后重建的scope标识/资源hash改变，最终构建再次执行browser-004并通过，
+保留两轮记录。这些Demo推理不属于EDA统计，也没有重跑独立test。证据见EDA
+acceptance/checks与browser-003/004。原75冻结源码/配置、数据、模型及test结果不重写；GPU未开启。
+
 ## 后续每次SFT记录必须包含
 
 run_id、开始/结束时刻、项目与上游revision、base SHA256、所有配置、seed、数据/split/generator版本与哈希、样本数/非padding文本token/监督token/计算token、epoch/step/batch/accumulation/optimizer更新数、dtype和GPU信息、step time/峰值显存、loss/val、不可覆盖的epoch/step推理权重与恢复状态、SHA256、备份路径、Mac回传加载结果、GPU时长与真实账单。选模只用val，冻结后test单独建记录。

@@ -17,6 +17,7 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - [实施计划、目录结构与阶段门槛](docs/IMPLEMENTATION_PLAN.md)
 - [第三方归属](THIRD_PARTY_NOTICES.md)
 - [P1数据卡、单位、切分、token长度和复现](docs/DATA_CARD.md)
+- [数据EDA：来源、清洗、真实字段转换、合成与监督表示（7组图）](docs/DATA_EDA.md)
 - [AutoDL smoke上传、训练、恢复及Mac回传说明](docs/AUTODL_SMOKE.md)
 - [用户最新指定的直接正式SFT及真实环境记录](docs/DIRECT_FORMAL_SFT.md)
 - [本轮模型卡、权重哈希与加载](docs/MODEL_CARD_FORMAL_001.md)
@@ -28,6 +29,7 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - `results/p3_formal/`：正式2000/200/200数据、65项本地/22项云端准备测试、完整训练日志/CSV、Mac验证、4个恢复状态检查与acceptance.json；这是尚未做test时的历史P3记录。
 - `results/p4_test/test-001/`：冻结身份、800条真实E0–E3记录、2780工具事件重放、metrics/CSV、失败分析与PNG/SVG/PDF图表；P3之后实际执行的独立test。
 - `results/p5_app/`：构建/HTTP/真实模型/离线连接阻断检查、桌面/手机截图；此前失败也保留。
+- `results/data_eda/eda-001/`：冻结数据的7张统计表、原生表示样本、7组PNG/SVG图、输入/代码哈希及重建/测试/页面验收。
 
 根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
 

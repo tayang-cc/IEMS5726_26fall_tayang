@@ -1,0 +1,134 @@
+{
+  "task_id": "task-00150989479bc82d",
+  "split": "train",
+  "producer": "offline_expert_not_model",
+  "text_tokens": 2394,
+  "supervised_tokens": 346,
+  "padding_tokens": 678,
+  "max_length": 3072,
+  "messages": [
+    {
+      "role": "system",
+      "encoded_role": "system",
+      "start": 0,
+      "end_exclusive": 1067,
+      "tokens": 1067,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "user",
+      "encoded_role": "user",
+      "start": 1067,
+      "end_exclusive": 1132,
+      "tokens": 65,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "assistant",
+      "encoded_role": "assistant",
+      "start": 1132,
+      "end_exclusive": 1195,
+      "tokens": 63,
+      "supervised_tokens": 58
+    },
+    {
+      "role": "tool",
+      "encoded_role": "user",
+      "start": 1195,
+      "end_exclusive": 1260,
+      "tokens": 65,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "assistant",
+      "encoded_role": "assistant",
+      "start": 1260,
+      "end_exclusive": 1334,
+      "tokens": 74,
+      "supervised_tokens": 69
+    },
+    {
+      "role": "tool",
+      "encoded_role": "user",
+      "start": 1334,
+      "end_exclusive": 1506,
+      "tokens": 172,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "assistant",
+      "encoded_role": "assistant",
+      "start": 1506,
+      "end_exclusive": 1580,
+      "tokens": 74,
+      "supervised_tokens": 69
+    },
+    {
+      "role": "tool",
+      "encoded_role": "user",
+      "start": 1580,
+      "end_exclusive": 1980,
+      "tokens": 400,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "assistant",
+      "encoded_role": "assistant",
+      "start": 1980,
+      "end_exclusive": 2072,
+      "tokens": 92,
+      "supervised_tokens": 87
+    },
+    {
+      "role": "tool",
+      "encoded_role": "user",
+      "start": 2072,
+      "end_exclusive": 2326,
+      "tokens": 254,
+      "supervised_tokens": 0
+    },
+    {
+      "role": "assistant",
+      "encoded_role": "assistant",
+      "start": 2326,
+      "end_exclusive": 2394,
+      "tokens": 68,
+      "supervised_tokens": 63
+    }
+  ],
+  "roles": {
+    "system": 1067,
+    "user": 65,
+    "assistant": 371,
+    "tool": 891,
+    "padding": 678
+  },
+  "user_request": "我想一个人在北京逛一天。必须包含北京梨园剧场；时间从09:00到20:00；预算上限499.00元，只算门票和景点间交通；优先考虑历史文化；选2个景点。",
+  "first_call": {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": null,
+    "tools": null,
+    "tool_calls": "[{\"type\":\"function\",\"function\":{\"name\":\"search_attractions\",\"arguments\":{\"city\":\"北京\",\"query\":\"北京梨园剧场\",\"limit\":1}}}]"
+  },
+  "first_result": {
+    "role": "tool",
+    "content": "{\"ok\":true,\"attractions\":[{\"id\":\"BJ0163\",\"name\":\"北京梨园剧场\",\"category\":\"culture\",\"price\":8800}]}",
+    "reasoning_content": null,
+    "tools": null,
+    "tool_calls": null
+  },
+  "native_fields": [
+    "conversations",
+    "role",
+    "content",
+    "tools (JSON string)",
+    "tool_calls (JSON string)"
+  ],
+  "notes": [
+    "This is a real saved expert training example, not a model prediction",
+    "Tools are serialized natively; tool responses render inside user wrappers",
+    "Only assistant bodies and their EOS receive labels; headers/context/padding are ignored",
+    "Causal loss predicts labels[:,1:] from logits[:,:-1]; no model forward was run here"
+  ]
+}

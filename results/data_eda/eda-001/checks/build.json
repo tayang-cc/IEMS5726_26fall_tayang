@@ -1,0 +1,9 @@
+{
+  "production_build": "PASS",
+  "vue_type_check": "PASS",
+  "prettier_check": "PASS",
+  "assets": {
+    "application/frontend/dist/assets/index-DOVOHA4F.js": "9e9e7232c3765e555082d556916ff8232cfe386b68479d6b8778de3fd5269527",
+    "application/frontend/dist/assets/index-OuOtJkDD.css": "3e4e901577e5058da6da4f484f2ef7bf2bb6029f970e47bc2352649245e94fa2"
+  }
+}
