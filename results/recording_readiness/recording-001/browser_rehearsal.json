@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checked_at_utc": "2026-12-08T07:48:58.546Z",
+  "checks": [
+    "Chinese two-stop request parsed and run live",
+    "Failure badge and final CALL_LIMIT/INVALID_FINAL_JSON visible",
+    "Actual create error expanded to VISIT_COUNT",
+    "Restored confirmed three-stop Planner constraints",
+    "Live official/SFT same-request comparison visible"
+  ],
+  "screenshots": [
+    "planner_live_failure.png",
+    "arena_live_compare.png"
+  ],
+  "javascript_exceptions": [],
+  "unexpected_external_requests": [],
+  "screen_or_microphone_recorded": false
+}

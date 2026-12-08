@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "synthetic_fixture_only": true,
+  "real_screen_or_microphone_captured": false,
+  "actual_project_video_created": false,
+  "command": [
+    "/usr/bin/avconvert",
+    "--source",
+    "results/local/recording-export-fixture-001/synthetic-source.mov",
+    "--preset",
+    "Preset1920x1080",
+    "--output",
+    "results/local/recording-export-fixture-001/synthetic-output.mp4"
+  ],
+  "exit_code": 0,
+  "inspection": {
+    "duration_seconds": 2,
+    "video_tracks": 1,
+    "audio_tracks": 1,
+    "width": 640,
+    "height": 360
+  },
+  "output_ftyp_brand": "mp42",
+  "source_sha256": "758d7af21af598acfcf95a80317f07d7b7fd57eb35cf3d8d79b4becd54693de0",
+  "output_sha256": "6fa424ae1c4c9f79fdbeda93418bb095180fa2604ff3fc918018b1dc1a627e95",
+  "source_mov_preserved": true
+}

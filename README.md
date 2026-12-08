@@ -23,6 +23,8 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - [本轮模型卡、权重哈希与加载](docs/MODEL_CARD_FORMAL_001.md)
 - [完整任务评测协议与实际结果](docs/EVALUATION.md)
 - [Mac本地应用安装与运行](docs/DEPLOYMENT.md)
+- [自行录制视频：启动预检、成功/失败案例、录屏与MP4导出](docs/RECORDING_GUIDE.md)
+- [8分30秒录制流程与英文讲解稿](docs/DEMO_SCRIPT.md)
 - `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
 - `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
 - `results/p2_preparation/`：59项当前回归、包内20项准备测试、120条mask/strict-load预检、57文件上传清单/解包校验；CUDA和真实训练验收明确未完成。
@@ -30,6 +32,7 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - `results/p4_test/test-001/`：冻结身份、800条真实E0–E3记录、2780工具事件重放、metrics/CSV、失败分析与PNG/SVG/PDF图表；P3之后实际执行的独立test。
 - `results/p5_app/`：构建/HTTP/真实模型/离线连接阻断检查、桌面/手机截图；此前失败也保留。
 - `results/data_eda/eda-001/`：冻结数据的7张统计表、原生表示样本、7组PNG/SVG图、输入/代码哈希及重建/测试/页面验收。
+- `results/recording_readiness/recording-001/`：2026-12-08录制准备检查、真实Live成功/失败/对比、浏览器预演和系统MP4导出测试；不是最终演示视频。
 
 根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
 

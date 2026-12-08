@@ -20,6 +20,7 @@ EDA_RUN ?= results/data_eda/eda-001
 .PHONY: p4-freeze p4-run p4-summary p4-plots
 .PHONY: app-build app
 .PHONY: data-eda data-eda-plots data-eda-verify
+.PHONY: recording-check
 
 download:
 	$(PYTHON) source_code/scripts/download_p0_assets.py
@@ -114,3 +115,7 @@ data-eda-plots:
 
 data-eda-verify:
 	$(PYTHON) -m source_code.data_pipeline.verify_eda --directory $(EDA_RUN)
+
+# GET-only recording preflight; the Demo server must already be running.
+recording-check:
+	$(APP_PYTHON) -m application.backend.recording_check --output $(LOCAL_RESULTS)/recording_preflight.json

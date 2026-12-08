@@ -152,6 +152,25 @@ Vue源码格式化后重建的scope标识/资源hash改变，最终构建再次�
 保留两轮记录。这些Demo推理不属于EDA统计，也没有重跑独立test。证据见EDA
 acceptance/checks与browser-003/004。原75冻结源码/配置、数据、模型及test结果不重写；GPU未开启。
 
+## 已执行：自行录制视频准备复核（2026-12-08）
+
+重新启动本机FastAPI服务，`application.backend.verify_local`保存至
+`results/recording_readiness/recording-001/http/`：同输入官方/SFT比较真实执行，
+本次官方约1.96秒协议失败、SFT约5.17秒有效，三点87.64元/13:44。
+额外两点请求约9.36秒失败，内层VISIT_COUNT、最终CALL_LIMIT/INVALID_FINAL_JSON；
+完整原始响应保留。这些是录制预演，不是重跑独立test或新增效果实验。
+
+浏览器browser-005重验Planner、Replay、全部EDA/实验图与手机布局；另针对录制流程
+实际解析中文两点→生成失败→展开VISIT_COUNT→恢复三点→Live Compare，并存两张截图。
+新预检`make recording-check`只做本机19个GET与资产/冻结哈希，不推理或训练；
+状态TECHNICAL_READY，个人组号/声音/录屏授权和最终视频仍待用户操作。
+7项应用/预检助手测试通过，用户venv Python3.12.16/55包依赖检查通过。
+
+Mac原生avconvert在自行生成的2秒色块+音调样本上完成MOV→MP4，容器mp42、
+1视频轨/1音频轨、原MOV保留；合成样本非项目视频，未采集用户屏幕/麦克风。
+口播/点击稿、录屏/导出/回听清单已补齐。模型/数据/原75冻结源码不变，AutoDL未联系，
+无训练/发布/推送/课程提交；完整证据与人工待办在recording-001中。
+
 ## 后续每次SFT记录必须包含
 
 run_id、开始/结束时刻、项目与上游revision、base SHA256、所有配置、seed、数据/split/generator版本与哈希、样本数/非padding文本token/监督token/计算token、epoch/step/batch/accumulation/optimizer更新数、dtype和GPU信息、step time/峰值显存、loss/val、不可覆盖的epoch/step推理权重与恢复状态、SHA256、备份路径、Mac回传加载结果、GPU时长与真实账单。选模只用val，冻结后test单独建记录。

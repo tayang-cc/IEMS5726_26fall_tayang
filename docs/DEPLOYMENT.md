@@ -1,5 +1,7 @@
 # Mac本地应用
 
+自行录制视频请使用 [RECORDING_GUIDE.md](RECORDING_GUIDE.md) 与 [DEMO_SCRIPT.md](DEMO_SCRIPT.md)。2026-12-08已重新启动和预演全部数据视图、Live成功/失败/比较，新增只读预检 `make recording-check RUN_ID=你的新记录名`；新证据在 `results/recording_readiness/recording-001/`，旧验收保留。
+
 P5已通过生产构建、HTTP、真实模型及桌面/手机浏览器验收，证据见
 `results/p5_app/acceptance.json`、`http-003/`与`browser-002/`。应用在Mac推理，
 不需要AutoDL保持开机；完整独立test成功率及失败局限见EVALUATION.md。

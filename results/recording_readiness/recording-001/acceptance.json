@@ -1,0 +1,89 @@
+{
+  "status": "TECHNICAL_READY",
+  "checked_at_utc": "2026-12-08T07:55:38.074777+00:00",
+  "date_local": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "scope": "User can prepare/start recording after the explicitly pending personal checks; no final video has been produced",
+  "ready_for_course_submission": false,
+  "current_demo_url": "http://127.0.0.1:8000",
+  "runtime_assets_checks": "recording_preflight.json",
+  "get_checks_passed": 19,
+  "actual_venv_python": "3.12.16",
+  "app_dependencies": {
+    "packages": 55,
+    "pip_check": "PASS",
+    "new_dependencies_installed": false
+  },
+  "original_frozen_source_files_unchanged": 75,
+  "original_spec_pdf_unchanged": true,
+  "live_success": {
+    "model": "sft",
+    "ids": [
+      "BJ0001",
+      "BJ0003",
+      "BJ0004"
+    ],
+    "total_cents": 8764,
+    "finish": "13:44",
+    "source": "http/live_compare.json"
+  },
+  "live_failure": {
+    "source": "live_two_stop.json",
+    "valid": false,
+    "intermediate_violation": "VISIT_COUNT",
+    "termination": "CALL_LIMIT",
+    "final_error": "INVALID_FINAL_JSON"
+  },
+  "live_compare_both_models_executed": true,
+  "independent_test_rerun": false,
+  "runtime_model_weights_changed": false,
+  "full_browser_check": {
+    "path": "results/p5_app/browser-005/acceptance.json",
+    "sha256": "dc40f305220688d18ee4922768a8791d70a33ae3d1e97f9bbb4f125e6ccf7577",
+    "desktop_width": 1440,
+    "mobile_width": 390,
+    "all_seven_data_figures_loaded": true,
+    "page_exceptions": 0,
+    "http_errors": 0,
+    "external_page_requests": 0
+  },
+  "additional_recording_ui_rehearsal": "browser_rehearsal.json",
+  "helper_tests": {
+    "tests": 7,
+    "errors": 0,
+    "failures": 0,
+    "passed": true
+  },
+  "planned_duration_seconds": 510,
+  "planned_app_demonstration_seconds": 410,
+  "measured_final_video_duration_seconds": null,
+  "video_export_test": "video_export_check.json",
+  "synthetic_media_is_not_project_video": true,
+  "manual_checks_pending": [
+    "Confirm group number and member names",
+    "Test screen capture permission and chosen microphone with a short recording",
+    "Record and preview the actual video; confirm <=600 seconds, >50% real app demonstration and MP4 output"
+  ],
+  "final_video_created": false,
+  "user_screen_video_or_microphone_recorded": false,
+  "other_course_deliverables_pending": [
+    "formal report PDF",
+    "trained model download link",
+    "final source ZIP and clean extraction reproduction",
+    "actual signed VeriGuide receipt",
+    "course submission"
+  ],
+  "user_materials": {
+    "docs/RECORDING_GUIDE.md": "006767d71ced02ac605e39f99fdd0d4fb6cd07972dc805c49c62d1ecfe853023",
+    "docs/DEMO_SCRIPT.md": "7252be303f6d60dc907b4a8512d074abd2a7b732a3383fb6158eb777aa527299"
+  },
+  "producer_hashes": {
+    "application/backend/recording_check.py": "446e9f3ac0d85601dafd0f8851964825be17aeb015529e6ef8ab9dd65f74a454",
+    "application/backend/test_recording.py": "2854037a08d0eb74aa92f384fb5e95ffed5a30f9356b3a0ec68119e19e361cab",
+    "Makefile": "771e52477d11b7bb3426c8f39a1323597963f8805ceb6ad492fe2ad02597496a"
+  },
+  "personal_browser_session_used": false,
+  "training_started": false,
+  "remote_gpu_contacted": false,
+  "published_or_submitted": false
+}

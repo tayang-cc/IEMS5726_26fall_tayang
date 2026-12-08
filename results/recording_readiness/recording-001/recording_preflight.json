@@ -1,0 +1,139 @@
+{
+  "status": "TECHNICAL_READY",
+  "checked_at_utc": "2026-12-08T07:53:49.644891+00:00",
+  "scope": "Assets, saved evidence and localhost availability; no inference or actual recording",
+  "url": "http://127.0.0.1:8000",
+  "asset_hashes": {
+    "models/official/minimind3/full_sft_768.pth": "5b8c49f6c9d965092e651cafeeaeb8705558632b3fd4ac8ab319cbc5a3cbc4a0",
+    "models/travel/formal-001/checkpoints/group001000_epoch02_batch0000/weights.pth": "ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e",
+    "data/processed/beijing-100-v1/travel.sqlite": "cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a",
+    "data/splits/formal-v1/manifest.json": "3edfc0c4e5477c450212d43012c6cc7b1ce4f8900fa17e3dfc5630c8055bac05",
+    "source_code/vendor/minimind/model/tokenizer.json": "71f32c68cf63a15355a8fc171b7594b3d41870fe0ddb54fc6aefa55f73a4a668",
+    "results/p3_formal/training_metrics.json": "32dfcfb5133f293665572d5ca9b45563de9c4994921d46dc60806479290b0ad6",
+    "docs/RECORDING_GUIDE.md": "006767d71ced02ac605e39f99fdd0d4fb6cd07972dc805c49c62d1ecfe853023",
+    "docs/DEMO_SCRIPT.md": "7252be303f6d60dc907b4a8512d074abd2a7b732a3383fb6158eb777aa527299",
+    "application/frontend/dist/index.html": "0771f633bcebb7d40930b73495ea93dde27c50d25356619fb88de9a22dc32478",
+    "application/frontend/dist/assets/index-DOVOHA4F.js": "9e9e7232c3765e555082d556916ff8232cfe386b68479d6b8778de3fd5269527",
+    "application/frontend/dist/assets/index-OuOtJkDD.css": "3e4e901577e5058da6da4f484f2ef7bf2bb6029f970e47bc2352649245e94fa2"
+  },
+  "http": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "bytes": 163
+    },
+    {
+      "path": "/api/models",
+      "status": 200,
+      "bytes": 513
+    },
+    {
+      "path": "/api/dataset/stats",
+      "status": 200,
+      "bytes": 329802
+    },
+    {
+      "path": "/api/dataset/eda",
+      "status": 200,
+      "bytes": 10136
+    },
+    {
+      "path": "/api/metrics",
+      "status": 200,
+      "bytes": 14432
+    },
+    {
+      "path": "/api/replays/task-097cdac286e54f06",
+      "status": 200,
+      "bytes": 64960
+    },
+    {
+      "path": "/api/figures/training_loss",
+      "status": 200,
+      "bytes": 40867
+    },
+    {
+      "path": "/api/figures/task_success",
+      "status": 200,
+      "bytes": 10673
+    },
+    {
+      "path": "/api/figures/task_latency",
+      "status": 200,
+      "bytes": 8623
+    },
+    {
+      "path": "/api/dataset/figures/01_data_lineage",
+      "status": 200,
+      "bytes": 128204
+    },
+    {
+      "path": "/api/dataset/figures/02_cleaning_decisions",
+      "status": 200,
+      "bytes": 78410
+    },
+    {
+      "path": "/api/dataset/figures/03_poi_profile",
+      "status": 200,
+      "bytes": 159983
+    },
+    {
+      "path": "/api/dataset/figures/04_task_distributions",
+      "status": 200,
+      "bytes": 141838
+    },
+    {
+      "path": "/api/dataset/figures/05_token_supervision",
+      "status": 200,
+      "bytes": 106973
+    },
+    {
+      "path": "/api/dataset/figures/06_tool_trajectories",
+      "status": 200,
+      "bytes": 105231
+    },
+    {
+      "path": "/api/dataset/figures/07_native_representation",
+      "status": 200,
+      "bytes": 80626
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 539
+    },
+    {
+      "path": "/assets/index-DOVOHA4F.js",
+      "status": 200,
+      "bytes": 98615
+    },
+    {
+      "path": "/assets/index-OuOtJkDD.css",
+      "status": 200,
+      "bytes": 16562
+    }
+  ],
+  "eda_status": "PASS",
+  "frozen_source_files_unchanged": 75,
+  "replay_id": "task-097cdac286e54f06",
+  "environment": {
+    "python": "3.12.16",
+    "macos": "27.2.1",
+    "packages": {
+      "torch": "2.6.0",
+      "transformers": "4.57.6",
+      "fastapi": "0.165.1",
+      "uvicorn": "0.55.0"
+    },
+    "avconvert_available": true
+  },
+  "manual_checks_pending": [
+    "Confirm group number and member names",
+    "Test screen capture permission and chosen microphone with a short recording",
+    "Record and preview the actual video; confirm <=600 seconds, >50% real app demonstration and MP4 output"
+  ],
+  "model_inference_started": false,
+  "training_started": false,
+  "remote_gpu_contacted": false,
+  "final_video_created": false
+}

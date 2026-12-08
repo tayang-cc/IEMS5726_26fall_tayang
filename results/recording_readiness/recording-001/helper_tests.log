@@ -1,0 +1,12 @@
+test_missing_and_changed_assets_are_rejected (application.backend.test_recording.RecordingCheckTests.test_missing_and_changed_assets_are_rejected) ... ok
+test_only_localhost_without_credentials_is_accepted (application.backend.test_recording.RecordingCheckTests.test_only_localhost_without_credentials_is_accepted) ... ok
+test_explicit_money_time_count_are_exact (application.backend.test_requests.RequestTests.test_explicit_money_time_count_are_exact) ... ok
+test_impossible_time_window_is_rejected_by_schema (application.backend.test_requests.RequestTests.test_impossible_time_window_is_rejected_by_schema) ... ok
+test_mandatory_excluded_are_explicit_user_constraints (application.backend.test_requests.RequestTests.test_mandatory_excluded_are_explicit_user_constraints) ... ok
+test_missing_ambiguous_fields_are_not_guessed (application.backend.test_requests.RequestTests.test_missing_ambiguous_fields_are_not_guessed) ... ok
+test_normalized_request_uses_authoritative_fields (application.backend.test_requests.RequestTests.test_normalized_request_uses_authoritative_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
