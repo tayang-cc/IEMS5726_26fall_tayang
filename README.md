@@ -2,6 +2,13 @@
 
 CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
 
+源码仓库：[tayang-cc/IEMS5726_26fall_tayang](https://github.com/tayang-cc/IEMS5726_26fall_tayang)，默认分支`main`。仓库包含源码、前后端、依赖锁、文档、图表与实验记录，并保留原始实验提交历史。模型权重/恢复状态、原始下载数据、生成数据库/任务集、个人正式报告、视频和本地环境不包含在Git中；下载或重建步骤见下方文档。克隆代码本身不会提供自训模型，当前模型下载链接仍待补。
+
+```bash
+git clone https://github.com/tayang-cc/IEMS5726_26fall_tayang.git
+cd IEMS5726_26fall_tayang
+```
+
 **正式SFT、Mac回载、独立评测和本地Web Demo已验收，正式报告正文已完成。** 官方MiniMind-3起点、2000条/2epochs/1000有效更新，4个推理/恢复版本完整保留。200条独立test上SFT可行任务49/170（28.8%）、正确无解拒绝23/30；官方基线在当前严格协议下均为0。E3仅将正确拒绝提高到26/30，无可行规划增益。Planner/Arena/Analytics、HTTP、现场模型、1440px桌面及390px手机检查通过；核心75项和请求解析5项测试通过。规划质量仍有明显局限。12页英文报告PDF/DOCX已在本地生成并逐页检查，VeriGuide回执待用户附上；模型发布、最终视频、课程源码包复现和提交仍未完成。远程实例已关闭，后续无需云卡。
 
 当前工作区已准备好依赖和构建，可访问[本机Demo](http://127.0.0.1:8000)；重启用`make app`。首次安装/离线启动见[DEPLOYMENT](docs/DEPLOYMENT.md)。初始三景点示例经真实SFT及独立校验通过：故宫博物院→中国国家博物馆→颐和园，快照门票与估算交通共87.64元、13:44结束；这不是平均准确率承诺。

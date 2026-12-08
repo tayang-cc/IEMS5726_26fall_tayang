@@ -1,0 +1,37 @@
+{
+  "status": "PASS_REVIEWED",
+  "date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "repository": "https://github.com/tayang-cc/IEMS5726_26fall_tayang",
+  "remote_was_empty": true,
+  "visibility_observed": "public",
+  "visibility_changed": false,
+  "push_permission_confirmed": true,
+  "user_explicitly_requested_upload": true,
+  "baseline_head": "aaca6fa05d3cbedda5e63c2bfe154ec74abaab4e",
+  "baseline_commits": 11,
+  "historical_blobs_scanned": 1293,
+  "historical_bytes_scanned": 53177892,
+  "baseline_tracked_files": 1397,
+  "largest_history_blob_bytes": 15446638,
+  "pattern_matches_reviewed": 2,
+  "real_credentials_detected": 0,
+  "forbidden_tracked_paths": [],
+  "review_reasons": [
+    "Synthetic localhost credential URL in a URL-rejection unit test.",
+    "args.api_key variable reference in unmodified upstream source."
+  ],
+  "scan_report_sha256": "bff256bc309e15ab91787b1737c50d0d049347b029199bdd5d25090f635f3895",
+  "excluded": [
+    "model weights and recovery checkpoints",
+    "raw downloads and generated database/task files",
+    "personal report and cover identity",
+    "virtual environments, caches and node_modules",
+    "video recordings"
+  ],
+  "existing_history_preserved": true,
+  "frozen_evaluation_commit": "a7a4311f777fc8ac6cd3f0b286ff4d6160c30e7c",
+  "frozen_results_modified": false,
+  "course_submission_performed": false,
+  "model_publication_performed": false
+}
