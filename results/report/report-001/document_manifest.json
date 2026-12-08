@@ -1,0 +1,55 @@
+{
+  "document": "output/report/report-001/MiniMind_Travel_Report.docx",
+  "sha256": "b690a8f30ec529c923d885895b13aaead0c4594e4748a9341d9bc30828ec1cb0",
+  "native_footnotes": [
+    {
+      "id": 1,
+      "text": "jingyaogong and contributors, MiniMind, source commit 96de8920ad12d888fb5c1c8ab4a42065f4c2ed98 (2026), Apache License 2.0.",
+      "title": "Source repository",
+      "url": "https://github.com/jingyaogong/minimind/tree/96de8920ad12d888fb5c1c8ab4a42065f4c2ed98"
+    },
+    {
+      "id": 2,
+      "text": "Jie-Jing Shao et al., ChinaTravel sandbox dataset, release 2026.08.2; fixed revision 885c7dad143bf040238ddca263f4788d582ee0f4. Dataset license: CC BY 4.0.",
+      "title": "Published dataset",
+      "url": "https://huggingface.co/datasets/LAMDA-NeSy/ChinaTravel-Sandbox/tree/885c7dad143bf040238ddca263f4788d582ee0f4"
+    },
+    {
+      "id": 3,
+      "text": "Xixi Wu et al., Agent-STAR (2026), arXiv:2603.21972. Cited for the sampling and feasibility-checking methodology only.",
+      "title": "Research paper",
+      "url": "https://arxiv.org/abs/2603.21972"
+    },
+    {
+      "id": 4,
+      "text": "jingyaogong, MiniMind-3 PyTorch weights, revision edba70ec15e06bc4280fbb96ac3383d73a7eab91. The project starts from full_sft_768.pth.",
+      "title": "Official checkpoint",
+      "url": "https://huggingface.co/jingyaogong/minimind-3-pytorch/tree/edba70ec15e06bc4280fbb96ac3383d73a7eab91"
+    },
+    {
+      "id": 5,
+      "text": "PyTorch contributors, PyTorch 2.6 documentation. PyTorch provides the native model, optimization and checkpoint implementation.",
+      "title": "PyTorch documentation",
+      "url": "https://pytorch.org/docs/2.6/"
+    },
+    {
+      "id": 6,
+      "text": "FastAPI contributors, FastAPI documentation; the application uses FastAPI 0.165.1 with Starlette 1.10.0 and Uvicorn 0.55.0.",
+      "title": "Framework documentation",
+      "url": "https://fastapi.tiangolo.com/"
+    },
+    {
+      "id": 7,
+      "text": "Vue contributors, Vue 3 documentation. The frontend uses Vue 3.5.47, Vite 8.4.1 and TypeScript 5.9.3.",
+      "title": "Vue documentation",
+      "url": "https://vuejs.org/guide/"
+    }
+  ],
+  "data_sha256": "75eec2a1b663c2e333aac63db4ae571a8bfd112d03779d193c4518908d637ef6",
+  "builder_sha256": "fd910442fd09cfe2785408ac0950d01eeecaf064fe24596e38bfdb69199b027b",
+  "figure_manifest_sha256": "50e129f5a0a9c22e1e2f72d9e04d586ab7c634b5900dac3e30c3e2a7e23fff53",
+  "layout_helper_sha256": "78198777afc2f7c7a7c86fed10f5586490ddf8abf99100e7828ac1f203a62da2",
+  "receipt_attached": false,
+  "group_omitted_as_requested": true,
+  "training_started": false
+}

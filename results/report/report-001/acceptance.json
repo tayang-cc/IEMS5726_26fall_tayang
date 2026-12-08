@@ -1,0 +1,97 @@
+{
+  "status": "REPORT_BODY_COMPLETE_RECEIPT_PENDING",
+  "checked_date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "structure_and_text_checks_sha256": "775a7a3a958afd61cce951189e0f69c68b1c8a12fbfae2e4985b45ce25c90da4",
+  "document_manifest_sha256": "6d7614dfa71d1d6207085f90081fac561fcfc113b820d2dbcc27e8eeeedebbab",
+  "figure_manifest_sha256": "50e129f5a0a9c22e1e2f72d9e04d586ab7c634b5900dac3e30c3e2a7e23fff53",
+  "input_manifest_sha256": "a9592737921d2fbf37c26abc49d24140ad6c1941d3ea665c8b99ed59620365d0",
+  "visual_review": {
+    "method": "Each final rendered page inspected individually at full resolution; original charts and screenshot crops checked.",
+    "pages": [
+      {
+        "page": 1,
+        "png_sha256": "876fdd133fe830f94c790234e0bbb85165accdc12f30f248426c93f4626286eb",
+        "status": "PASS"
+      },
+      {
+        "page": 2,
+        "png_sha256": "8980859888ebe393f869110f445774a9ef51b730a59d1f51780d4e1a0733840e",
+        "status": "PASS"
+      },
+      {
+        "page": 3,
+        "png_sha256": "5040a18a18bb3691c9e6e56a39475df920dc8f0f974e1a30727c4a623ee31032",
+        "status": "PASS"
+      },
+      {
+        "page": 4,
+        "png_sha256": "14abd85b8298183114d0c9d35422185830e74c81c0f6e4ee2a42ef48a8f8f9a1",
+        "status": "PASS"
+      },
+      {
+        "page": 5,
+        "png_sha256": "9f30efbae92b9850d64276fa0ab58ecd46a513d7416aebd8193b4e88b9e3a3a8",
+        "status": "PASS"
+      },
+      {
+        "page": 6,
+        "png_sha256": "8a546e3ff2da4ad62ff8537be6529676d561ef72fc12203263de19bc95337305",
+        "status": "PASS"
+      },
+      {
+        "page": 7,
+        "png_sha256": "608dd1a04ea427b1c08adeeb23e53f9a8f0906a7d1cad6dfc35158e08e0a5ea0",
+        "status": "PASS"
+      },
+      {
+        "page": 8,
+        "png_sha256": "af547d12f7ab3757e7c3536dee902f50b773556445ee26e9b05cc12ded0597e2",
+        "status": "PASS"
+      },
+      {
+        "page": 9,
+        "png_sha256": "6386e3b760dfc5fa87686f2b3eb35ec37177da24d2da48a528820a7b1570036d",
+        "status": "PASS"
+      },
+      {
+        "page": 10,
+        "png_sha256": "aa5f7bccd809623dfcc252e67754af22fbeb4324348dacf3ed8a3b129403f45e",
+        "status": "PASS"
+      },
+      {
+        "page": 11,
+        "png_sha256": "15341a47a9582b572970a6b2f6dbbb220e68b2dfe14093c2c2642c411615a167",
+        "status": "PASS"
+      },
+      {
+        "page": 12,
+        "png_sha256": "251f8d8d6c7a6acadb4df73e3a904b3349632ecea77fcc7c26bc7cabcb679a60",
+        "status": "PASS"
+      }
+    ],
+    "all_pages_pass": true,
+    "no_clipped_labels_or_text": true,
+    "no_missing_glyphs_or_table_overflow": true,
+    "no_orphan_continuation_pages": true,
+    "last_two_pages_reviewed": true,
+    "final_hardware_edit": "Page 7 re-inspected after adding measured Mac hardware; other 11 final page hashes match their individually inspected v5 render."
+  },
+  "native_footnote_check": "PASS: 7 references, 7 definitions, no unresolved or empty notes",
+  "deliverables": {
+    "output/report/report-001/MiniMind_Travel_Report.docx": {
+      "bytes": 1399235,
+      "sha256": "b690a8f30ec529c923d885895b13aaead0c4594e4748a9341d9bc30828ec1cb0"
+    },
+    "output/report/report-001/MiniMind_Travel_Report.pdf": {
+      "bytes": 1606232,
+      "sha256": "f627b13a828c40d7c47f7c46d19a9f0dc65361c60aa2c13423ec92b695a2e770"
+    }
+  },
+  "receipt_attached": false,
+  "receipt_pending_user": true,
+  "source_package_model_publication_video_and_course_submission_complete": false,
+  "training_started": false,
+  "model_inference_started": false,
+  "published_or_submitted": false
+}

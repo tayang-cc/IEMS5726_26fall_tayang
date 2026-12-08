@@ -2,7 +2,7 @@
 
 Working title: **MiniMind-Travel: Local Constraint-Aware Day Trip Planning through Domain SFT**.
 Course: IERG4320 / IEMS5726A, 2026–27. Group number, member names, exact
-Blackboard deadline and course AI-use requirements remain to be confirmed.
+This is the historical outline. The completed 12-page report and its verification records are described in REPORT_BUILD.md. The user confirmed no additional tool-use disclosure requirements; the signed VeriGuide receipt will be supplied later. The precise Blackboard deadline time remains unconfirmed.
 No signature, VeriGuide receipt, model publication or course submission is implied.
 
 ## 1. Problem definition

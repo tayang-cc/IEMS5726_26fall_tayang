@@ -1,0 +1,52 @@
+{
+  "status": "STRUCTURAL_AND_TEXT_CHECKS_PASS",
+  "pages": 12,
+  "page_word_counts": [
+    322,
+    250,
+    314,
+    293,
+    282,
+    263,
+    293,
+    263,
+    266,
+    202,
+    393,
+    305
+  ],
+  "native_footnotes": 7,
+  "tables": 10,
+  "figures_and_screenshots": 10,
+  "term_and_placeholder_scan_pass": true,
+  "cover_matches_user_details": true,
+  "no_group_number_on_cover": true,
+  "embedded_images_match_verified_originals": true,
+  "historical_test_artifacts_verified": 896,
+  "original_source_files_verified": 75,
+  "denominator_audit": {
+    "all_tasks": 200,
+    "final_unsuccessful_tasks": 128,
+    "feasible_tasks": 170,
+    "legacy_failure_summary_matches_final_unsuccessful_subset": true,
+    "visit_count_all": 112,
+    "visit_count_final_unsuccessful": 98,
+    "visit_count_prior_to_valid_refusal": 14
+  },
+  "deliverables": {
+    "output/report/report-001/MiniMind_Travel_Report.docx": {
+      "bytes": 1399235,
+      "sha256": "b690a8f30ec529c923d885895b13aaead0c4594e4748a9341d9bc30828ec1cb0"
+    },
+    "output/report/report-001/MiniMind_Travel_Report.pdf": {
+      "bytes": 1606232,
+      "sha256": "f627b13a828c40d7c47f7c46d19a9f0dc65361c60aa2c13423ec92b695a2e770"
+    }
+  },
+  "visual_review_required_separately": true,
+  "receipt_attached": false,
+  "receipt_pending_user": true,
+  "training_started": false,
+  "model_inference_started": false,
+  "published_or_submitted": false
+}

@@ -2,7 +2,7 @@
 
 CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
 
-**正式SFT、Mac回载、独立评测和本地Web Demo已验收。** 官方MiniMind-3起点、2000条/2epochs/1000有效更新，4个推理/恢复版本完整保留。200条独立test上SFT可行任务49/170（28.8%）、正确无解拒绝23/30；官方基线在当前严格协议下均为0。E3仅将正确拒绝提高到26/30，无可行规划增益。Planner/Arena/Analytics、HTTP、现场模型、1440px桌面及390px手机检查通过；核心75项和请求解析5项测试通过。规划质量仍有明显局限，模型未发布，课程报告/视频/提交尚未完成。远程实例已关闭，后续无需云卡。
+**正式SFT、Mac回载、独立评测和本地Web Demo已验收，正式报告正文已完成。** 官方MiniMind-3起点、2000条/2epochs/1000有效更新，4个推理/恢复版本完整保留。200条独立test上SFT可行任务49/170（28.8%）、正确无解拒绝23/30；官方基线在当前严格协议下均为0。E3仅将正确拒绝提高到26/30，无可行规划增益。Planner/Arena/Analytics、HTTP、现场模型、1440px桌面及390px手机检查通过；核心75项和请求解析5项测试通过。规划质量仍有明显局限。12页英文报告PDF/DOCX已在本地生成并逐页检查，VeriGuide回执待用户附上；模型发布、最终视频、课程源码包复现和提交仍未完成。远程实例已关闭，后续无需云卡。
 
 当前工作区已准备好依赖和构建，可访问[本机Demo](http://127.0.0.1:8000)；重启用`make app`。首次安装/离线启动见[DEPLOYMENT](docs/DEPLOYMENT.md)。初始三景点示例经真实SFT及独立校验通过：故宫博物院→中国国家博物馆→颐和园，快照门票与估算交通共87.64元、13:44结束；这不是平均准确率承诺。
 
@@ -25,6 +25,7 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - [Mac本地应用安装与运行](docs/DEPLOYMENT.md)
 - [自行录制视频：启动预检、成功/失败案例、录屏与MP4导出](docs/RECORDING_GUIDE.md)
 - [8分30秒录制流程与英文讲解稿](docs/DEMO_SCRIPT.md)
+- [正式报告位置、复现命令和验收范围](docs/REPORT_BUILD.md)
 - `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
 - `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
 - `results/p2_preparation/`：59项当前回归、包内20项准备测试、120条mask/strict-load预检、57文件上传清单/解包校验；CUDA和真实训练验收明确未完成。
@@ -33,6 +34,7 @@ CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型
 - `results/p5_app/`：构建/HTTP/真实模型/离线连接阻断检查、桌面/手机截图；此前失败也保留。
 - `results/data_eda/eda-001/`：冻结数据的7张统计表、原生表示样本、7组PNG/SVG图、输入/代码哈希及重建/测试/页面验收。
 - `results/recording_readiness/recording-001/`：2026-12-08录制准备检查、真实Live成功/失败/对比、浏览器预演和系统MP4导出测试；不是最终演示视频。
+- `results/report/report-001/`：正式报告的图表、输入/输出哈希、分母核对、原生脚注与12页版式检查；本地PDF/DOCX在`output/report/report-001/`，个人封面信息不纳入Git。
 
 根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
 

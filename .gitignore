@@ -25,3 +25,5 @@ __pycache__/
 node_modules/
 dist/
 output/autodl/
+# Generated reports contain the student's cover details; keep them local.
+output/report/

@@ -1,0 +1,24 @@
+{
+  "data_sha256": "75eec2a1b663c2e333aac63db4ae571a8bfd112d03779d193c4518908d637ef6",
+  "producer_sha256": "9b7a1cabe66cc6f58706d1360553a657653527dda81de6fafc207d7218faa6be",
+  "files": {
+    "01_pipeline.png": "a81c2f72c8213ea105bd414670c1f800c308d32f0367c74d6922008849e27310",
+    "01_pipeline.svg": "55f69722d0987868501209dc2ab88e96f8d54efef5ce7ee93761aff1133ad788",
+    "02_poi_profile.png": "affef9f2aec166a72faed06b6fed4d8518600551bb42e4581fc13d85a322a66c",
+    "02_poi_profile.svg": "90a7778caf61eaa50626a1baf2e04298e5cad25454b1bd376838dd1ccaba64d6",
+    "03_requests.png": "4bc4ecae8f699ced900375ddec4713097eace855cdb55cbee498db50f663842d",
+    "03_requests.svg": "8b0e3c298f404f0d1ec219db1b2f89e73b6608b044be1fc07eed72b5e7c18656",
+    "04_tokens.png": "cdc7d5ee84738dc98deb96117174a1fb21feb811d0752755f41baff273196bf7",
+    "04_tokens.svg": "527dee5c0eb449017552b057891b99d3521609013392918066eb033796113919",
+    "05_training.png": "31858262b34624ba238360620869a6cd06c3820cb59c447c6bb5bb3dc3eaf9ed",
+    "05_training.svg": "86017a3e896ca86ff3a2ef480b40c82ad8c28932a75c57ecf4ef05e137223009",
+    "06_outcomes.png": "301a32a7f2589ed5a900d5e280039a9802f45e5dd4c5b176794fdc9cda7d8ad1",
+    "06_outcomes.svg": "4f372d6e3008bab1abc4bed502a4e6c09592861d9be55892dd47de811548b1e6",
+    "07_failures.png": "7197e2ccf84d8d3be2e15211269ca0e740a9085a95ef2cef59e84678003f891d",
+    "07_failures.svg": "d271274997e98f2007f1c6b448c76155219dfea4001bf7e3f15ecb74b2a5f69d",
+    "08_architecture.png": "69eccc15eabadfe047481915e8c56ef14c4f851630c92fc4590ee68be8a99367",
+    "08_architecture.svg": "b54a759fcc65a5a7d9bfd95650e2306b40fb77b2e1edb867acf2f209a61d7cae"
+  },
+  "model_inference_started": false,
+  "training_started": false
+}
