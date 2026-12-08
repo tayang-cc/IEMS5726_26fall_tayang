@@ -82,14 +82,7 @@ make demo-tools KIND=infeasible RUN_ID=my-demo
 ```
 
 专家demo明确producer=offline_deterministic_expert_not_language_model；实际重新执行工具，不能冒充官方/自训模型效果。详细证据位于results/p1。原数据、清洗库、全量smoke数据保留本地并忽略Git；代码、配置、哈希与允许分发的紧凑例子入仓库。所有公开衍生内容需保留ChinaTravel署名、许可/revision与变更说明，当前没有发布任何模型/数据。
-
-## 后续正式数据formal-v1（2026-12-04）
-
-用户要求直接正式训练，新增2000 train、200 val、200隔离test请求，种子42。每split按70%常规/15%修复/15%可证明无解分配；train包含400条无必访点的普通需求、679条含明确排除点的需求。当前无必访需求属于常规样本，修复/无解仍以带必访点的请求为主，这是本轮分布局限。
-
-基于同一北京100POI快照、原三工具和独立solver/validator，先采样不同有效预算/时段/偏好/数量/必访与排除约束，再生成不同语言组合和修复轨迹，没有用同任务改写凑2000条。按必访锚点、相同专家目标集合及规范化任务分组；初始smoke的heldout锚点和目标集合继续受保护。formal train与初始val/test这两类重叠均为0；正式train/val/test的group/task/request/utterance/anchor/template/target_set重叠均为0。
-
-所有train/val的8690工具事件重放一致；1870条可行轨迹、330条无解证明独立检查。test仅有170条参考计划和30条证明用于数据一致性，未生成test SFT或运行模型test。全量重新生成的manifest及所有文件逐字节一致。
+和30条证明用于数据一致性，未生成test SFT或运行模型test。全量重新生成的manifest及所有文件逐字节一致。
 
 2200条独立mask/固定预处理检查通过，最长2781 tokens，继续使用3072且关键截断0。train文本4,859,584、监督709,845、每epoch固定计算6,144,000 tokens；val文本487,574、监督71,038、每轮固定计算614,400。train P50/P95/P99为2410/2668.1/2747。最长样本官方权重无梯度shift兼容性检查相等0.6512290835，不能当模型效果。
 
