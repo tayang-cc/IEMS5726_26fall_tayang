@@ -30,27 +30,7 @@ Formal SFT, Mac reload, independent evaluation, and local Web demo have been acc
 - First version: Beijing, single person, one day, 2–4 POIs, about 100 POIs.
 - Ticket and offline transport estimates only; no food or hotel; data snapshots and sample routes are not real-time information.
 
-## Key Documentation and Evidence
-
-- `docs/SOURCE_AUDIT.md`: sources, licenses, actual data, compatibility.
-- `docs/PROGRESS.md`, `docs/IMPLEMENTATION_PLAN.md`: progress, acceptance, plan, directory structure, stage gates.
-- `docs/DATA_CARD.md`, `docs/DATA_EDA.md`: data card, units, splits, token lengths, EDA and figures.
-- `docs/AUTODL_SMOKE.md`, `docs/DIRECT_FORMAL_SFT.md`: AutoDL smoke/upload/training/recovery/Mac return; formal SFT record.
-- `docs/MODEL_CARD_FORMAL_001.md`: model card, weight hashes, loading.
-- `docs/EVALUATION.md`: evaluation protocol and results.
-- `docs/DEPLOYMENT.md`, `docs/RECORDING_GUIDE.md`, `docs/DEMO_SCRIPT.md`, `docs/REPORT_BUILD.md`: local app, recording, demo script, report reproduction.
-- `results/p0/`: fixed source metadata, file hashes, fields/rows, CPU/MPS outputs, protocol/mask/shift checks.
-- `results/p1/`: rebuildable SQLite/data manifest, 498 tool-event replays, 120 mask/length checks, 39 tests.
-- `results/p2_preparation/`: 59 regressions, 20 preparation tests, 120 mask/strict-load prechecks, 57-file upload manifest; CUDA and real training were not completed there.
-- `results/p3_formal/`: formal 2000/200/200 data, 65 local/22 cloud preparation tests, full logs/CSV, Mac verification, four recovery-state checks, `acceptance.json`; historical pre-test P3 record.
-- `results/p4_test/test-001/`: frozen identities, 800 real E0–E3 records, 2780 tool-event replays, metrics/CSV, failure analysis, PNG/SVG/PDF charts.
-- `results/p5_app/`: build/HTTP/live-model/offline-block checks, desktop/mobile screenshots; earlier failures retained.
-- `results/data_eda/eda-001/`: frozen data tables, native samples, 7 PNG/SVG figure groups, hashes and acceptance.
-- `results/recording_readiness/recording-001/`: 2026-12-08 recording-readiness checks, live success/failure/comparison, browser rehearsal, MP4 export test; not the final video.
-- `results/report/report-001/`: report figures, input/output hashes, denominator checks, footnotes, 12-page layout check; local PDF/DOCX under `output/report/report-001/`; personal cover information not in Git.
-- Root `PROJECT_SPEC.md` and course PDF are requirement originals and remain unchanged.
-
-## Mac Installation and Reproduction
+## （MAC)Local Installation and Reproduction
 
 The local `.venv` already exists: Python 3.12.16, torch 2.6.0, transformers 4.57.6, datasets 3.6.0, pydantic 2.11.5 (47 packages); full lock in `requirements-mac.lock`. The original P0 43-package lock is in `results/p0`.
 
@@ -78,7 +58,7 @@ Use a new `RUN_ID` to preserve old records. CPU/MPS probes output the full promp
 
 `collect_hf_metadata.py` is an audit tool and refuses to overwrite existing metadata by default; re-auditing requires a new `--output` directory. `make p0-verify` checks original P0 assets/evidence and updates the acceptance time only; it does not regenerate model effects.
 
-## P1 Tools and Data Acceptance
+##  Tools and Data Acceptance
 
 ```bash
 make p1-data
@@ -92,7 +72,7 @@ Expert demos execute shared tools and are labeled offline experts; they are not 
 
 P1 samples store native conversations only in `native_sft/train.jsonl` and `val.jsonl`; `task_id`/`split` are stored separately in metadata; test has no SFT trajectories. Fixed preprocessing does not change the official tokenizer/template. The longest P1 trajectory is 2761 tokens; `max_seq_len=3072`; no silent 768/1024 truncation. The data card keeps smoke limitations such as “all have must-visit names.” Formal `formal-v1` expands to 2000/200/200, longest 2781, and adds ordinary and exclusion requirements; training and test remain isolated.
 
-## P2 Local Preparation
+##  Local Preparation
 
 ```bash
 make p2-preflight   # preflight only, no training
