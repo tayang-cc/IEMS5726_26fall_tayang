@@ -1,53 +1,66 @@
-# MiniMind-Travel
+**Analysis:** The document is a project status README: overview, constraints, acceptance status, evidence directories, reproduction commands, model metrics, and remaining work. The “AI-style” content is mainly repetitive status reassurance, long undifferentiated evidence inventories, generic readiness statements, and promotional phrasing. Below is a cleaned English condensation that keeps verifiable facts, paths, commands, metrics, and risks. It is not a verbatim translation.
 
-CUHK IERG4320 / IEMS5726A课程项目：通过官方MiniMind-3约64M Dense模型的领域SFT，构建Mac本地离线旅行规划助手。
+---
 
-源码仓库：[tayang-cc/IEMS5726_26fall_tayang](https://github.com/tayang-cc/IEMS5726_26fall_tayang)，默认分支`main`。仓库包含源码、前后端、依赖锁、文档、图表与实验记录，并保留原始实验提交历史。模型权重/恢复状态、原始下载数据、生成数据库/任务集、个人正式报告、视频和本地环境不包含在Git中；下载或重建步骤见下方文档。克隆代码本身不会提供自训模型，当前模型下载链接仍待补。
+# MiniMind-Travel — Cleaned English Summary
+
+## Overview
+
+CUHK IERG4320 / IEMS5726A course project: domain SFT of the official MiniMind-3 (~64M dense) model to build a Mac-local offline travel-planning assistant.
+
+Source repository: [tayang-cc/IEMS5726_26fall_tayang](https://github.com/tayang-cc/IEMS5726_26fall_tayang), default branch `main`. The repository contains source code, frontend/backend, dependency locks, documentation, figures, and experiment records, and preserves the original experiment history.
+
+Not included in Git: model weights/recovery states, raw downloaded data, generated databases/task sets, the personal formal report, video, and local environment. Download or rebuild steps are in the documentation. Cloning the code does not provide the self-trained model; the model download link is still missing.
 
 ```bash
 git clone https://github.com/tayang-cc/IEMS5726_26fall_tayang.git
 cd IEMS5726_26fall_tayang
 ```
 
-**正式SFT、Mac回载、独立评测和本地Web Demo已验收，正式报告正文已完成。** 官方MiniMind-3起点、2000条/2epochs/1000有效更新，4个推理/恢复版本完整保留。200条独立test上SFT可行任务49/170（28.8%）、正确无解拒绝23/30；官方基线在当前严格协议下均为0。E3仅将正确拒绝提高到26/30，无可行规划增益。Planner/Arena/Analytics、HTTP、现场模型、1440px桌面及390px手机检查通过；核心75项和请求解析5项测试通过。规划质量仍有明显局限。12页英文报告PDF/DOCX已在本地生成并逐页检查，VeriGuide回执待用户附上；模型发布、最终视频、课程源码包复现和提交仍未完成。远程实例已关闭，后续无需云卡。
+## Current Status
 
-当前工作区已准备好依赖和构建，可访问[本机Demo](http://127.0.0.1:8000)；重启用`make app`。首次安装/离线启动见[DEPLOYMENT](docs/DEPLOYMENT.md)。初始三景点示例经真实SFT及独立校验通过：故宫博物院→中国国家博物馆→颐和园，快照门票与估算交通共87.64元、13:44结束；这不是平均准确率承诺。
+Formal SFT, Mac reload, independent evaluation, and local Web demo have been accepted. The formal report body is complete.
 
-## 项目约束
+- Official MiniMind-3 starting point; 2000 examples / 2 epochs / 1000 effective updates; four inference/recovery versions preserved.
+- On the 200-example independent test: 49/170 feasible tasks (28.8%); 23/30 correct infeasible refusals. The official baseline scores 0 under the current strict protocol. E3 improved correct refusals to 26/30 but gave no feasible-planning gain.
+- Planner/Arena/Analytics, HTTP, live-model, 1440px desktop, and 390px mobile checks passed; 75 core and 5 request-parsing tests passed. Planning quality still has clear limitations.
+- The 12-page English report PDF/DOCX was generated and page-checked locally. The VeriGuide receipt is pending user attachment.
+- Model release, final video, course source ZIP reproduction, and submission are not complete. The remote instance is closed; no further cloud GPU is needed.
+- Local demo: [http://127.0.0.1:8000](http://127.0.0.1:8000); restart with `make app`. First install/offline start: [DEPLOYMENT](docs/DEPLOYMENT.md).
+- Initial three-POI example passed real SFT and independent validation: Palace Museum → National Museum of China → Summer Palace; snapshot tickets plus estimated transport total CNY 87.64, ending at 13:44. This is not an average-accuracy claim.
 
-仅从官方full_sft_768.pth做全参数SFT；不预训练、不训练tokenizer、不做任何RL。Mac用于开发/CPU或MPS推理；后续训练仅在获授权的AutoDL。首版北京单人一日、2–4景点，约100个POI；门票与离线交通估算，不含餐饮/酒店；数据快照与示意路线不代表实时信息。
+## Scope and Constraints
 
-## 文档与证据
+- Only full-parameter SFT from official `full_sft_768.pth`; no pretraining, no tokenizer training, no RL.
+- Mac is for development and CPU/MPS inference; training only on authorized AutoDL.
+- First version: Beijing, single person, one day, 2–4 POIs, about 100 POIs.
+- Ticket and offline transport estimates only; no food or hotel; data snapshots and sample routes are not real-time information.
 
-- [来源、许可证、实际数据和兼容性](docs/SOURCE_AUDIT.md)
-- [阶段进度与验收](docs/PROGRESS.md)
-- [实施计划、目录结构与阶段门槛](docs/IMPLEMENTATION_PLAN.md)
-- [第三方归属](THIRD_PARTY_NOTICES.md)
-- [P1数据卡、单位、切分、token长度和复现](docs/DATA_CARD.md)
-- [数据EDA：来源、清洗、真实字段转换、合成与监督表示（7组图）](docs/DATA_EDA.md)
-- [AutoDL smoke上传、训练、恢复及Mac回传说明](docs/AUTODL_SMOKE.md)
-- [用户最新指定的直接正式SFT及真实环境记录](docs/DIRECT_FORMAL_SFT.md)
-- [本轮模型卡、权重哈希与加载](docs/MODEL_CARD_FORMAL_001.md)
-- [完整任务评测协议与实际结果](docs/EVALUATION.md)
-- [Mac本地应用安装与运行](docs/DEPLOYMENT.md)
-- [自行录制视频：启动预检、成功/失败案例、录屏与MP4导出](docs/RECORDING_GUIDE.md)
-- [8分30秒录制流程与英文讲解稿](docs/DEMO_SCRIPT.md)
-- [正式报告位置、复现命令和验收范围](docs/REPORT_BUILD.md)
-- `results/p0/`：固定来源元信息、逐文件哈希、字段/行数、CPU/MPS原始输出、协议/mask/shift检查、验收记录。
-- `results/p1/`：可重建SQLite/数据清单、498个工具事件重放、120条mask/长度检查、39项测试与验收。
-- `results/p2_preparation/`：59项当前回归、包内20项准备测试、120条mask/strict-load预检、57文件上传清单/解包校验；CUDA和真实训练验收明确未完成。
-- `results/p3_formal/`：正式2000/200/200数据、65项本地/22项云端准备测试、完整训练日志/CSV、Mac验证、4个恢复状态检查与acceptance.json；这是尚未做test时的历史P3记录。
-- `results/p4_test/test-001/`：冻结身份、800条真实E0–E3记录、2780工具事件重放、metrics/CSV、失败分析与PNG/SVG/PDF图表；P3之后实际执行的独立test。
-- `results/p5_app/`：构建/HTTP/真实模型/离线连接阻断检查、桌面/手机截图；此前失败也保留。
-- `results/data_eda/eda-001/`：冻结数据的7张统计表、原生表示样本、7组PNG/SVG图、输入/代码哈希及重建/测试/页面验收。
-- `results/recording_readiness/recording-001/`：2026-12-08录制准备检查、真实Live成功/失败/对比、浏览器预演和系统MP4导出测试；不是最终演示视频。
-- `results/report/report-001/`：正式报告的图表、输入/输出哈希、分母核对、原生脚注与12页版式检查；本地PDF/DOCX在`output/report/report-001/`，个人封面信息不纳入Git。
+## Key Documentation and Evidence
 
-根目录PROJECT_SPEC.md与课程PDF是需求原件，保持不变。
+- `docs/SOURCE_AUDIT.md`: sources, licenses, actual data, compatibility.
+- `docs/PROGRESS.md`, `docs/IMPLEMENTATION_PLAN.md`: progress, acceptance, plan, directory structure, stage gates.
+- `docs/DATA_CARD.md`, `docs/DATA_EDA.md`: data card, units, splits, token lengths, EDA and figures.
+- `docs/AUTODL_SMOKE.md`, `docs/DIRECT_FORMAL_SFT.md`: AutoDL smoke/upload/training/recovery/Mac return; formal SFT record.
+- `docs/MODEL_CARD_FORMAL_001.md`: model card, weight hashes, loading.
+- `docs/EVALUATION.md`: evaluation protocol and results.
+- `docs/DEPLOYMENT.md`, `docs/RECORDING_GUIDE.md`, `docs/DEMO_SCRIPT.md`, `docs/REPORT_BUILD.md`: local app, recording, demo script, report reproduction.
+- `results/p0/`: fixed source metadata, file hashes, fields/rows, CPU/MPS outputs, protocol/mask/shift checks.
+- `results/p1/`: rebuildable SQLite/data manifest, 498 tool-event replays, 120 mask/length checks, 39 tests.
+- `results/p2_preparation/`: 59 regressions, 20 preparation tests, 120 mask/strict-load prechecks, 57-file upload manifest; CUDA and real training were not completed there.
+- `results/p3_formal/`: formal 2000/200/200 data, 65 local/22 cloud preparation tests, full logs/CSV, Mac verification, four recovery-state checks, `acceptance.json`; historical pre-test P3 record.
+- `results/p4_test/test-001/`: frozen identities, 800 real E0–E3 records, 2780 tool-event replays, metrics/CSV, failure analysis, PNG/SVG/PDF charts.
+- `results/p5_app/`: build/HTTP/live-model/offline-block checks, desktop/mobile screenshots; earlier failures retained.
+- `results/data_eda/eda-001/`: frozen data tables, native samples, 7 PNG/SVG figure groups, hashes and acceptance.
+- `results/recording_readiness/recording-001/`: 2026-12-08 recording-readiness checks, live success/failure/comparison, browser rehearsal, MP4 export test; not the final video.
+- `results/report/report-001/`: report figures, input/output hashes, denominator checks, footnotes, 12-page layout check; local PDF/DOCX under `output/report/report-001/`; personal cover information not in Git.
+- Root `PROJECT_SPEC.md` and course PDF are requirement originals and remain unchanged.
 
-## Mac安装与复现
+## Mac Installation and Reproduction
 
-本机已建立`.venv`，Python3.12.16、torch2.6.0、transformers4.57.6、datasets3.6.0、pydantic2.11.5（共47包）；完整依赖锁在requirements-mac.lock。P0原43包锁文件保留在results/p0。需要重新安装时，下面是命令示例（先确认当前目录是项目根目录；已存在环境无需重建）：
+The local `.venv` already exists: Python 3.12.16, torch 2.6.0, transformers 4.57.6, datasets 3.6.0, pydantic 2.11.5 (47 packages); full lock in `requirements-mac.lock`. The original P0 43-package lock is in `results/p0`.
+
+To reinstall, from the project root:
 
 ```bash
 UV_CACHE_DIR="$PWD/.cache/uv" uv venv --python 3.12 .venv
@@ -58,22 +71,20 @@ make p1-data
 make p1-verify
 ```
 
-download只下载固定HF revision的官方SFT权重和审计小数据；不会下载Agent-STAR权重或305MB航班表，也不会训练或访问付费服务。源数据/模型分别存data/raw和models，默认忽略Git。MiniMind核心代码和tokenizer已vendor，首次推理不需再克隆GitHub。
+`make download` only downloads the fixed-HF-revision official SFT weights and audit data. It does not download Agent-STAR weights or the 305MB flight table, does not train, and does not access paid services. Raw data and models go to `data/raw` and `models`, ignored by Git. MiniMind core code and tokenizer are vendored; first inference does not require cloning GitHub again.
 
-当前已下载模型和数据，可直接离线执行：
+Offline runs:
 
 ```bash
 make smoke-cpu RUN_ID=local-check-01
 make protocol-check RUN_ID=local-check-01
 ```
 
-每次更换RUN_ID保留旧记录。CPU/MPS探针输出完整prompt、原始生成token、真实工具请求、时延和采样内存。可选依次运行make smoke-mps-fp32和make smoke-mps-fp16，避免同时运行影响测速；默认CPU FP32在当前短提示上更快。
+Use a new `RUN_ID` to preserve old records. CPU/MPS probes output the full prompt, raw generated tokens, real tool requests, latency, and sampling memory. Local inference is forced offline. Tool probes only parse requests; they do not execute travel planning. `protocol-check` checks the native loader, labels, and shift on a real-field fixture with a no-grad forward; it does not backpropagate or save training weights. `make compile` only checks Python syntax.
 
-本地推理脚本强制离线，只读取模型文件；工具探针只解析请求，不实际执行旅行规划。protocol-check对一个真实字段的序列化fixture检查原生loader、标签和实际无梯度forward的shift，不反向传播或保存训练权重。make compile只检查Python语法。
+`collect_hf_metadata.py` is an audit tool and refuses to overwrite existing metadata by default; re-auditing requires a new `--output` directory. `make p0-verify` checks original P0 assets/evidence and updates the acceptance time only; it does not regenerate model effects.
 
-P0采集工具`collect_hf_metadata.py`是审计发现工具，默认拒绝覆盖已有元信息；需要重新审计应指定新的--output目录，不能悄悄移动已锁定revision。make p0-verify检查原P0资产/证据并更新验收时间，不重新生成模型效果。
-
-## P1工具和数据验收
+## P1 Tools and Data Acceptance
 
 ```bash
 make p1-data
@@ -83,27 +94,25 @@ make demo-tools KIND=repair RUN_ID=my-demo
 make demo-tools KIND=infeasible RUN_ID=my-demo
 ```
 
-以上expert demo真实执行共享工具，并标注为离线专家，不能当作模型规划效果。金额均为人民币分；交通为情境估算，价格为固定快照，零价未实时核实。模型/专家决定ID，工具不替换路线；原始预算/时段不可由模型放宽。search增加可选名称query，仍是三工具。
+Expert demos execute shared tools and are labeled offline experts; they are not model-planning results. Amounts are in RMB cents. Transport is a contextual estimate; prices are fixed snapshots; zero prices were not verified in real time. The model/expert decides IDs; tools do not replace routes. Original budgets/time windows cannot be relaxed by the model. `search` adds an optional name query; there are still three tools.
 
-P1样本只在native_sft/train.jsonl和val.jsonl中存原生conversations；task_id/split等另存metadata，test没有SFT轨迹。固定预处理不改官方tokenizer/template。P1完整轨迹最大2761 tokens，选择max_seq_len3072，不能用768/1024静默截断。数据卡保留“都有必访名称”等smoke局限；正式formal-v1已扩展至2000/200/200、最长2781，并加入普通与排除需求，训练与test保持隔离。
+P1 samples store native conversations only in `native_sft/train.jsonl` and `val.jsonl`; `task_id`/`split` are stored separately in metadata; test has no SFT trajectories. Fixed preprocessing does not change the official tokenizer/template. The longest P1 trajectory is 2761 tokens; `max_seq_len=3072`; no silent 768/1024 truncation. The data card keeps smoke limitations such as “all have must-visit names.” Formal `formal-v1` expands to 2000/200/200, longest 2781, and adds ordinary and exclusion requirements; training and test remain isolated.
 
-## P2本地准备与下一步
+## P2 Local Preparation
 
 ```bash
-make p2-preflight   # 默认只预检，不训练
-make p2-tests       # 20项准备测试，checkpoint仅为临时合成状态
-make p2-verify      # 验收已经存在的上传包，含59项本地回归和真实解包检查
+make p2-preflight   # preflight only, no training
+make p2-tests       # 20 preparation tests; checkpoint is temporary synthetic state
+make p2-verify      # verify existing upload bundle, incl. 59 local regressions and real unpack
 ```
 
-上传包在`output/autodl/minimind-travel-p2-smoke.tar.gz`，126,827,709 bytes，SHA256和57个实际文件清单见`results/p2_preparation/transfer_receipt.json`。含官方baseline和train/val；不含test/oracle。此tar不是课程源码ZIP。`make p2-bundle`用于首次打包，已有包会拒绝覆盖；代码变更后用新的P2_BUNDLE/P2_RECEIPT名称保存并验收。
+Upload bundle: `output/autodl/minimind-travel-p2-smoke.tar.gz`, 126,827,709 bytes; SHA256 and 57-file manifest in `results/p2_preparation/transfer_receipt.json`. It contains official baseline and train/val; no test/oracle. It is not the course source ZIP. `make p2-bundle` is for first packaging and refuses to overwrite; after code changes, use a new `P2_BUNDLE`/`P2_RECEIPT` name.
 
-受限训练入口、完整状态恢复、不可覆盖checkpoint、备份/Mac回载与val探针已实现；P2准备配置为`source_code/configs/sft_smoke.json`，候选历史文件保留。默认禁止Mac/CPU/MPS训练；smoke模式受限为100条，正式模式另有冻结2000条的显式配置。后续正式GPU实测见下节；CUDA连续/断点更新等价仍未实测。
+Restricted training entry, full-state recovery, non-overwrite checkpoints, backup/Mac return, and val probes are implemented. P2 preparation config: `source_code/configs/sft_smoke.json`; candidate history files are retained. Mac/CPU/MPS training is prohibited by default; smoke mode is limited to 100 examples; formal mode has an explicit frozen-2000 configuration. Formal GPU SFT was completed. CUDA continuous/resume equivalence was not tested. The user explicitly skipped the independent 100-example smoke and set no budget cap; formal SFT was completed after checking `DIRECT_FORMAL_SFT.md`. P2 independent GPU smoke remains unexecuted and is not marked passed.
 
-用户后续已明确要求跳过独立100条smoke、不设预算上限，已按DIRECT_FORMAL_SFT.md检查后完成正式SFT。P2独立GPU smoke保留为未执行，不将它标通过。
+## Trained Model and Mac Re-verification
 
-## 已训练模型与Mac复验
-
-完整模型目录为`models/travel/formal-001/`，保留step0、step1、epoch1、epoch2的推理和FP32恢复权重，配置/tokenizer、optimizer/scaler/RNG、精确源码、环境、stdout与事件日志。最佳推理文件为`checkpoints/group001000_epoch02_batch0000/weights.pth`，137,682,949 bytes，SHA256 `ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e`。所有权重忽略Git。
+Model directory: `models/travel/formal-001/`. It preserves step0, step1, epoch1, and epoch2 inference and FP32 recovery weights, config/tokenizer, optimizer/scaler/RNG, exact source, environment, stdout, and event logs. Best inference file: `checkpoints/group001000_epoch02_batch0000/weights.pth`, 137,682,949 bytes, SHA256 `ceea0f994738811260ec229a19d8e199e190464a89801ee9c12ae1da7d71896e`. All weights are ignored by Git.
 
 ```bash
 make p3-summary
@@ -112,8 +121,8 @@ make p3-val RUN_ID=formal-local-check-02
 make p3-verify RUN_ID=formal-local-check-02
 ```
 
-这些命令只做本地分析、加载及推理，不训练；使用新RUN_ID保留旧验证结果。真实GPU val NLL从0.694742降至0.019217；回传权重在Mac CPU FP32上的NLL为0.019188，3条首调用探针均可解析。不能用这些数字代替任务成功率；实际P4结果49/170见EVALUATION。全部80文件哈希、4个推理和4个恢复模型加载、所有90个参数的optimizer状态检查通过，官方base未改动。
+These commands only perform local analysis, loading, and inference; no training. Use a new `RUN_ID` to preserve old validation results. Real GPU val NLL fell from 0.694742 to 0.019217; returned weights on Mac CPU FP32 had NLL 0.019188; three first-call probes were parseable. These numbers do not replace task success rates; actual P4 result is 49/170, see `EVALUATION`. All 80 file hashes, four inference and four recovery model loads, and optimizer state for all 90 parameters passed; official base is unchanged.
 
-训练进程耗时219.48秒，按用户提供的1.88元/小时折算该进程时段约0.1146元；从首次SSH观察到训练结束约3.4853元，包含准备且不含后续回传与更早开机时间，最终账单待补。P4独立对照与P5 Demo现已完成，后续为P6/P7模型链接、完整报告/视频与课程交付；报告/录制提纲已保存。未授权模型/数据发布或远端推送。
+Training process took 219.48 seconds. At the user-provided CNY 1.88/hour, that process period is about CNY 0.1146; from first SSH observation to training end is about CNY 3.4853, including preparation but excluding later return and earlier boot time. Final bill pending. P4 independent comparison and P5 demo are complete. Remaining: P6/P7 model link, full report/video, and course delivery; report/recording outlines are saved. No model/data release or remote push is authorized.
 
-课程代码包保留source_code/与application/；训练模型和视频以外部链接/单独提交，不放ZIP。正式课程截止日期为2026-12-17，具体时刻和提交入口需在Blackboard核对。
+The course code package keeps `source_code/` and `application/`; trained model and video are submitted via external links/separately and not placed in the ZIP. Formal course deadline: 2026-12-17; exact time and submission entry must be checked on Blackboard.
