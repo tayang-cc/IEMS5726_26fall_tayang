@@ -1,18 +1,5 @@
-# P0 来源与兼容性审计
-
-核验日期：2026-12-04（Asia/Shanghai）。P0、P1均已通过；固定来源与上游模型不变。本文不包含领域训练或独立模型任务评估结果。
-
-## 1. 方法与证据
-
-完整阅读 PROJECT_SPEC.md（277行）及课程 PDF（13页，全文提取并逐页渲染检查）。原文件未修改，SHA256见 `results/p0/acceptance.json`。
-
-源码按 commit、模型/数据按 HF revision 固定。全部 HF 文件清单、大小、LFS SHA256、访问时间：`results/p0/hf_metadata/`；GitHub 完整文件树：`results/p0/github_metadata/`；实际下载记录：`results/p0/download_manifest.json`；字段/行数：`results/p0/data_profile.json`。
-
-本机 GitHub 无认证 API 返回403 rate limit，MiniMind/Agent-STAR完整和稀疏克隆下载不稳定。已停止本次慢速完整克隆，改用 GitHub 连接器获取固定 commit 的核心文件，验证 Git blob SHA1并保存SHA256。MiniMind必要代码随项目vendor，保留原始许可证和归属，上游文件未修改。ChinaTravel浅克隆成功。没有依赖来源不明的镜像或他人的本地模型。
-
-## 2. 来源、版本与许可证
-
-### 2.1 源码
+## 1. 来源、版本与许可证
+### 1.1 源码
 
 | 官方来源 | 固定 commit | 实际检查 | 许可与用途 |
 |---|---|---|---|
@@ -22,7 +9,7 @@
 
 MiniMind选中文件原始哈希见 `minimind_selected_files.json`。上游含其他训练方法不表示本项目执行它们；这里只使用官方Dense SFT起点及full SFT路径。
 
-### 2.2 模型和数据
+### 2. 模型和数据
 
 下列仓库API均实测可访问，private=false、gated=false，无需账户token。
 
@@ -172,78 +159,3 @@ raw有subway JSON、POI和城际train/airplane文件。现有Transportation.goto
 | 字段齐全等于实时准确 | 0票价多、缺CRS/日期；静态快照与估算标签贯穿Demo |
 
 以上均为实现调整，**没有改变官方约64M基座、仅SFT、单城市一日、本地Demo的核心目标**。P0时尚无完整轨迹长度，P1结果见第7节；AutoDL报价/吞吐、训练成本/SFT提升仍未验证。下一阶段门槛见IMPLEMENTATION_PLAN.md，实际状态见PROGRESS.md。
-
-## 7. P1后续核验与调整（2026-12-04）
-
-- 在同一raw ZIP/revision上选出100个北京POI，类别55/32/13，所有335行的决定与原始字段保留；68个源零价继续标未核实。无需另加POI来源或伪造缺失字段，CC BY归属/变更说明见DATA_CARD.md。
-- 新增9900条情境交通估算，不声称复用真实道路时间；固定参数独立于模型/答案。运行时不调用专家solver。
-- search_attractions增加可选字面名称query，完全匹配优先以解决子串歧义，仍为三工具。需求只提供名称，训练轨迹先真实检索ID；预算可查超标POI用于解释，但create始终强制原预算/时段。
-- 固定官方模板/词表，使用外部FixedSFTDataset包装处理随机空标签/system问题，拒绝控制注入和静默截断；vendor哈希不变。
-- 100训练+20验证完整轨迹的实测长度2165–2761（val最小2304），压缩schema/响应后选择3072，原768/1024假设不适用。所有120条mask/shift检查通过，最长样本实际无梯度前向通过；CUDA显存/费用与学习效果未验证。
-- 增加Pydantic2.11.5做同源工具schema/参数校验；Mac依赖总47包，P0原43包锁文件保留。项目已有单元/集成39测试和可重建/重放证据，见results/p1/acceptance.json。
-- 原P0关于“尚无完整轨迹统计”的历史状态已由本节更新；正式数据规模、SFT权重、模型成功率/成本仍没有结果。
-
-## 8. P2训练入口与平台核对（2026-12-04，本地准备）
-
-- 针对原训练入口默认pretrain、strict=False、同名覆盖与缺少完整RNG恢复，新增项目自己的受限smoke入口`source_code/training/train_sft.py`，继续复用原始模型/模板/label算法，不修改vendor。默认只预检；执行只接受官方full_sft哈希、100/20冻结数据、3072完整长度、Linux单卡CUDA和明确费用参数。
-- 根据[PyTorch官方2.6安装表](https://pytorch.org/get-started/previous-versions/)，选择CUDA12.4构建；在Mac只跨平台解析Linux CPython3.12依赖并生成带SHA256的独立锁文件，没有把CUDA包装到Mac虚拟环境。安装和GPU兼容性仍需真实AutoDL验证。
-- AMP实现参照[官方2.6文档](https://docs.pytorch.org/docs/2.6/amp.html)：FP32模型/optimizer，原生BF16优先，FP16使用GradScaler；token加权验证与梯度累积使用真正的shift后监督token数。固定确定性和CUBLAS环境参照[官方可复现说明](https://docs.pytorch.org/docs/2.6/notes/randomness.html)，不承诺跨设备/版本逐位相同。
-- checkpoint采用独立group/epoch目录、推理与恢复权重、哈希/原子发布、最新与最佳已更新权重指针；保存全部配置、tokenizer、项目Git来源、上游revision、精确源码/依赖副本。另有第二份完整备份、Mac逐checkpoint strict-load和val首调用探针入口。合成状态序列化测试不能代替真实CUDA断点恢复与训练验收。
-- [AutoDL标准环境目录](https://api.autodl.com/docs/env/)与[Pro实例数据说明](https://www.autodl.com/docs/instance_pro_data/)的磁盘规则不同，不能硬编码所有实例具有同样持久性。操作文档要求确认挂载/空间，下载全部关键权重并在Mac校验后才释放实例；[官方下载说明](https://www.autodl.com/docs/down/)支持使用SSH/SCP等方式传回本地。
-- 当前不包含真实GPU报价、实例可用性、吞吐/显存、训练loss或效果结论。CPU预检、合成状态测试和上传包解包证据统一记录到`results/p2_preparation/`；完整执行步骤见`AUTODL_SMOKE.md`。P2必须在真实训练、备份回传和Mac val均完成后才能标通过。
-
-## 9. 用户指定直接正式训练的调整（2026-12-04）
-
-- 用户已经开机、报告单价1.88元/小时，随后明确取消预算上限并跳过独立smoke。本轮按最新用户指示检查后直接进行2000条正式SFT，不将未执行的smoke标为通过；解释和固定参数见DIRECT_FORMAL_SFT.md。
-- 实机GPU报告RTX4090、24564MiB，driver595.91.07、BF16可用；Python3.12.3，镜像实际torch2.5.1+cu124，与先前截图不同。因此建立独立venv安装锁定2.6.0/CUDA12.4，不能假定截图等于运行环境。挂载数据盘50G，独立文件存储200G。
-- formal-v1在同一许可快照上生成2000/200/200，加入普通与排除需求，并保护初始smoke heldout。8690工具事件/2200 mask与实际无梯度shift检查、逐字节重建均通过，详见DATA_CARD及results/p3_formal；尚无模型训练效果结论。
-- 原有CostGuard保留，新增显式--no-cost-cap以记录用户豁免，cap=null。真实开机时间未知，仅从首次成功连接2026-12-04T14:41:01Z记录部分费用估算，不伪造预算或完整账单。原P0/P1/P2准备证据作为历史保留。
-
-## 10. 正式SFT后的实机复核（2026-12-05）
-
-- 上述各节“待验证”是各阶段当时状态。本轮已完成同一官方权重、架构、tokenizer和原许可证下的全参数SFT；不是Pretrain或RL。MiniMind vendor仍逐文件保持原样，训练包commit为`25e08bcaf224fa7f012de6e10e15c2034e1e0850`，运行精确代码/依赖副本归档；官方base SHA256未变。
-- 独立Linux环境按原哈希锁完成61包核验，torch2.6.0+cu124、CUDA12.4、Python3.12.3。网络超时、pip check只检查已装包和并发下载临时文件冲突均有真实诊断及修复记录。用户要求停用Mac离线包方案后，余包全部在服务器下载；同版本CUDA分发包先核RECORD再复用，不换依赖版本。[AutoDL网络加速文档](https://www.autodl.com/docs/network_turbo/)用于GitHub/HF，未视为PyPI源；当时代理失败不隐藏。
-- formal-v1仍来自相同ChinaTravel北京100 POI，CC BY归属和静态/估算局限不变；2000/200/200、分组隔离、2200 mask、8690事件重放与再生成证据保存。Agent-STAR仍只参考方法，无其代码/权重/长程数据进入训练。
-- RTX4090原生BF16、batch4×3072正式前向/反向共1000有效更新，CUDA分配峰值7,044,913,664 bytes、进程219.4805秒；未发生NaN/OOM/overflow。200条GPU val token NLL从0.694742至0.019217；这些是teacher-forced损失，不是完整规划准确率。
-- 4个推理/恢复版本均已返回Mac；80源文件SHA256、4个推理及4个FP32恢复strict-load、全部90参数optimizer状态通过，89个推理tensor键数值改变。相同200条val在Mac CPU FP32实测NLL=0.0191881893，3首调用可解析。CUDA连续/断点更新等价未实测，test完整任务评估未执行，模型/数据未发布。
-- 用户已报告关闭实例；完整权重在`models/travel/formal-001/`，不需要开云卡完成下一阶段本地评估。技术验收PASS与费用估算见`results/p3_formal/acceptance.json`、`training_metrics.json`；完整账单未知，不能以训练进程时段约0.1146元作为总费用。
-
-## 11. 本地完整评测与应用后续核验（2026-12-05）
-
-- 第10节的“test尚未执行”是P3完成时的历史状态。现已在固定Mac CPU/FP32方案上
-  完成200任务×4模式，保留800输出，2780工具事件重放一致；实际SQLite SHA256仍
-  `cec298cfb4112e68ab066e54ba2b269371e99d9d25f0ca3858c5f1520a95f06a`，源权重不变。
-  SFT可行49/170、拒绝23/30；系统整理只提高拒绝至26/30，未改变模型或训练路线。
-- FastAPI0.165.1/Starlette1.10.0/Uvicorn0.55.0独立55包，完整原47包版本相同；
-  Vue3.5.47、Vite8.4.1、TypeScript5.9.3与vue-tsc3.3.14实际构建通过，版本来源为
-  npm元数据和真实安装锁。源码API实查发现原生telemetry logger签名不兼容；关闭
-  本项目不使用的原生telemetry后真实health/模型流程通过，不改项目业务指标。
-- Vite实际处理静态绝对API图表src为import，改动态绑定后通过。独立11包Matplotlib
-  环境输出真实PNG/SVG/PDF；应用使用原生离线SVG地图和实际结果图，代替计划中的
-  Leaflet瓦片/ECharts依赖，降低离线部署复杂度。数据/任务/精度声明未扩大。
-- 实际HTTP/现场模型及桌面/手机检查通过；控制Python外部连接被拒情况下仍能运行，
-  页面请求仅localhost/内联资源。连接器超时后使用本机隔离Chrome158，不触碰个人
-  浏览器会话。第三方版本/许可证与前端runtime版权副本已保存；模型/数据未发布。
-- 以实际数据为准：现场三点成功例是故宫博物院、国博、**颐和园**，不是先前沟通中
-  误写的天坛。所有原始ID/工具结果均保留，费用87.64元为快照门票+估算交通，
-  不是实时旅行报价。源码权重/配置/核心目标不因这个名称纠正而改变。
-
-## 数据EDA追溯补充（2026-12-05）
-
-已从同一冻结本地源重新核对335条决定、100 POI、2400条公开请求、2200条训练/验证token记录及8690个专家工具交换；原北京CSV为10字段。新 [DATA_EDA.md](DATA_EDA.md) 与 `results/data_eda/eda-001/` 保存单位转换例、质量表、来源/构造区分、7组PNG/SVG和输入/代码/图表哈希。来源、版本、许可证和原始数据均未变；没有另行爬取、引入Agent-STAR资产或外部教师数据。
-
-源零价不当缺失/当前免费；100条CRS和逐POI更新时间仍未知。182合格候选中137文化/32自然/13艺术，配额55/32/13带来的选择偏差如实展示。660条负工具响应是专家教学事件，不是模型错误率。26份数据/图产物新目录重建字节相同，17输入及原冻结75文件不变；历史评测身份与模型保持，新增EDA代码属于事后说明版本，不能冒充当时冻结源码。
-
-2026-12-08录制预检继续核验官方/自训权重、SQLite、formal-v1、原冻结75文件与EDA哈希。来源/训练/模型不变，本轮只增加录制手册和应用侧只读预检。Mac录屏操作核对Apple官方说明；本机自带avconvert通过合成音视频转换，未引入新训练依赖、外部LLM或远程GPU。
-
-## 正式报告引用与统计口径复核（2026-12-08）
-
-- 报告继续使用原固定MiniMind代码/权重revision、ChinaTravel-Sandbox revision和CC BY 4.0归属；Agent-STAR只作方法引用，未使用其代码/数据/权重或RL。核对MiniMind固定README与官方权重页、ChinaTravel项目及其论文、Agent-STAR论文的真实题名/作者。HF数据固定页面本轮访问失败，来源信息以原审计的固定dataset card、ZIP和逐成员校验为证，未写成此次重新在线验证成功。
-- 报告是已保存数据/训练/评测的事后表达。896个历史test文件和原75个冻结源码/config/锁文件均保持；原始PROJECT_SPEC/课程PDF及两权重哈希未变。新增报告模块和文档不冒充当时冻结执行代码，复现test仍需匹配原commit/归档源码。
-- 独立重数E2保存事件：112是全部200任务中的VISIT_COUNT任务发生数，98是最终128失败任务中的数，差额14全为最终正确无解拒绝。旧失败分析字段虽有200的分母说明，其实际计数范围为失败子集；报告明确两个人群，不覆盖原JSON。其他违规同样按全体与失败子集分列。
-- 报告图形由固定数据生成；界面截图来自既有真实Live记录，无生成示意截图替代。DOCX采用原生裁切，十个嵌入图逐字节匹配八幅统计/架构图和两张原始截图。输入、生产代码、图和PDF/DOCX哈希保存在`results/report/report-001/`。
-- 文档工具仅用于本地离线排版，独立于47包推理、55包Web和11包分析环境：python-docx1.2.0、pypdf6.21.4、Pillow13.0.0、lxml6.1.1；没有改变训练/推理锁或新增模型调用。最终12页逐页检查并核验7个原生脚注与参考来源；签名VeriGuide仍由用户稍后提供。
-
-## 指定代码仓库的上传范围（2026-12-08）
-
-用户明确授权将代码等上传至[tayang-cc/IEMS5726_26fall_tayang](https://github.com/tayang-cc/IEMS5726_26fall_tayang)。原空仓库为公开状态，连接器确认写权限后以Git完整推送历史至`main`；未更改原MiniMind vendor、许可证/归属、训练数据、权重或冻结评测记录。仓库包含项目代码、文档及已有统计/图表/实验记录；原始下载ZIP、生成数据库/任务集、模型/恢复状态和含个人封面的报告仍不入Git。原始模型全部本地备份保持，模型下载发布仍是独立待办。历史扫描的两项匹配核实为测试数据和变量引用，没有检测到实际凭据；扫描摘要见`results/repository/github-001/preflight.json`。
