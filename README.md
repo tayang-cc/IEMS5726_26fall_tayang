@@ -1,12 +1,6 @@
-**Analysis:** The document is a project status README: overview, constraints, acceptance status, evidence directories, reproduction commands, model metrics, and remaining work. The “AI-style” content is mainly repetitive status reassurance, long undifferentiated evidence inventories, generic readiness statements, and promotional phrasing. Below is a cleaned English condensation that keeps verifiable facts, paths, commands, metrics, and risks. It is not a verbatim translation.
-
----
-
-# MiniMind-Travel — Cleaned English Summary
-
 ## Overview
 
-CUHK IERG4320 / IEMS5726A course project: domain SFT of the official MiniMind-3 (~64M dense) model to build a Mac-local offline travel-planning assistant.
+CUHK IERG4320 / IEMS5726A course project: domain SFT of the official MiniMind-3 (~64M dense) model to build a local offline travel-planning assistant.
 
 Source repository: [tayang-cc/IEMS5726_26fall_tayang](https://github.com/tayang-cc/IEMS5726_26fall_tayang), default branch `main`. The repository contains source code, frontend/backend, dependency locks, documentation, figures, and experiment records, and preserves the original experiment history.
 
@@ -121,8 +115,3 @@ make p3-val RUN_ID=formal-local-check-02
 make p3-verify RUN_ID=formal-local-check-02
 ```
 
-These commands only perform local analysis, loading, and inference; no training. Use a new `RUN_ID` to preserve old validation results. Real GPU val NLL fell from 0.694742 to 0.019217; returned weights on Mac CPU FP32 had NLL 0.019188; three first-call probes were parseable. These numbers do not replace task success rates; actual P4 result is 49/170, see `EVALUATION`. All 80 file hashes, four inference and four recovery model loads, and optimizer state for all 90 parameters passed; official base is unchanged.
-
-Training process took 219.48 seconds. At the user-provided CNY 1.88/hour, that process period is about CNY 0.1146; from first SSH observation to training end is about CNY 3.4853, including preparation but excluding later return and earlier boot time. Final bill pending. P4 independent comparison and P5 demo are complete. Remaining: P6/P7 model link, full report/video, and course delivery; report/recording outlines are saved. No model/data release or remote push is authorized.
-
-The course code package keeps `source_code/` and `application/`; trained model and video are submitted via external links/separately and not placed in the ZIP. Formal course deadline: 2026-12-17; exact time and submission entry must be checked on Blackboard.
